@@ -47,11 +47,8 @@ const About = () => {
             development. I specialize in the MERN stack and other modern
             technologies to build seamless, user-friendly, and high-performance
             web applications.
-<<<<<<< HEAD
-          </p>
-=======
           </p> 
->>>>>>> 4f21b340620e7833e3c7ecb9d49f53b7fbb9b3d8
+
           {/* Resume Button */}
           <div className="flex flex-col sm:flex-row items-center gap-4 mt-4">
                 <a href="#contact"
