@@ -42,12 +42,12 @@ const About = () => {
             />
           </h3>
           {/* About Me Paragraph */}
-          {/* <p className="text-base sm:text-lg md:text-lg text-gray-400 mb-10 mt-8 leading-relaxed">
+          <p className="text-base sm:text-lg md:text-lg text-gray-400 mb-10 mt-8 leading-relaxed">
             I'm a full-stack developer skilled in both front-end and back-end
             development. I specialize in the MERN stack and other modern
             technologies to build seamless, user-friendly, and high-performance
             web applications.
-          </p> */}
+          </p>
           {/* Resume Button */}
           <div className="flex flex-col sm:flex-row items-center gap-4 mt-4">
                 <a href="#contact"

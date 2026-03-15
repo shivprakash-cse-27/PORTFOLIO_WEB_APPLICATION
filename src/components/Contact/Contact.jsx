@@ -12,10 +12,10 @@ const Contact = () => {
 
     emailjs
       .sendForm(
-        "service_axbtt7a",  // Replace with your EmailJS Service ID
-        "template_1ziboq3",  // Replace with your EmailJS Template ID
+        "service_0eb49de",  // Replace with your EmailJS Service ID
+        "template_7taaxqp",  // Replace with your EmailJS Template ID
         form.current,
-        "Rz7W9pVF0HdDryNNL"  // Replace with your EmailJS Public Key
+        "Ch18wZbksrVYU9KvsApd-"  // Replace with your EmailJS Public Key
       )
       .then(
         () => {
