@@ -2,33 +2,45 @@ import React from "react";
 import Navbar from "./components/Navbar/Navbar";
 import About from "./components/About/About";
 import Skills from "./components/Skills/Skills";
-// import Experience from "./components/Experience/Experience";
-// import Work from "./components/Work/Work";
+import Experience from "./components/Experience/Experience";
+import Work from "./components/Work/Work";
 import Education from "./components/Education/Education";
 import Contact from "./components/Contact/Contact";
 import Footer from "./components/Footer/Footer";
-import BlurBlob from './components/BlurBlob';
-
+import BlurBlob from "./components/BlurBlob";
 
 const App = () => {
   return (
-    <div className="bg-[#050414]">
+    <div
+      className="min-h-screen transition-colors duration-300"
+      style={{ backgroundColor: "var(--color-background)" }}
+    >
+      <BlurBlob position={{ top: "35%", left: "20%" }} size={{ width: "30%", height: "40%" }} />
 
-       <BlurBlob position={{ top: '35%', left: '20%' }} size={{ width: '30%', height: '40%' }} />
-
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#5151512d_1px,transparent_10px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:34px_44px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+      {/* Subtle grid overlay — opacity adapts per theme via CSS vars */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `linear-gradient(to right, var(--color-grid-line) 1px, transparent 10px),
+                            linear-gradient(to bottom, var(--color-grid-line-2) 1px, transparent 1px)`,
+          backgroundSize: "34px 44px",
+          maskImage:
+            "radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%)",
+        }}
+      />
 
       <div className="relative pt-20">
         <Navbar />
         <About />
         <Skills />
-        {/* <Experience /> */}
-        {/* <Work /> */}
+        <Experience />
+        <Work />
         <Education />
         <Contact />
         <Footer />
       </div>
-
     </div>
   );
 };

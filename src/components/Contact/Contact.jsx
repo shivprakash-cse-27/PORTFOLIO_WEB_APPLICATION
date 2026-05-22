@@ -2,25 +2,28 @@ import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useTheme } from "../../context/ThemeContext";
 
 const Contact = () => {
   const form = useRef();
   const [isSent, setIsSent] = useState(false);
+  const { theme } = useTheme();
+
 
   const sendEmail = (e) => {
     e.preventDefault();
 
     emailjs
       .sendForm(
-        "service_0eb49de",  // Replace with your EmailJS Service ID
-        "template_7taaxqp",  // Replace with your EmailJS Template ID
+        "service_0eb49de",
+        "template_7taaxqp",
         form.current,
-        "Ch18wZbksrVYU9KvsApd-"  // Replace with your EmailJS Public Key
+        "Ch18wZbksrVYU9KvsApd-"
       )
       .then(
         () => {
           setIsSent(true);
-          form.current.reset(); // Reset form fields after sending
+          form.current.reset();
           toast.success("Message sent successfully! ✅", {
             position: "top-right",
             autoClose: 3000,
@@ -46,65 +49,110 @@ const Contact = () => {
       );
   };
 
+
+
   return (
     <section
       id="contact"
       className="flex flex-col items-center justify-center py-24 px-[12vw] md:px-[7vw] lg:px-[20vw]"
     >
-      {/* Toast Container */}
+      {/* Toast — theme adapts automatically */}
       <ToastContainer />
 
       {/* Section Title */}
       <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold text-white">CONTACT</h2>
-        <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
-        <p className="text-gray-400 mt-4 text-lg font-semibold">
-          I’d love to hear from you—reach out for any opportunities or questions!
+        <h2
+          className="text-4xl font-bold"
+          style={{ color: "var(--color-text-primary)" }}
+        >
+          CONTACT
+        </h2>
+        <div
+          className="w-32 h-1 mx-auto mt-4"
+          style={{ backgroundColor: "var(--color-primary)" }}
+        />
+        <p
+          className="mt-4 text-lg font-semibold"
+          style={{ color: "var(--color-text-muted)" }}
+        >
+          I'd love to hear from you—reach out for any opportunities or
+          questions!
         </p>
       </div>
 
-      {/* Contact Form */}
-      <div className="mt-8 w-full max-w-md bg-[#0d081f] p-6 rounded-lg shadow-lg border border-gray-700">
-        <h3 className="text-xl font-semibold text-white text-center">
+      {/* Contact Form Card */}
+      <div
+        className="mt-8 w-full max-w-md p-8 rounded-2xl shadow-lg transition-all duration-300 card-surface"
+      >
+        <h3
+          className="text-2xl font-bold text-center mb-8"
+          style={{ color: "var(--color-text-primary)" }}
+        >
           Connect With Me <span className="ml-1">🚀</span>
         </h3>
 
-        <form ref={form} onSubmit={sendEmail} className="mt-4 flex flex-col space-y-4">
+        <form ref={form} onSubmit={sendEmail} className="flex flex-col space-y-6">
           <input
             type="email"
             name="user_email"
             placeholder="Your Email"
             required
-            className="w-full p-3 rounded-md bg-[#131025] text-white border border-gray-600 focus:outline-none focus:border-purple-500"
+            className="input-neumorphic"
+            style={{ 
+              backgroundColor: "var(--color-surface-alt)",
+              color: "var(--color-text-primary)",
+              boxShadow: "var(--shadow-inset)"
+            }}
           />
           <input
             type="text"
             name="user_name"
             placeholder="Your Name"
             required
-            className="w-full p-3 rounded-md bg-[#131025] text-white border border-gray-600 focus:outline-none focus:border-purple-500"
+            className="input-neumorphic"
+            style={{ 
+              backgroundColor: "var(--color-surface-alt)",
+              color: "var(--color-text-primary)",
+              boxShadow: "var(--shadow-inset)"
+            }}
           />
           <input
             type="text"
             name="subject"
             placeholder="Subject"
             required
-            className="w-full p-3 rounded-md bg-[#131025] text-white border border-gray-600 focus:outline-none focus:border-purple-500"
+            className="input-neumorphic"
+            style={{ 
+              backgroundColor: "var(--color-surface-alt)",
+              color: "var(--color-text-primary)",
+              boxShadow: "var(--shadow-inset)"
+            }}
           />
           <textarea
             name="message"
             placeholder="Message"
             rows="4"
             required
-            className="w-full p-3 rounded-md bg-[#131025] text-white border border-gray-600 focus:outline-none focus:border-purple-500"
+            className="input-neumorphic"
+            style={{ 
+              backgroundColor: "var(--color-surface-alt)",
+              color: "var(--color-text-primary)",
+              boxShadow: "var(--shadow-inset)",
+              borderRadius: "15px"
+            }}
           />
 
           {/* Send Button */}
           <button
             type="submit"
-            className="w-full bg-gradient-to-r from-purple-600 to-pink-500 py-3 text-white font-semibold rounded-md hover:opacity-90 transition"
+            className="w-full py-4 font-bold rounded-xl transition-all duration-300 hover:scale-[1.02] active:scale-95"
+            style={{
+              background: `linear-gradient(to right, var(--gradient-hero-from), var(--gradient-hero-to))`,
+              color: "#ffffff",
+              boxShadow: "var(--shadow-button)",
+            }}
           >
-            Send
+            Send Message
           </button>
         </form>
       </div>
