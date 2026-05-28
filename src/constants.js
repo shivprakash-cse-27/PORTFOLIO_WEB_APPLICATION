@@ -216,8 +216,8 @@ export const SkillsInfo = [
         "Developed a scalable multi-vendor food delivery platform featuring real-time order tracking with Socket.io for seamless live updates. Implemented secure JWT-based authentication, OTP verification, and integrated the Razorpay payment gateway for smooth and reliable transactions. Designed and optimized a geo-location based delivery management system using MongoDB 2dsphere indexing to ensure efficient route handling and accurate location-based services.",
       image: QuickBit,
       tags: [" React.js", " Node.js", " Express.js", "MongoDB", " Socket.io","Redux","Razorpay"," Tailwind CSS",],
-      github: "https://github.com/codingmastr/GitHub-Profile-Search-App-Using-React-JS",
-      webapp: "https://githubprofiledetective.netlify.app/",
+      github: "#",
+      webapp: "https://quickbite-vcji.onrender.com",
     },
     {
       id: 1,
@@ -226,8 +226,8 @@ export const SkillsInfo = [
         "A full-stack quiz-based platform designed for GATE/UGC NET students to practice previous year questions and create customized tests. The platform offers comprehensive profile stats and detailed results, helping students track and improve their preparation journey effectively.",
       image: QuickBitImage,
       tags: ["React JS", "Node.js", "MongoDB", "Express", "HTML", "CSS", "JavaScript"],
-      github: "https://github.com/codingmastr/CSPrep",
-      webapp: "https://csprep.netlify.app/",
+      github: "#",
+      webapp: "https://quickbiteimage.onrender.com",
     },
     // {
     //   id: 2,
