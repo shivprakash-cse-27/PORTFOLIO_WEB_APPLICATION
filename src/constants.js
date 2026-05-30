@@ -56,12 +56,21 @@ import QuickBitImage from './assets/work_logo/QuickBitImage.png';
 
 import eduIcon from './assets/edu-icon-dark.png'
 
-    const data = [
-        {
-            icon1: './assets/edu-icon.png',
-            icon2: './assets/edu-icon-dark.png',
-        },
-    ];
+
+
+//
+import image1 from './assets/gallery section/first code.jpg';
+import hackathon1 from './assets/gallery section/24h hackathon 1.png';
+import hackathon2 from './assets/gallery section/24h hackathon.jpg';
+import hackathonteam from './assets/gallery section/hackathon team.jpg';
+import setup from './assets/gallery section/learning and code setup.png';
+
+const data = [
+  {
+    icon1: './assets/edu-icon.png',
+    icon2: './assets/edu-icon-dark.png',
+  },
+];
 
 export const SkillsInfo = [
   {
@@ -73,7 +82,7 @@ export const SkillsInfo = [
       { name: 'JavaScript', logo: javascriptLogo },
       { name: 'React JS', logo: reactjsLogo },
       //{ name: 'Angular', logo: angularLogo },
-     // { name: 'Redux', logo: reduxLogo },
+      // { name: 'Redux', logo: reduxLogo },
       { name: 'Next JS', logo: nextjsLogo },
       { name: 'Tailwind CSS', logo: tailwindcssLogo },
       //{ name: 'GSAP', logo: gsapLogo },
@@ -113,190 +122,233 @@ export const SkillsInfo = [
       { name: 'VS Code', logo: vscodeLogo },
       { name: 'Postman', logo: postmanLogo },
       { name: 'Compass', logo: mcLogo },
-     // { name: 'Vercel', logo: vercelLogo },
+      // { name: 'Vercel', logo: vercelLogo },
       //{ name: 'Netlify', logo: netlifyLogo },
       { name: 'Figma', logo: figmaLogo },
     ],
   },
 ];
 
-  export const experiences = [
-    // {
-    //   id: 0,
-    //   img: webverseLogo,
-    //   role: "Fullstack Developer",
-    //   company: "Webverse Digital",
-    //   date: "April 2024 - Present",
-    //   desc: "Developed dynamic and scalable web applications using the MERN stack, handling both frontend and backend development. Collaborated with cross-functional teams to build responsive UI, implement RESTful APIs, and optimize application performance in an agile environment.",
-    //   skills: [
-    //     "HTML",
-    //     "CSS",
-    //     "JavaScript",
-    //     "React JS",
-    //     // "TypeScript",
-    //     "Node JS",
-    //     "Tailwind CSS",
-    //     "MongoDb",
-    //     // "Redux",
-    //     // " Next Js",
-    //   ],
-    // },
-    // {
-    //   id: 1,
-    //   img: agcLogo,
-    //   role: "Fullstack Engineer",
-    //   company: "Agumentik Group of Companies",
-    //   date: "July 2023 - March 2024",
-    //   desc: "Contributed to innovative projects as a Fullstack Engineer, leading both frontend and backend development using technologies such as HTML, CSS, JavaScript, PHP, SQL, Bootstrap, and ReactJS. Worked closely with the team to deliver responsive, high-performance web applications and improve user experience through seamless integration of various technologies.",
-    //   skills: [
-    //     "ReactJS",
-    //     // "Redux",
-    //     "JavaScript",
-    //     "Tailwind CSS",
-    //     "HTML",
-    //     "CSS",
-    //     "SQL",
-    //   ],
-    // },
-                   //add on inter
-    // {
-    //   id: 2,
-    //   img: newtonschoolLogo,
-    //   role: "Frontend Intern",
-    //   company: "Newton School",
-    //   date: "September 2021 - August 2022",
-    //   desc: "Worked as a Frontend Developer Intern, designing and implementing scalable UI components and responsive websites using HTML, CSS, JavaScript, Bootstrap, and Material UI. Collaborated with the design team to translate wireframes and prototypes from Figma into interactive, user-friendly web pages.",
-    //   skills: [
-    //     "HTML",
-    //     "CSS",
-    //     "Javascript",
-    //     "Bootstrap",
-    //     "Figma",
-    //     "Material UI",
-    //   ],
-    // },
-  ];
-  
-  export const education = [
-    {
-      id: 1,
-      //img: bsaLogo,
-      img:eduIcon,
-      school: "Swami Vivekanand Subharti University",
-      date: "2023 - 2027",
-      //grade: "73.2%",
-      //desc: "I completed my Bachelor's degree in Computer Science (B.Sc.) from BSA College, Mathura. Throughout my studies, I was immersed in a variety of subjects that deepened my understanding of computing and technology. From exploring Data Structures and Algorithms to diving into Web Development and Database Management Systems, I gained practical insights into the world of software development. My time at BSA College allowed me to work on projects that applied theoretical concepts to real-world problems.",
-      degree: "B Tech (Computer Science Engineering)",
-    },
-    {
-      id: 2,
-      img:eduIcon,
-      school: "A.N.S+2 SCHOOL,SUGGI,GAYA",
-      date: "March 2023",
-      //grade: "78%",
-     // desc: "I completed my class 12 education from Vatsalya Public School, Govardhan, under the CBSE board, where I studied Physics, Chemistry, and Mathematics (PCM) with Computer Science.",
-      degree: "BSE(XII) - PCM with Computer Science",
-    },
-    // {
-    //   id: 3,
-    //   img: vpsLogo,
-    //   school: "Vatsalya Public School Govardhan, Mathura",
-    //   date: "Apr 2015 - March 2016",
-    //   grade: "87.5%",
-    //   desc: "I completed my class 10 education from Vatsalya Public School, Govardhan, under the CBSE board, where I studied Science with Computer.",
-    //   degree: "CBSE(X), Science with Computer Application",
-    // },
-  ];
-  
-  export const projects = [
-    {
-      id: 0,
-      title: "QuickBit",
-      description:
-        "Developed a scalable multi-vendor food delivery platform featuring real-time order tracking with Socket.io for seamless live updates. Implemented secure JWT-based authentication, OTP verification, and integrated the Razorpay payment gateway for smooth and reliable transactions. Designed and optimized a geo-location based delivery management system using MongoDB 2dsphere indexing to ensure efficient route handling and accurate location-based services.",
-      image: QuickBit,
-      tags: [" React.js", " Node.js", " Express.js", "MongoDB", " Socket.io","Redux","Razorpay"," Tailwind CSS",],
-      github: "#",
-      webapp: "https://quickbite-vcji.onrender.com",
-    },
-    {
-      id: 1,
-      title: "QuickBitImage",
-      description:
-        "A full-stack quiz-based platform designed for GATE/UGC NET students to practice previous year questions and create customized tests. The platform offers comprehensive profile stats and detailed results, helping students track and improve their preparation journey effectively.",
-      image: QuickBitImage,
-      tags: ["React JS", "Node.js", "MongoDB", "Express", "HTML", "CSS", "JavaScript"],
-      github: "#",
-      webapp: "https://quickbiteimage.onrender.com",
-    },
-    // {
-    //   id: 2,
-    //   title: "Movie Recommendation App",
-    //   description:
-    //     "A React-based web application that provides movie recommendations based on different criteria, such as genres, user preferences, and popular trends. The intuitive design and smooth experience make it a go-to app for movie enthusiasts.",
-    //   image: movierecLogo,
-    //   tags: ["React JS", "API", "HTML", "CSS", "JavaScript"],
-    //   github: "https://github.com/codingmastr/Movie-Recommendation-App",
-    //   webapp: "https://movie-recommendation-app-jet.vercel.app/",
-    // },
-    // {
-    //   id: 3,
-    //   title: "Email Validator NPM Package",
-    //   description:
-    //     "An efficient and customizable NPM package for validating email addresses. Built using React.js and Node.js, it provides robust validation features to help developers ensure that email inputs meet required formats and standards.",
-    //   image: npmLogo,
-    //   tags: ["React JS", "Node.js", "NPM", "Validation"],
-    //   github: "https://github.com/codingmastr/cmtk-email-validator",
-    //   webapp: "https://www.npmjs.com/package/cmtk-email-validator",
-    // },
-    // {
-    //   id: 4,
-    //   title: "Task Reminder Chrome Extension Tool",
-    //   description:
-    //     "A productivity-boosting Chrome extension designed to help users manage and remember their daily tasks. Built using JavaScript, it offers a simple interface with reminders and task notifications to keep users on track.",
-    //   image: taskremLogo,
-    //   tags: ["JavaScript", "Chrome Extension", "HTML", "CSS"],
-    //   github: "https://github.com/codingmastr/Task-Reminder-Tool",
-    //   webapp: "chrome://extensions/?id=kngheeibjnnidhfoomkpnbeghackheci",
-    // },
-    // {
-    //   id: 5,
-    //   title: "Webverse Digital",
-    //   description:
-    //     "The official website for Webverse Digital, a creative digital marketing agency. Built using HTML, CSS, and JavaScript, it features visually appealing animations and a clean design to showcase the agency's services.",
-    //   image: webverLogo,
-    //   tags: ["HTML", "CSS", "JavaScript", "Framer Motion"],
-    //   github: "https://github.com/codingmastr/Webverse-Digital",
-    //   webapp: "https://webversedigital.com/",
-    // },
-    // {
-    //   id: 6,
-    //   title: "Coding Master",
-    //   description:
-    //     "An ed-tech platform where users can access tech and coding-related blogs, notes, interview questions, e-books, and premium content with payment integration. Built with full-stack technologies for a seamless learning experience.",
-    //   image: cmLogo,
-    //   tags: ["React JS", "Node.js", "MongoDB", "Express", "Payment Integration"],
-    //   github: "https://codingmasterweb.in/",
-    //   webapp: "https://codingmasterweb.in/",
-    // },
-    // {
-    //   id: 7,
-    //   title: "Image Search App",
-    //   description:
-    //     "A React.js-based image search application that allows users to search and download high-quality images from the web. Built using external APIs to ensure a vast library of results for various queries.",
-    //   image: imagesearchLogo,
-    //   tags: ["React JS", "API", "Search Feature", "CSS", "Javascript"],
-    //   github: "https://github.com/codingmastr/Image-Search-App",
-    //   webapp: "https://imagsearch.netlify.app/",
-    // },
-    // {
-    //   id: 8,
-    //   title: "Image Background Remover",
-    //   description:
-    //     "An efficient background removal app built with React.js and API integration. Users can upload any image, remove the background, and download the transparent version for further use.",
-    //   image: removebgLogo,
-    //   tags: ["React JS", "API", "Image Processing", "HTML", "CSS", "Javascript"],
-    //   github: "https://github.com/codingmastr/Image-Background-Remover",
-    //   webapp: "https://removeyourbg.netlify.app/",
-    // },
-  ];  
+export const experiences = [
+  // {
+  //   id: 0,
+  //   img: webverseLogo,
+  //   role: "Fullstack Developer",
+  //   company: "Webverse Digital",
+  //   date: "April 2024 - Present",
+  //   desc: "Developed dynamic and scalable web applications using the MERN stack, handling both frontend and backend development. Collaborated with cross-functional teams to build responsive UI, implement RESTful APIs, and optimize application performance in an agile environment.",
+  //   skills: [
+  //     "HTML",
+  //     "CSS",
+  //     "JavaScript",
+  //     "React JS",
+  //     // "TypeScript",
+  //     "Node JS",
+  //     "Tailwind CSS",
+  //     "MongoDb",
+  //     // "Redux",
+  //     // " Next Js",
+  //   ],
+  // },
+  // {
+  //   id: 1,
+  //   img: agcLogo,
+  //   role: "Fullstack Engineer",
+  //   company: "Agumentik Group of Companies",
+  //   date: "July 2023 - March 2024",
+  //   desc: "Contributed to innovative projects as a Fullstack Engineer, leading both frontend and backend development using technologies such as HTML, CSS, JavaScript, PHP, SQL, Bootstrap, and ReactJS. Worked closely with the team to deliver responsive, high-performance web applications and improve user experience through seamless integration of various technologies.",
+  //   skills: [
+  //     "ReactJS",
+  //     // "Redux",
+  //     "JavaScript",
+  //     "Tailwind CSS",
+  //     "HTML",
+  //     "CSS",
+  //     "SQL",
+  //   ],
+  // },
+  //add on inter
+  // {
+  //   id: 2,
+  //   img: newtonschoolLogo,
+  //   role: "Frontend Intern",
+  //   company: "Newton School",
+  //   date: "September 2021 - August 2022",
+  //   desc: "Worked as a Frontend Developer Intern, designing and implementing scalable UI components and responsive websites using HTML, CSS, JavaScript, Bootstrap, and Material UI. Collaborated with the design team to translate wireframes and prototypes from Figma into interactive, user-friendly web pages.",
+  //   skills: [
+  //     "HTML",
+  //     "CSS",
+  //     "Javascript",
+  //     "Bootstrap",
+  //     "Figma",
+  //     "Material UI",
+  //   ],
+  // },
+];
+
+export const education = [
+  {
+    id: 1,
+    //img: bsaLogo,
+    img: eduIcon,
+    school: "Swami Vivekanand Subharti University",
+    date: "2023 - 2027",
+    //grade: "73.2%",
+    //desc: "I completed my Bachelor's degree in Computer Science (B.Sc.) from BSA College, Mathura. Throughout my studies, I was immersed in a variety of subjects that deepened my understanding of computing and technology. From exploring Data Structures and Algorithms to diving into Web Development and Database Management Systems, I gained practical insights into the world of software development. My time at BSA College allowed me to work on projects that applied theoretical concepts to real-world problems.",
+    degree: "B Tech (Computer Science Engineering)",
+  },
+  {
+    id: 2,
+    img: eduIcon,
+    school: "A.N.S+2 SCHOOL,SUGGI,GAYA",
+    date: "March 2023",
+    //grade: "78%",
+    // desc: "I completed my class 12 education from Vatsalya Public School, Govardhan, under the CBSE board, where I studied Physics, Chemistry, and Mathematics (PCM) with Computer Science.",
+    degree: "BSE(XII) - PCM with Computer Science",
+  },
+  // {
+  //   id: 3,
+  //   img: vpsLogo,
+  //   school: "Vatsalya Public School Govardhan, Mathura",
+  //   date: "Apr 2015 - March 2016",
+  //   grade: "87.5%",
+  //   desc: "I completed my class 10 education from Vatsalya Public School, Govardhan, under the CBSE board, where I studied Science with Computer.",
+  //   degree: "CBSE(X), Science with Computer Application",
+  // },
+];
+
+export const projects = [
+  {
+    id: 0,
+    title: "QuickBit",
+    description:
+      "Developed a scalable multi-vendor food delivery platform featuring real-time order tracking with Socket.io for seamless live updates. Implemented secure JWT-based authentication, OTP verification, and integrated the Razorpay payment gateway for smooth and reliable transactions. Designed and optimized a geo-location based delivery management system using MongoDB 2dsphere indexing to ensure efficient route handling and accurate location-based services.",
+    image: QuickBit,
+    tags: [" React.js", " Node.js", " Express.js", "MongoDB", " Socket.io", "Redux", "Razorpay", " Tailwind CSS",],
+    github: "#",
+    webapp: "https://quickbite-vcji.onrender.com",
+  },
+  {
+    id: 1,
+    title: "QuickBitImage",
+    description:
+      "A full-stack quiz-based platform designed for GATE/UGC NET students to practice previous year questions and create customized tests. The platform offers comprehensive profile stats and detailed results, helping students track and improve their preparation journey effectively.",
+    image: QuickBitImage,
+    tags: ["React JS", "Node.js", "MongoDB", "Express", "HTML", "CSS", "JavaScript"],
+    github: "#",
+    webapp: "https://quickbiteimage.onrender.com",
+  },
+  // {
+  //   id: 2,
+  //   title: "Movie Recommendation App",
+  //   description:
+  //     "A React-based web application that provides movie recommendations based on different criteria, such as genres, user preferences, and popular trends. The intuitive design and smooth experience make it a go-to app for movie enthusiasts.",
+  //   image: movierecLogo,
+  //   tags: ["React JS", "API", "HTML", "CSS", "JavaScript"],
+  //   github: "https://github.com/codingmastr/Movie-Recommendation-App",
+  //   webapp: "https://movie-recommendation-app-jet.vercel.app/",
+  // },
+  // {
+  //   id: 3,
+  //   title: "Email Validator NPM Package",
+  //   description:
+  //     "An efficient and customizable NPM package for validating email addresses. Built using React.js and Node.js, it provides robust validation features to help developers ensure that email inputs meet required formats and standards.",
+  //   image: npmLogo,
+  //   tags: ["React JS", "Node.js", "NPM", "Validation"],
+  //   github: "https://github.com/codingmastr/cmtk-email-validator",
+  //   webapp: "https://www.npmjs.com/package/cmtk-email-validator",
+  // },
+  // {
+  //   id: 4,
+  //   title: "Task Reminder Chrome Extension Tool",
+  //   description:
+  //     "A productivity-boosting Chrome extension designed to help users manage and remember their daily tasks. Built using JavaScript, it offers a simple interface with reminders and task notifications to keep users on track.",
+  //   image: taskremLogo,
+  //   tags: ["JavaScript", "Chrome Extension", "HTML", "CSS"],
+  //   github: "https://github.com/codingmastr/Task-Reminder-Tool",
+  //   webapp: "chrome://extensions/?id=kngheeibjnnidhfoomkpnbeghackheci",
+  // },
+  // {
+  //   id: 5,
+  //   title: "Webverse Digital",
+  //   description:
+  //     "The official website for Webverse Digital, a creative digital marketing agency. Built using HTML, CSS, and JavaScript, it features visually appealing animations and a clean design to showcase the agency's services.",
+  //   image: webverLogo,
+  //   tags: ["HTML", "CSS", "JavaScript", "Framer Motion"],
+  //   github: "https://github.com/codingmastr/Webverse-Digital",
+  //   webapp: "https://webversedigital.com/",
+  // },
+  // {
+  //   id: 6,
+  //   title: "Coding Master",
+  //   description:
+  //     "An ed-tech platform where users can access tech and coding-related blogs, notes, interview questions, e-books, and premium content with payment integration. Built with full-stack technologies for a seamless learning experience.",
+  //   image: cmLogo,
+  //   tags: ["React JS", "Node.js", "MongoDB", "Express", "Payment Integration"],
+  //   github: "https://codingmasterweb.in/",
+  //   webapp: "https://codingmasterweb.in/",
+  // },
+  // {
+  //   id: 7,
+  //   title: "Image Search App",
+  //   description:
+  //     "A React.js-based image search application that allows users to search and download high-quality images from the web. Built using external APIs to ensure a vast library of results for various queries.",
+  //   image: imagesearchLogo,
+  //   tags: ["React JS", "API", "Search Feature", "CSS", "Javascript"],
+  //   github: "https://github.com/codingmastr/Image-Search-App",
+  //   webapp: "https://imagsearch.netlify.app/",
+  // },
+  // {
+  //   id: 8,
+  //   title: "Image Background Remover",
+  //   description:
+  //     "An efficient background removal app built with React.js and API integration. Users can upload any image, remove the background, and download the transparent version for further use.",
+  //   image: removebgLogo,
+  //   tags: ["React JS", "API", "Image Processing", "HTML", "CSS", "Javascript"],
+  //   github: "https://github.com/codingmastr/Image-Background-Remover",
+  //   webapp: "https://removeyourbg.netlify.app/",
+  // },
+];
+
+export const creations = [
+  {
+    id: 0,
+    image: image1,
+    objectPosition: "object-center",
+    title: "My First Step into Programming – Hello World",
+    description:
+      "My first programming experience in the computer lab, successfully running the classic Hello World program and taking the first step into the world of coding.",
+  },
+  {
+    id: 1,
+    image: hackathon1,
+    objectPosition: "object-center",
+    title: "AI Hackathon – VIGYANOTSAV 2026: Building a Smart Judicial System",
+    description:
+      "Participated in AI Hackathon – VIGYANOTSAV 2026 and developed a Smart Judicial System, an AI-powered solution designed to improve judicial efficiency and transparency while enhancing my AI, teamwork, and problem-solving skills.",
+  },
+  {
+    id: 2,
+    image: hackathon2,
+    objectPosition: "",
+    title: "Team Smart Judicial System – AI Hackathon VIGYANOTSAV 2026",
+    description:
+      "Team Smart Judicial System at AI Hackathon VIGYANOTSAV 2026, collaborating to build an AI-powered solution for enhancing efficiency and transparency in the judicial system.",
+  },
+  {
+    id: 3,
+    image: hackathonteam,
+    objectPosition: "object-left",
+    title: "Team Smart Judicial System – AI Hackathon VIGYANOTSAV 2026",
+    description:
+      "The full Smart Judicial System team showcasing collaboration, innovation, and AI-driven problem-solving during AI Hackathon VIGYANOTSAV 2026.",
+  },
+  {
+    id: 4,
+    image: setup,
+    objectPosition: "object-center",
+    title: "My Learning & Coding Workspace",
+    description:
+      "A productive coding and learning environment where I develop programming skills, work on projects, and explore new technologies.",
+  },
+];  

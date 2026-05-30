@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { projects } from "../../constants";
+import Example from "./Example";
 
 const Work = () => {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -228,6 +229,11 @@ const Work = () => {
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Latest Creations Gallery */}
+      <div className="mt-24">
+        <Example />
       </div>
 
       {/* Modal */}
