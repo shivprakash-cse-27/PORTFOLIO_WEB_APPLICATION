@@ -17,7 +17,7 @@ export default function Example() {
                 each piece crafted with intention, emotion, and style.
             </p>
 
-            <div className="flex items-center gap-6 h-[400px] w-full  mt-10 mx-auto">
+            <div className="hidden md:flex items-stretch items-center gap-6 h-[400px] w-full  mt-10 mx-auto">
                 {creations.map((item) => (
                     <div
                         key={item.id}
@@ -35,6 +35,31 @@ export default function Example() {
                     </div>
                 ))}
             </div>
+
+            {/* Mobile: 2-col grid */}
+      <div className="grid grid-cols-2 gap-3 mt-10 md:hidden">
+        {creations.map((item) => (
+          <div
+            key={item.id}
+            className="relative group overflow-hidden rounded-xl aspect-[3/4] cursor-pointer"
+          >
+            <img
+              src={item.image}
+              alt={item.title}
+              className={`h-full w-full object-cover transition-transform
+                duration-500 group-hover:scale-105 ${item.objectPosition}`}
+            />
+            <div
+              className="absolute inset-0 flex flex-col justify-end p-4
+                bg-gradient-to-t from-black/65 to-transparent
+                opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            >
+              <h2 className="text-white text-sm font-semibold">{item.title}</h2>
+              <p className="text-white/75 text-xs mt-0.5 line-clamp-2">{item.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
         </>
     );
 }
