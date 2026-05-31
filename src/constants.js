@@ -273,7 +273,7 @@ export const projects = [
     webapp: "https://quick-ai-40o7.onrender.com/",
   },
   {
-    id: 5git ,
+    id: 5 ,
     title: "QuickAiImage",
     description:
       "An AI-powered image generation platform that allows users to create unique and customized images using advanced machine learning algorithms. The platform provides an easy-to-use interface for generating high-quality images based on user input and preferences.",
