@@ -46,7 +46,7 @@ import csharpLogo from './assets/tech_logo/csharp.png';
 // Project Section Logo's
 import QuickBit from './assets/work_logo/QuickBit.png';
 import QuickBitImage from './assets/work_logo/QuickBitImage.png';
-import QuickBitNote from './assets/work_logo/QuickBitNote.png';
+import QuickBitNote from './assets/work_logo/QuickBiteNote.png';
 import SJS from './assets/work_logo/SmartJudiciarySystem.png';
 import QuickAi from './assets/work_logo/QuickAi.png';
 import QuickAiImage from './assets/work_logo/QuickAiImage.png';
