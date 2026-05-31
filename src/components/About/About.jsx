@@ -4,6 +4,7 @@ import Image from "../Image/Image";
 import dow from "../../assets/download-icon.png";
 import con from "../../assets/right-arrow-white.png";
 import { useTheme } from "../../context/ThemeContext";
+import download from "../../assets/Shiv_Prakash_Resume.pdf";
 const About = () => {
   const { theme } = useTheme();
 
@@ -74,7 +75,7 @@ const About = () => {
             </a>
 
             <a
-              href="./assets/dev-icon.png"
+              href={download}
               download
               className="px-10 py-2.5 rounded-full flex items-center gap-2 transition-all duration-300 hover:scale-105 active:scale-95"
               style={{
