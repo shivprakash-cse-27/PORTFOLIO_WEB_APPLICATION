@@ -82,7 +82,7 @@ const Contact = () => {
     e.preventDefault();
     setStatus("loading");
     const formData = new FormData(e.target);
-    formData.append("access_key", "01cafc28-79e3-422a-b2f1-32a7e5e51c0d");
+    formData.append("access_key", import.meta.env.VITE_WEB3FORMS_KEY );
     try {
       const res  = await fetch("https://api.web3forms.com/submit", { method: "POST", body: formData });
       const data = await res.json();
