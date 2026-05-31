@@ -46,6 +46,9 @@ import csharpLogo from './assets/tech_logo/csharp.png';
 // Project Section Logo's
 import QuickBit from './assets/work_logo/QuickBit.png';
 import QuickBitImage from './assets/work_logo/QuickBitImage.png';
+import SJS from './assets/work_logo/SmartJudiciarySystem.png';
+import QuickAi from './assets/work_logo/QuickAi.png';
+import QuickAiImage from './assets/work_logo/QuickAiImage.png';
 // import movierecLogo from './assets/work_logo/movie_rec.png';
 // import taskremLogo from './assets/work_logo/task_rem.png';
 // import npmLogo from './assets/work_logo/npm.png';
@@ -58,7 +61,7 @@ import eduIcon from './assets/edu-icon-dark.png'
 
 
 
-//
+// image  section
 import image1 from './assets/gallery section/first code.jpg';
 import hackathon1 from './assets/gallery section/24h hackathon 1.png';
 import hackathon2 from './assets/gallery section/24h hackathon.jpg';
@@ -238,66 +241,37 @@ export const projects = [
     github: "#",
     webapp: "https://quickbiteimage.onrender.com",
   },
-  // {
-  //   id: 2,
-  //   title: "Movie Recommendation App",
-  //   description:
-  //     "A React-based web application that provides movie recommendations based on different criteria, such as genres, user preferences, and popular trends. The intuitive design and smooth experience make it a go-to app for movie enthusiasts.",
-  //   image: movierecLogo,
-  //   tags: ["React JS", "API", "HTML", "CSS", "JavaScript"],
-  //   github: "https://github.com/codingmastr/Movie-Recommendation-App",
-  //   webapp: "https://movie-recommendation-app-jet.vercel.app/",
-  // },
-  // {
-  //   id: 3,
-  //   title: "Email Validator NPM Package",
-  //   description:
-  //     "An efficient and customizable NPM package for validating email addresses. Built using React.js and Node.js, it provides robust validation features to help developers ensure that email inputs meet required formats and standards.",
-  //   image: npmLogo,
-  //   tags: ["React JS", "Node.js", "NPM", "Validation"],
-  //   github: "https://github.com/codingmastr/cmtk-email-validator",
-  //   webapp: "https://www.npmjs.com/package/cmtk-email-validator",
-  // },
-  // {
-  //   id: 4,
-  //   title: "Task Reminder Chrome Extension Tool",
-  //   description:
-  //     "A productivity-boosting Chrome extension designed to help users manage and remember their daily tasks. Built using JavaScript, it offers a simple interface with reminders and task notifications to keep users on track.",
-  //   image: taskremLogo,
-  //   tags: ["JavaScript", "Chrome Extension", "HTML", "CSS"],
-  //   github: "https://github.com/codingmastr/Task-Reminder-Tool",
-  //   webapp: "chrome://extensions/?id=kngheeibjnnidhfoomkpnbeghackheci",
-  // },
-  // {
-  //   id: 5,
-  //   title: "Webverse Digital",
-  //   description:
-  //     "The official website for Webverse Digital, a creative digital marketing agency. Built using HTML, CSS, and JavaScript, it features visually appealing animations and a clean design to showcase the agency's services.",
-  //   image: webverLogo,
-  //   tags: ["HTML", "CSS", "JavaScript", "Framer Motion"],
-  //   github: "https://github.com/codingmastr/Webverse-Digital",
-  //   webapp: "https://webversedigital.com/",
-  // },
-  // {
-  //   id: 6,
-  //   title: "Coding Master",
-  //   description:
-  //     "An ed-tech platform where users can access tech and coding-related blogs, notes, interview questions, e-books, and premium content with payment integration. Built with full-stack technologies for a seamless learning experience.",
-  //   image: cmLogo,
-  //   tags: ["React JS", "Node.js", "MongoDB", "Express", "Payment Integration"],
-  //   github: "https://codingmasterweb.in/",
-  //   webapp: "https://codingmasterweb.in/",
-  // },
-  // {
-  //   id: 7,
-  //   title: "Image Search App",
-  //   description:
-  //     "A React.js-based image search application that allows users to search and download high-quality images from the web. Built using external APIs to ensure a vast library of results for various queries.",
-  //   image: imagesearchLogo,
-  //   tags: ["React JS", "API", "Search Feature", "CSS", "Javascript"],
-  //   github: "https://github.com/codingmastr/Image-Search-App",
-  //   webapp: "https://imagsearch.netlify.app/",
-  // },
+  {
+    id: 2,
+    title: "Smart Judiciary System",
+    description:
+      "An AI-powered solution designed to enhance judicial efficiency and transparency. The system utilizes natural language processing and machine learning algorithms to analyze legal documents, predict case outcomes, and provide insights for informed decision-making in the judicial process.",
+    image: SJS,
+    tags: ["React JS", "API", "HTML", "CSS", "JavaScript"],
+    github: "#",
+    webapp: "https://judiciary-case-backlog-reduction.onrender.com/",
+  },
+  {
+    id: 3,
+    title: "QuickAi",
+    description:
+      "A comprehensive AI-powered platform that offers a wide range of AI tools and services, including  text generation, and code generation. The platform provides users with an intuitive interface to access various AI capabilities, making it a one-stop solution for all their AI needs.",
+    image: QuickAi,
+    tags: ["React JS", "Node.js", "MongoDB", "Express", "HTML", "CSS", "JavaScript"],
+    github: "#",
+    webapp: "https://quick-ai-40o7.onrender.com/",
+  },
+  {
+    id: 4,
+    title: "QuickAiImage",
+    description:
+      "An AI-powered image generation platform that allows users to create unique and customized images using advanced machine learning algorithms. The platform provides an easy-to-use interface for generating high-quality images based on user input and preferences.",
+    image: QuickAiImage,
+    tags: ["React JS", "Node.js", "MongoDB", "Express", "HTML", "CSS", "JavaScript"],
+    github: "#",
+    webapp: "https://quick-ai-image-studio.onrender.com/",
+  },
+  //
   // {
   //   id: 8,
   //   title: "Image Background Remover",
