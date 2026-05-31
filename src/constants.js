@@ -46,6 +46,7 @@ import csharpLogo from './assets/tech_logo/csharp.png';
 // Project Section Logo's
 import QuickBit from './assets/work_logo/QuickBit.png';
 import QuickBitImage from './assets/work_logo/QuickBitImage.png';
+import QuickBitNote from './assets/work_logo/QuickBitNote.png';
 import SJS from './assets/work_logo/SmartJudiciarySystem.png';
 import QuickAi from './assets/work_logo/QuickAi.png';
 import QuickAiImage from './assets/work_logo/QuickAiImage.png';
@@ -243,6 +244,16 @@ export const projects = [
   },
   {
     id: 2,
+    title: "QuickBitNote",
+    description:
+      "A full-stack quiz-based platform designed for GATE/UGC NET students to practice previous year questions and create customized tests. The platform offers comprehensive profile stats and detailed results, helping students track and improve their preparation journey effectively.",
+    image: QuickBitNote,
+    tags: ["React JS", "Node.js", "MongoDB", "Express", "HTML", "CSS", "JavaScript"],
+    github: "#",
+    webapp: "https://quickbite-note.onrender.com/",
+  },
+  {
+    id: 3,
     title: "Smart Judiciary System",
     description:
       "An AI-powered solution designed to enhance judicial efficiency and transparency. The system utilizes natural language processing and machine learning algorithms to analyze legal documents, predict case outcomes, and provide insights for informed decision-making in the judicial process.",
@@ -252,7 +263,7 @@ export const projects = [
     webapp: "https://judiciary-case-backlog-reduction.onrender.com/",
   },
   {
-    id: 3,
+    id: 4,
     title: "QuickAi",
     description:
       "A comprehensive AI-powered platform that offers a wide range of AI tools and services, including  text generation, and code generation. The platform provides users with an intuitive interface to access various AI capabilities, making it a one-stop solution for all their AI needs.",
@@ -262,7 +273,7 @@ export const projects = [
     webapp: "https://quick-ai-40o7.onrender.com/",
   },
   {
-    id: 4,
+    id: 5git ,
     title: "QuickAiImage",
     description:
       "An AI-powered image generation platform that allows users to create unique and customized images using advanced machine learning algorithms. The platform provides an easy-to-use interface for generating high-quality images based on user input and preferences.",
