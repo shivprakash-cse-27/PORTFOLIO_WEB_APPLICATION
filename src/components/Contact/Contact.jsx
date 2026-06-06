@@ -191,7 +191,7 @@ const Contact = () => {
                 <input
                   type="text"
                   name="first_name"
-                  placeholder="Alex"
+                  placeholder="Shiv"
                   required
                   className={inputBase}
                   style={inputStyle}
@@ -201,7 +201,7 @@ const Contact = () => {
                 <input
                   type="text"
                   name="last_name"
-                  placeholder="Smith"
+                  placeholder="Prakash"
                   required
                   className={inputBase}
                   style={inputStyle}
@@ -214,7 +214,7 @@ const Contact = () => {
               <input
                 type="email"
                 name="user_email"
-                placeholder="alex@example.com"
+                placeholder="shiv@example.com"
                 required
                 className={inputBase}
                 style={inputStyle}
