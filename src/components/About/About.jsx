@@ -75,8 +75,8 @@ const About = () => {
             </a>
 
             <a
-              href={download}
-              download
+              href="https://1drv.ms/w/c/160cfd3ea7a1a0c1/IQCYLss1yln9ToV5TMDKDzE1AQ3EhefuIMCaTF36WTeNxIQ?e=aV6Jly"
+              Download
               className="px-10 py-2.5 rounded-full flex items-center gap-2 transition-all duration-300 hover:scale-105 active:scale-95"
               style={{
                 border: "1px solid var(--color-border)",
