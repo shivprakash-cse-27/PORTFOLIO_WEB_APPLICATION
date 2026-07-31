@@ -32,23 +32,31 @@
    🌙 Dark Theme (Default)
    ========================================================= */
 [data-theme="dark"] {
-  --color-background:       #050414;
-  --color-surface:          #0d081f;
-  --color-surface-alt:      #131025;
+  --color-background:       transparent;
+  --color-surface:          rgba(255, 255, 255, 0.05);
+  --color-surface-alt:      rgba(255, 255, 255, 0.03);
   --color-text-primary:     #ffffff;
-  --color-text-secondary:   #d1d5db;
-  --color-text-muted:       #9ca3af;
-  --color-primary:          #8245ec;
-  --color-primary-hover:    #9d6ef5;
-  --color-primary-light:    rgba(130, 69, 236, 0.15);
-  --color-border:           #374151;
-  --color-border-soft:      #1f2937;
-  --color-glass-bg:         rgba(5, 4, 20, 0.6);
-  --gradient-hero-from:     #b820e6;
-  --gradient-hero-to:       #da7d20;
-  --color-selection:        rgba(130, 69, 236, 0.35);
-  --shadow-card:            0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  --color-text-secondary:   #e2e8f0;
+  --color-text-muted:       #cbd5e1;
+  --color-primary:          #9353d3;
+  --color-primary-hover:    #a855f7;
+  --color-primary-light:    rgba(147, 83, 211, 0.15);
+  --color-border:           rgba(255, 255, 255, 0.15);
+  --color-border-soft:      rgba(255, 255, 255, 0.08);
+  --color-glass-bg:         rgba(0, 0, 0, 0.2);
+  --gradient-hero-from:     #c084fc;
+  --gradient-hero-to:       #f97316;
+  --color-selection:        rgba(147, 83, 211, 0.4);
+  --shadow-card:            0 8px 32px 0 rgba(0, 0, 0, 0.3);
   --shadow-inset:           inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .card-surface {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
 }
 
 /* =========================================================
