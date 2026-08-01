@@ -5,7 +5,7 @@ const TOTAL_FRAMES = 300;
 // Helper to format frame file numbers like 001, 002... 300
 const getFramePath = (index) => {
   const paddedIndex = String(index).padStart(3, "0");
-  return `/website bg/ezgif-frame-${paddedIndex}.jpg`;
+  return `/ezgif-15d05e2c40bf8e36-png-split/ezgif-frame-${paddedIndex}.png`;
 };
 
 const WebsiteBgAnimation = ({ opacity = 0.9, overlayColor = "rgba(0, 0, 0, 0.25)" }) => {
