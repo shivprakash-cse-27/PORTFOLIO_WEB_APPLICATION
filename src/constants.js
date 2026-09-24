@@ -224,68 +224,9 @@ export const education = [
 ];
 
 export const projects = [
+  
   {
-    id: 0,
-    title: "QuickBit",
-    description:
-      "Developed a scalable multi-vendor food delivery platform featuring real-time order tracking with Socket.io for seamless live updates. Implemented secure JWT-based authentication, OTP verification, and integrated the Razorpay payment gateway for smooth and reliable transactions. Designed and optimized a geo-location based delivery management system using MongoDB 2dsphere indexing to ensure efficient route handling and accurate location-based services.",
-    image: QuickBit,
-    tags: [" React.js", " Node.js", " Express.js", "MongoDB", " Socket.io", "Redux", "Razorpay", " Tailwind CSS",],
-    github: "https://github.com/shivprakash-cse-27/QuickBite",
-    webapp: "https://quickbite-vcji.onrender.com",
-  },
-  {
-    id: 1,
-    title: "QuickBitImage",
-    description:
-      "A full-stack quiz-based platform designed for GATE/UGC NET students to practice previous year questions and create customized tests. The platform offers comprehensive profile stats and detailed results, helping students track and improve their preparation journey effectively.",
-    image: QuickBitImage,
-    tags: ["React JS", "Node.js", "MongoDB", "Express", "HTML", "CSS", "JavaScript"],
-    github: "https://github.com/shivprakash-cse-27/QuickBiteImage",
-    webapp: "https://quickbiteimage.onrender.com",
-  },
-  {
-    id: 2,
-    title: "QuickBitNote",
-    description:
-      "A full-stack quiz-based platform designed for GATE/UGC NET students to practice previous year questions and create customized tests. The platform offers comprehensive profile stats and detailed results, helping students track and improve their preparation journey effectively.",
-    image: QuickBitNote,
-    tags: ["React JS", "Node.js", "MongoDB", "Express", "HTML", "CSS", "JavaScript"],
-    github: "https://github.com/shivprakash-cse-27/QuickBiteNote",
-    webapp: "https://quickbite-note.onrender.com/",
-  },
-  {
-    id: 3,
-    title: "Smart Judiciary System",
-    description:
-      "An AI-powered solution designed to enhance judicial efficiency and transparency. The system utilizes natural language processing and machine learning algorithms to analyze legal documents, predict case outcomes, and provide insights for informed decision-making in the judicial process.",
-    image: SJS,
-    tags: ["React JS", "API", "HTML", "CSS", "JavaScript"],
-    github: "https://github.com/shivprakash-cse-27/Judiciary-Case-Backlog-Reduction",
-    webapp: "https://judiciary-case-backlog-reduction.onrender.com/",
-  },
-  {
-    id: 4,
-    title: "QuickAi",
-    description:
-      "A comprehensive AI-powered platform that offers a wide range of AI tools and services, including  text generation, and code generation. The platform provides users with an intuitive interface to access various AI capabilities, making it a one-stop solution for all their AI needs.",
-    image: QuickAi,
-    tags: ["React JS", "Node.js", "MongoDB", "Express", "HTML", "CSS", "JavaScript"],
-    github: "https://github.com/shivprakash-cse-27/Quick-ai",
-    webapp: "https://quick-ai-40o7.onrender.com/",
-  },
-  {
-    id: 5 ,
-    title: "QuickAiImage",
-    description:
-      "An AI-powered image generation platform that allows users to create unique and customized images using advanced machine learning algorithms. The platform provides an easy-to-use interface for generating high-quality images based on user input and preferences.",
-    image: QuickAiImage,
-    tags: ["React JS", "Node.js", "MongoDB", "Express", "HTML", "CSS", "JavaScript"],
-    github: "https://github.com/shivprakash-cse-27/Quick-AI-Image-Studio",
-    webapp: "https://quick-ai-image-studio.onrender.com/",
-  },
-  {
-  id: 6,
+  id: 0,
   title: "AI Prompt Hub",
   description:
     "Developed a premium full-stack AI prompt sharing platform using Next.js 14, Node.js, Express.js, and MongoDB, featuring 50,000+ prompts across multiple categories. Implemented secure authentication with JWT, Google/GitHub OAuth, and OTP login, along with prompt saving, collections, likes, one-click copy, trending prompts, and an admin panel. Integrated Cloudinary for image uploads and built a responsive glassmorphism UI with Tailwind CSS and Framer Motion, supporting Free, Pro, and Team pricing tiers.",
@@ -306,7 +247,7 @@ export const projects = [
 },
 
 {
-  id: 7,
+  id: 1,
   title: "TemplateHub Pro",
   description:
     "Developed a full-stack marketplace for developers and designers to browse, preview, and download website templates and reusable UI components. Built with Next.js 16, Node.js, Express.js, MongoDB, and Cloudinary, featuring JWT authentication, admin CRUD management, template filtering, code snippet copying, and file uploads. Implemented real-time customer support chat using Socket.io with typing and read indicators, along with Zustand for efficient client-side state management and a responsive dark/light glassmorphism UI.",
@@ -325,6 +266,66 @@ export const projects = [
   github: "https://github.com/shivprakash-cse-27/Template-Hub",
   webapp: "https://template-hub-umber.vercel.app/",
 },
+  {
+    id: 2,
+    title: "QuickBit",
+    description:
+      "Developed a scalable multi-vendor food delivery platform featuring real-time order tracking with Socket.io for seamless live updates. Implemented secure JWT-based authentication, OTP verification, and integrated the Razorpay payment gateway for smooth and reliable transactions. Designed and optimized a geo-location based delivery management system using MongoDB 2dsphere indexing to ensure efficient route handling and accurate location-based services.",
+    image: QuickBit,
+    tags: [" React.js", " Node.js", " Express.js", "MongoDB", " Socket.io", "Redux", "Razorpay", " Tailwind CSS",],
+    github: "https://github.com/shivprakash-cse-27/QuickBite",
+    webapp: "https://quickbite-vcji.onrender.com",
+  },
+  {
+    id: 3,
+    title: "QuickBitImage",
+    description:
+      "A full-stack quiz-based platform designed for GATE/UGC NET students to practice previous year questions and create customized tests. The platform offers comprehensive profile stats and detailed results, helping students track and improve their preparation journey effectively.",
+    image: QuickBitImage,
+    tags: ["React JS", "Node.js", "MongoDB", "Express", "HTML", "CSS", "JavaScript"],
+    github: "https://github.com/shivprakash-cse-27/QuickBiteImage",
+    webapp: "https://quickbiteimage.onrender.com",
+  },
+  {
+    id: 4,
+    title: "QuickBitNote",
+    description:
+      "A full-stack quiz-based platform designed for GATE/UGC NET students to practice previous year questions and create customized tests. The platform offers comprehensive profile stats and detailed results, helping students track and improve their preparation journey effectively.",
+    image: QuickBitNote,
+    tags: ["React JS", "Node.js", "MongoDB", "Express", "HTML", "CSS", "JavaScript"],
+    github: "https://github.com/shivprakash-cse-27/QuickBiteNote",
+    webapp: "https://quickbite-note.onrender.com/",
+  },
+  {
+    id: 5,
+    title: "Smart Judiciary System",
+    description:
+      "An AI-powered solution designed to enhance judicial efficiency and transparency. The system utilizes natural language processing and machine learning algorithms to analyze legal documents, predict case outcomes, and provide insights for informed decision-making in the judicial process.",
+    image: SJS,
+    tags: ["React JS", "API", "HTML", "CSS", "JavaScript"],
+    github: "https://github.com/shivprakash-cse-27/Judiciary-Case-Backlog-Reduction",
+    webapp: "https://judiciary-case-backlog-reduction.onrender.com/",
+  },
+  {
+    id: 6,
+    title: "QuickAi",
+    description:
+      "A comprehensive AI-powered platform that offers a wide range of AI tools and services, including  text generation, and code generation. The platform provides users with an intuitive interface to access various AI capabilities, making it a one-stop solution for all their AI needs.",
+    image: QuickAi,
+    tags: ["React JS", "Node.js", "MongoDB", "Express", "HTML", "CSS", "JavaScript"],
+    github: "https://github.com/shivprakash-cse-27/Quick-ai",
+    webapp: "https://quick-ai-40o7.onrender.com/",
+  },
+  {
+    id: 7 ,
+    title: "QuickAiImage",
+    description:
+      "An AI-powered image generation platform that allows users to create unique and customized images using advanced machine learning algorithms. The platform provides an easy-to-use interface for generating high-quality images based on user input and preferences.",
+    image: QuickAiImage,
+    tags: ["React JS", "Node.js", "MongoDB", "Express", "HTML", "CSS", "JavaScript"],
+    github: "https://github.com/shivprakash-cse-27/Quick-AI-Image-Studio",
+    webapp: "https://quick-ai-image-studio.onrender.com/",
+  },
 
 
   //
