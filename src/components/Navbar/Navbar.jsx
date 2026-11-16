@@ -1,472 +1,153 @@
-import React, { useState, useEffect, useRef } from "react";
-import { FiMenu, FiX } from "react-icons/fi";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import React, { useState, useEffect } from "react";
+import { FiMenu, FiX, FiSend } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
-import { useTheme } from "../../context/ThemeContext";
-import ThemeSelector from "./ThemeSelector";
 
-const menuItems = [
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
-  { id: "work", label: "Projects" },
-  { id: "education", label: "Education" },
+const navLinks = [
+  { label: "About Me", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#work" },
+  { label: "Experience", href: "#experience" },
 ];
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
   const [isScrolled, setIsScrolled] = useState(false);
-  const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0, opacity: 0 });
-  const navRef = useRef(null);
-  const itemRefs = useRef({});
-  const { theme, toggleTheme } = useTheme();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 30);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Update sliding indicator position
-  useEffect(() => {
-    if (activeSection && itemRefs.current[activeSection]) {
-      const el = itemRefs.current[activeSection];
-      const navEl = navRef.current;
-      if (el && navEl) {
-        const elRect = el.getBoundingClientRect();
-        const navRect = navEl.getBoundingClientRect();
-        setIndicatorStyle({
-          left: elRect.left - navRect.left,
-          width: elRect.width,
-          opacity: 1,
-        });
-      }
-    } else {
-      setIndicatorStyle((s) => ({ ...s, opacity: 0 }));
+  const handleScrollTo = (e, href) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    if (href === "#home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
     }
-  }, [activeSection]);
-
-  const handleMenuItemClick = (sectionId) => {
-    setActiveSection(sectionId);
-    setIsOpen(false);
-    const section = document.getElementById(sectionId);
-    if (section) section.scrollIntoView({ behavior: "smooth" });
+    const target = document.querySelector(href);
+    if (target) {
+      const topOffset = 80;
+      const elementPosition = target.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - topOffset;
+      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+    }
   };
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 200, damping: 50, mass: 1 }}
-        style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 50,
-          padding: "0 clamp(20px, 5vw, 80px)",
-          backgroundColor: isScrolled ? "var(--color-glass-bg)" : "transparent",
-          backdropFilter: isScrolled ? "blur(20px)" : "none",
-          WebkitBackdropFilter: isScrolled ? "blur(20px)" : "none",
-          borderBottom: isScrolled
-            ? "1px solid var(--color-border-soft)"
-            : "1px solid transparent",
-          transition: "background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease",
-          boxShadow: isScrolled ? "0 4px 40px rgba(0,0,0,0.08)" : "none",
-        }}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled
+            ? "bg-[#060606]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.8)] py-4"
+            : "bg-transparent py-6 sm:py-7"
+        }`}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            height: "68px",
-            maxWidth: "1200px",
-            margin: "0 auto",
-            width: "100%",
-          }}
-        >
-          {/* ── Logo ── */}
-          <motion.div
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            style={{
-              fontSize: "17px",
-              fontWeight: 700,
-              letterSpacing: "-0.01em",
-              cursor: "pointer",
-              userSelect: "none",
-              display: "flex",
-              alignItems: "center",
-              gap: "1px",
-            }}
+        <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 xl:px-20 2xl:px-24 flex items-center justify-between">
+          
+          {/* ── Left: </> Shiv Prakash Brand Logo ── */}
+          <a
+            href="#home"
+            onClick={(e) => handleScrollTo(e, "#home")}
+            className="flex items-center gap-3 cursor-pointer select-none group"
           >
-            <span style={{ color: "var(--color-primary)", fontWeight: 400, fontSize: "19px" }}>&lt;</span>
-            <span style={{ color: "var(--color-text-primary)" }}>Shiv</span>
-            <span style={{ color: "var(--color-primary)", opacity: 0.6 }}>/</span>
-            <span style={{ color: "var(--color-text-primary)" }}>Prakash</span>
-            <span style={{ color: "var(--color-primary)", fontWeight: 400, fontSize: "19px" }}>&gt;</span>
-          </motion.div>
+            <span className="text-[#FF1E42] text-2xl sm:text-3xl font-black tracking-tighter drop-shadow-[0_0_14px_rgba(255,30,66,0.85)] group-hover:scale-105 transition-transform">
+              &lt;/&gt;
+            </span>
+            <span className="text-xl sm:text-2xl font-black tracking-tight">
+              <span className="text-white">Shiv </span>
+              <span className="text-[#FF1E42] drop-shadow-[0_0_16px_rgba(255,30,66,0.7)]">
+                Prakash
+              </span>
+            </span>
+          </a>
 
-          {/* ── Desktop Nav ── */}
-          <div
-            ref={navRef}
-            style={{
-              display: "none",
-              alignItems: "center",
-              gap: "4px",
-              position: "relative",
-            }}
-            className="desktop-nav"
-          >
-            {/* Sliding pill indicator */}
-            <div
-              style={{
-                position: "absolute",
-                bottom: "-4px",
-                height: "2px",
-                borderRadius: "99px",
-                background: "var(--color-primary)",
-                transition: "left 0.35s cubic-bezier(0.34,1.4,0.64,1), width 0.35s cubic-bezier(0.34,1.4,0.64,1), opacity 0.2s ease",
-                ...indicatorStyle,
-              }}
-            />
-
-            {menuItems.map((item) => {
-              const isActive = activeSection === item.id;
-              return (
-                <button
-                  key={item.id}
-                  ref={(el) => (itemRefs.current[item.id] = el)}
-                  onClick={() => handleMenuItemClick(item.id)}
-                  style={{
-                    padding: "8px 16px",
-                    borderRadius: "10px",
-                    border: "none",
-                    background: isActive ? "var(--color-primary-light)" : "transparent",
-                    color: isActive ? "var(--color-primary)" : "var(--color-text-secondary)",
-                    fontSize: "14px",
-                    fontWeight: isActive ? 600 : 500,
-                    cursor: "pointer",
-                    transition: "all 0.2s ease",
-                    letterSpacing: "0.01em",
-                    whiteSpace: "nowrap",
-                  }}
-                  onMouseEnter={(e) => {
-                    if (!isActive) {
-                      e.currentTarget.style.background = "var(--color-primary-light)";
-                      e.currentTarget.style.color = "var(--color-primary)";
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    if (!isActive) {
-                      e.currentTarget.style.background = "transparent";
-                      e.currentTarget.style.color = "var(--color-text-secondary)";
-                    }
-                  }}
+          {/* ── Right: Desktop Nav Links & Contact Me CTA ── */}
+          <div className="hidden md:flex items-center gap-8 xl:gap-12">
+            <nav className="flex items-center gap-7 xl:gap-9">
+              {navLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={(e) => handleScrollTo(e, link.href)}
+                  className="text-sm xl:text-base font-medium text-white/90 hover:text-[#FF1E42] transition-colors duration-200 cursor-pointer"
                 >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
+                  {link.label}
+                </a>
+              ))}
+            </nav>
 
-          {/* ── Right Side ── */}
-          <div
-            style={{
-              display: "none",
-              alignItems: "center",
-              gap: "6px",
-            }}
-            className="desktop-right"
-          >
-            {/* Divider */}
-            <div
-              style={{
-                width: "1px",
-                height: "22px",
-                background: "var(--color-border)",
-                margin: "0 8px",
-                opacity: 0.5,
-              }}
-            />
-            {[
-              { href: "https://github.com/shivprakash-cse-27", Icon: FaGithub, label: "GitHub" },
-              { href: "https://www.linkedin.com/in/shiv-prakash-984914324", Icon: FaLinkedin, label: "LinkedIn" },
-            ].map(({ href, Icon, label }) => (
-              <motion.a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.1, y: -1 }}
-                whileTap={{ scale: 0.93 }}
-                title={label}
-                style={{
-                  width: "36px",
-                  height: "36px",
-                  borderRadius: "10px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "var(--color-text-secondary)",
-                  border: "1px solid var(--color-border)",
-                  background: "var(--color-surface-alt)",
-                  transition: "color 0.2s, border-color 0.2s, background 0.2s",
-                  textDecoration: "none",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "var(--color-primary)";
-                  e.currentTarget.style.borderColor = "var(--color-primary)";
-                  e.currentTarget.style.background = "var(--color-primary-light)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "var(--color-text-secondary)";
-                  e.currentTarget.style.borderColor = "var(--color-border)";
-                  e.currentTarget.style.background = "var(--color-surface-alt)";
-                }}
-              >
-                <Icon size={17} />
-              </motion.a>
-            ))}
-
-            <div style={{ marginLeft: "4px" }}>
-              <ThemeSelector />
-            </div>
-          </div>
-
-          {/* ── Mobile Hamburger ── */}
-          <div
-            style={{ display: "flex", alignItems: "center", gap: "10px" }}
-            className="mobile-controls"
-          >
-            <ThemeSelector />
-            <motion.button
-              onClick={() => setIsOpen((o) => !o)}
-              whileTap={{ scale: 0.9 }}
-              style={{
-                width: "40px",
-                height: "40px",
-                borderRadius: "12px",
-                border: "1px solid var(--color-border)",
-                background: "var(--color-surface-alt)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "pointer",
-                color: "var(--color-primary)",
-              }}
+            {/* Contact Me Red Pill CTA */}
+            <motion.a
+              href="#contact"
+              onClick={(e) => handleScrollTo(e, "#contact")}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#FF1E42] hover:bg-[#FF0033] text-white font-bold text-sm tracking-wide shadow-[0_0_22px_rgba(255,30,66,0.7)] hover:shadow-[0_0_32px_rgba(255,30,66,0.95)] transition-all cursor-pointer"
             >
-              <AnimatePresence mode="wait" initial={false}>
-                {isOpen ? (
-                  <motion.span
-                    key="close"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    <FiX size={20} />
-                  </motion.span>
-                ) : (
-                  <motion.span
-                    key="open"
-                    initial={{ rotate: 90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    <FiMenu size={20} />
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </motion.button>
+              <FiSend size={15} className="transform -rotate-12" />
+              <span>Contact Me</span>
+            </motion.a>
           </div>
+
+          {/* ── Mobile Hamburger Button ── */}
+          <div className="flex md:hidden items-center">
+            <button
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white cursor-pointer"
+            >
+              {mobileMenuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
+            </button>
+          </div>
+
         </div>
-      </motion.nav>
+      </header>
 
       {/* ── Mobile Drawer ── */}
       <AnimatePresence>
-        {isOpen && (
+        {mobileMenuOpen && (
           <>
-            {/* Backdrop */}
             <motion.div
-              key="backdrop"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setIsOpen(false)}
-              style={{
-                position: "fixed",
-                inset: 0,
-                zIndex: 40,
-                background: "rgba(0,0,0,0.4)",
-                backdropFilter: "blur(4px)",
-              }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 z-40 bg-black/80 backdrop-blur-md md:hidden"
             />
-
-            {/* Drawer panel */}
             <motion.div
-              key="drawer"
-              initial={{ opacity: 0, y: -20, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              style={{
-                position: "fixed",
-                top: "80px",
-                left: "50%",
-                transform: "translateX(-50%)",
-                width: "min(calc(100vw - 32px), 360px)",
-                zIndex: 49,
-                borderRadius: "20px",
-                background: "var(--color-glass-bg)",
-                backdropFilter: "blur(24px)",
-                WebkitBackdropFilter: "blur(24px)",
-                border: "1px solid var(--color-border)",
-                boxShadow: "0 24px 60px rgba(0,0,0,0.2)",
-                padding: "8px 8px 16px",
-                overflow: "hidden",
-              }}
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.25 }}
+              className="fixed top-20 left-4 right-4 z-40 p-6 rounded-3xl bg-[#0e070b]/95 border border-white/15 backdrop-blur-2xl shadow-2xl flex flex-col gap-4 md:hidden"
             >
-              {/* Nav items */}
-              <div style={{ padding: "8px 0" }}>
-                {menuItems.map((item, i) => {
-                  const isActive = activeSection === item.id;
-                  return (
-                    <motion.button
-                      key={item.id}
-                      initial={{ opacity: 0, x: -12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.05, duration: 0.2 }}
-                      onClick={() => handleMenuItemClick(item.id)}
-                      style={{
-                        width: "100%",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        padding: "12px 16px",
-                        borderRadius: "12px",
-                        border: "none",
-                        background: isActive ? "var(--color-primary-light)" : "transparent",
-                        color: isActive ? "var(--color-primary)" : "var(--color-text-secondary)",
-                        fontSize: "15px",
-                        fontWeight: isActive ? 600 : 500,
-                        cursor: "pointer",
-                        transition: "all 0.2s",
-                        textAlign: "left",
-                        letterSpacing: "0.01em",
-                      }}
-                      onMouseEnter={(e) => {
-                        if (!isActive) {
-                          e.currentTarget.style.background = "var(--color-primary-light)";
-                          e.currentTarget.style.color = "var(--color-primary)";
-                        }
-                      }}
-                      onMouseLeave={(e) => {
-                        if (!isActive) {
-                          e.currentTarget.style.background = "transparent";
-                          e.currentTarget.style.color = "var(--color-text-secondary)";
-                        }
-                      }}
-                    >
-                      {item.label}
-                      {isActive && (
-                        <span
-                          style={{
-                            width: "6px",
-                            height: "6px",
-                            borderRadius: "50%",
-                            background: "var(--color-primary)",
-                            display: "inline-block",
-                          }}
-                        />
-                      )}
-                    </motion.button>
-                  );
-                })}
-              </div>
-
-              {/* Divider */}
-              <div
-                style={{
-                  height: "1px",
-                  background: "var(--color-border)",
-                  margin: "8px 16px",
-                  opacity: 0.5,
-                }}
-              />
-
-              {/* Social + theme row */}
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "8px 12px 4px",
-                }}
+              {navLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={(e) => handleScrollTo(e, link.href)}
+                  className="text-base font-semibold text-zinc-200 hover:text-white py-2 px-3 rounded-xl hover:bg-white/5 transition-all"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href="#contact"
+                onClick={(e) => handleScrollTo(e, "#contact")}
+                className="mt-2 w-full py-3 rounded-full bg-[#FF1E42] text-white text-center font-bold text-sm flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,30,66,0.7)]"
               >
-                <div style={{ display: "flex", gap: "8px" }}>
-                  {[
-                    { href: "https://github.com/shivprakash-cse-27", Icon: FaGithub, label: "GitHub" },
-                    { href: "https://www.linkedin.com/in/shiv-prakash-984914324", Icon: FaLinkedin, label: "LinkedIn" },
-                  ].map(({ href, Icon, label }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={label}
-                      style={{
-                        width: "38px",
-                        height: "38px",
-                        borderRadius: "10px",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        color: "var(--color-text-secondary)",
-                        border: "1px solid var(--color-border)",
-                        background: "var(--color-surface-alt)",
-                        transition: "all 0.2s",
-                        textDecoration: "none",
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.color = "var(--color-primary)";
-                        e.currentTarget.style.borderColor = "var(--color-primary)";
-                        e.currentTarget.style.background = "var(--color-primary-light)";
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.color = "var(--color-text-secondary)";
-                        e.currentTarget.style.borderColor = "var(--color-border)";
-                        e.currentTarget.style.background = "var(--color-surface-alt)";
-                      }}
-                    >
-                      <Icon size={17} />
-                    </a>
-                  ))}
-                </div>
-                <ThemeSelector />
-              </div>
+                <FiSend size={16} />
+                <span>Contact Me</span>
+              </a>
             </motion.div>
           </>
         )}
       </AnimatePresence>
-
-      {/* ── Responsive CSS ── */}
-      <style>{`
-        @media (min-width: 768px) {
-          .desktop-nav { display: flex !important; }
-          .desktop-right { display: flex !important; }
-          .mobile-controls { display: none !important; }
-        }
-        @media (max-width: 767px) {
-          .desktop-nav { display: none !important; }
-          .desktop-right { display: none !important; }
-          .mobile-controls { display: flex !important; }
-        }
-      `}</style>
     </>
   );
 };

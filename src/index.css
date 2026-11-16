@@ -5,193 +5,41 @@
 @tailwind utilities;
 
 /* =========================================================
-   🎨 DESIGN TOKENS — Dark Mode (default)
+   🎬 CINEMATIC RED DESIGN TOKENS (Sole Active Theme)
    ========================================================= */
-/* =========================================================
-   🎨 DESIGN TOKENS — Base Dark (Common for all)
-   ========================================================= */
-:root {
+:root,
+[data-theme="cinematic-red"],
+[data-theme="dark"] {
+  --color-background:       #050505;
+  --color-surface:          rgba(15, 10, 12, 0.75);
+  --color-surface-alt:      rgba(255, 255, 255, 0.04);
   --color-text-primary:     #ffffff;
-  --color-text-secondary:   #d1d5db;
-  --color-text-muted:       #9ca3af;
+  --color-text-secondary:   #b8b8b8;
+  --color-text-muted:       #8a8a8a;
   --color-text-inverse:     #050414;
+  --color-primary:          #ff0033;
+  --color-primary-hover:    #ff1028;
+  --color-primary-light:    rgba(255, 0, 51, 0.16);
+  --color-border:           rgba(255, 255, 255, 0.12);
+  --color-border-soft:      rgba(255, 255, 255, 0.06);
+  --color-glass-bg:         rgba(15, 10, 12, 0.85);
+  --gradient-hero-from:     #ff0033;
+  --gradient-hero-to:       #8b0015;
+  --color-selection:        rgba(255, 0, 51, 0.4);
+  --shadow-card:            0 16px 40px rgba(0, 0, 0, 0.75), 0 0 20px rgba(255, 0, 51, 0.15);
+  --shadow-inset:           inset 0 1px 1px rgba(255, 255, 255, 0.08);
+  --shadow-button:          0 0 25px rgba(255, 16, 40, 0.6), 0 4px 15px rgba(0, 0, 0, 0.5);
+  --shadow-button-pressed:  inset 0 2px 6px rgba(0, 0, 0, 0.5);
   --color-success:          #22c55e;
   --color-warning:          #f59e0b;
   --color-error:            #ef4444;
   --color-info:             #0ea5e9;
-  --color-border:           #374151;
-  --color-border-soft:      #1f2937;
   --color-grid-line:        #5151512d;
   --color-grid-line-2:      #4f4f4f2e;
 }
 
 /* =========================================================
-   🔵 Blue Theme (Default)
-   ========================================================= */
-/* =========================================================
-   🌙 Dark Theme (Default)
-   ========================================================= */
-[data-theme="dark"] {
-  --color-background:       transparent;
-  --color-surface:          rgba(255, 255, 255, 0.05);
-  --color-surface-alt:      rgba(255, 255, 255, 0.03);
-  --color-text-primary:     #ffffff;
-  --color-text-secondary:   #e2e8f0;
-  --color-text-muted:       #cbd5e1;
-  --color-primary:          #9353d3;
-  --color-primary-hover:    #a855f7;
-  --color-primary-light:    rgba(147, 83, 211, 0.15);
-  --color-border:           rgba(255, 255, 255, 0.15);
-  --color-border-soft:      rgba(255, 255, 255, 0.08);
-  --color-glass-bg:         rgba(0, 0, 0, 0.2);
-  --gradient-hero-from:     #c084fc;
-  --gradient-hero-to:       #f97316;
-  --color-selection:        rgba(147, 83, 211, 0.4);
-  --shadow-card:            0 8px 32px 0 rgba(0, 0, 0, 0.3);
-  --shadow-inset:           inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
-}
-
-[data-theme="dark"] .card-surface {
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-}
-
-/* =========================================================
-   ☀️ Light Theme
-   ========================================================= */
-[data-theme="light"] {
-  --color-background:       #ffffff;
-  --color-surface:          #f9fafb;
-  --color-surface-alt:      #f3f4f6;
-  --color-text-primary:     #111827;
-  --color-text-secondary:   #374151;
-  --color-text-muted:       #6b7280;
-  --color-primary:          #7c3aed;
-  --color-primary-hover:    #6d28d9;
-  --color-primary-light:    #ede9fe;
-  --color-border:           #e5e7eb;
-  --color-border-soft:      #f1f5f9;
-  --color-glass-bg:         rgba(255, 255, 255, 0.7);
-  --gradient-hero-from:     #7c3aed;
-  --gradient-hero-to:       #ea580c;
-  --color-selection:        #ddd6fe;
-  --shadow-card:            0 10px 25px -5px rgba(0, 0, 0, 0.1);
-  --shadow-inset:           inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
-}
-
-/* =========================================================
-   🐚 Neumorphism (Soft UI) Theme
-   ========================================================= */
-[data-theme="neumorphism"] {
-  --color-background:       #e0e0e0;
-  --color-surface:          #e0e0e0;
-  --color-surface-alt:      #e0e0e0;
-  --color-text-primary:     #444444;
-  --color-text-secondary:   #666666;
-  --color-text-muted:       #888888;
-  --color-primary:          #555555;
-  --color-primary-hover:    #333333;
-  --color-primary-light:    #d0d0d0;
-  --color-border:           rgba(0, 0, 0, 0.05);
-  --color-border-soft:      rgba(255, 255, 255, 0.3);
-  --color-glass-bg:         rgba(224, 224, 224, 0.8);
-  --gradient-hero-from:     #666666;
-  --gradient-hero-to:       #999999;
-  --color-selection:        #cccccc;
-  
-  /* Neumorphic Shadows */
-  --shadow-card:            8px 8px 15px #bebebe, -8px -8px 15px #ffffff;
-  --shadow-inset:           inset 5px 5px 10px #bebebe, inset -5px -5px 10px #ffffff;
-  --shadow-button:          5px 5px 10px #bebebe, -5px -5px 10px #ffffff;
-  --shadow-button-pressed:  inset 2px 2px 5px #bebebe, inset -2px -2px 5px #ffffff;
-}
-
-/* =========================================================
-   🌑 Dark Neumorphism Theme
-   ========================================================= */
-[data-theme="dark-neumorphism"] {
-  --color-background:       #1e1e24;
-  --color-surface:          #1e1e24;
-  --color-surface-alt:      #1e1e24;
-  --color-text-primary:     #ffffff;
-  --color-text-secondary:   #b0b0b0;
-  --color-text-muted:       #888888;
-  --color-primary:          #8245ec;
-  --color-primary-hover:    #9d6ef5;
-  --color-primary-light:    rgba(130, 69, 236, 0.2);
-  --color-border:           rgba(255, 255, 255, 0.05);
-  --color-border-soft:      rgba(0, 0, 0, 0.3);
-  --color-glass-bg:         rgba(30, 30, 36, 0.8);
-  --gradient-hero-from:     #8245ec;
-  --gradient-hero-to:       #b820e6;
-  --color-selection:        rgba(130, 69, 236, 0.4);
-  
-  /* Dark Neumorphic Shadows */
-  --shadow-card:            8px 8px 15px #151519, -8px -8px 15px #27272f;
-  --shadow-inset:           inset 5px 5px 10px #151519, inset -5px -5px 10px #27272f;
-  --shadow-button:          5px 5px 10px #151519, -5px -5px 10px #27272f;
-  --shadow-button-pressed:  inset 2px 2px 5px #151519, inset -2px -2px 5px #27272f;
-}
-
-/* =========================================================
-   🪟 Glassmorphism Dark Theme
-   ========================================================= */
-[data-theme="glassmorphism-dark"] {
-  --color-background:       #0d0d1a;
-  --color-surface:          rgba(25, 25, 45, 0.2);
-  --color-surface-alt:      rgba(25, 25, 45, 0.4);
-  --color-text-primary:     #ffffff;
-  --color-text-secondary:   #d1d5db;
-  --color-text-muted:       #9ca3af;
-  --color-primary:          #4f46e5;
-  --color-primary-hover:    #6366f1;
-  --color-primary-light:    rgba(79, 70, 229, 0.2);
-  --color-border:           rgba(255, 255, 255, 0.1);
-  --color-border-soft:      rgba(255, 255, 255, 0.05);
-  --color-glass-bg:         rgba(13, 13, 26, 0.6);
-  --gradient-hero-from:     #4f46e5;
-  --gradient-hero-to:       #ec4899;
-  --color-selection:        rgba(79, 70, 229, 0.4);
-  
-  /* Glassmorphism Shadows */
-  --shadow-card:            0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  --shadow-inset:           inset 0 1px 2px rgba(255, 255, 255, 0.1);
-  --shadow-button:          0 4px 15px rgba(0, 0, 0, 0.2);
-  --shadow-button-pressed:  inset 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-/* =========================================================
-   🤖 Cyberpunk Theme
-   ========================================================= */
-[data-theme="cyberpunk"] {
-  --color-background:       #050914; /* Dark brushed metal base */
-  --color-surface:          rgba(10, 15, 36, 0.75); /* Glassmorphism surface */
-  --color-surface-alt:      #0b1221;
-  --color-text-primary:     #e0f2fe; /* White highlights */
-  --color-text-secondary:   #67e8f9; /* Neon cyan */
-  --color-text-muted:       #3b82f6;
-  --color-primary:          #06b6d4; /* Neon cyan */
-  --color-primary-hover:    #f43f5e; /* Crimson red */
-  --color-primary-light:    rgba(6, 182, 212, 0.2);
-  --color-border:           #06b6d4; /* Metallic cyan borders */
-  --color-border-soft:      #1e3a8a;
-  --color-glass-bg:         rgba(5, 9, 20, 0.65);
-  --gradient-hero-from:     #ec4899; /* Neon purple */
-  --gradient-hero-to:       #eab308; /* Amber orange */
-  --color-selection:        rgba(6, 182, 212, 0.4);
-  
-  /* Cyberpunk specifics */
-  --shadow-card:            0 0 15px rgba(6, 182, 212, 0.25), inset 0 0 10px rgba(6, 182, 212, 0.1);
-  --shadow-inset:           inset 0 0 8px rgba(244, 63, 94, 0.4); /* red inner glow */
-  --shadow-button:          0 0 15px rgba(6, 182, 212, 0.5), inset 0 0 8px rgba(255, 255, 255, 0.4);
-  --shadow-button-pressed:  inset 0 0 20px rgba(6, 182, 212, 0.9), 0 0 5px rgba(6, 182, 212, 0.4);
-}
-
-/* =========================================================
-   🌐 Global Resets using CSS Variables
+   🌐 Global Resets
    ========================================================= */
 * {
   font-family: "Poppins", sans-serif;
@@ -202,122 +50,42 @@ html {
 }
 
 body {
-  background-color: var(--color-background);
-  color: var(--color-text-primary);
-  transition: background-color 0.35s ease, color 0.35s ease;
+  background-color: var(--color-background, #050505);
+  color: var(--color-text-primary, #ffffff);
+  min-height: 100vh;
 }
 
 ::selection {
   background-color: var(--color-selection);
-  color: var(--color-text-primary);
+  color: #ffffff;
 }
 
 /* =========================================================
-   🔘 Theme Toggle Button
-   ========================================================= */
-/* =========================================================
-   🔘 Neumorphic Theme Switch
-   ========================================================= */
-/* From Uiverse.io by chase2k25 */ 
-.switch-container {
-  position: relative;
-  width: 120px;
-  height: 48px;
-  background: var(--color-surface-alt);
-  border-radius: 50px;
-  box-shadow:
-    inset -4px -4px 8px var(--color-border-soft),
-    inset 4px 4px 8px rgba(0, 0, 0, 0.2);
-  transition: all 0.3s ease;
-}
-
-/* Hidden Checkbox */
-.toggle-checkbox {
-  display: none;
-}
-
-/* Switch Label (Interactive Area) */
-.switch {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  transform: translateY(-50%);
-  border-radius: 50px;
-  overflow: hidden;
-  cursor: pointer;
-}
-
-/* Toggle Button */
-.toggle {
-  position: absolute;
-  width: 60px;
-  height: 38px;
-  background: linear-gradient(145deg, var(--color-surface), var(--color-border));
-  border-radius: 50px;
-  top: 5px;
-  left: 5px;
-  box-shadow:
-    -2px -2px 6px rgba(255, 255, 255, 0.1),
-    2px 2px 6px rgba(0, 0, 0, 0.4);
-  transition: all 0.3s ease-in-out;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding-left: 10px;
-}
-
-/* LED Light */
-.led {
-  width: 8px;
-  height: 8px;
-  background: grey;
-  border-radius: 50%;
-  box-shadow: 0 0 8px 1px rgba(0, 0, 0, 0.2);
-  transition: all 0.3s ease-in-out;
-}
-
-/* Active State for Toggle (ON) */
-.toggle-checkbox:checked + .switch .toggle {
-  left: 55px;
-  background: linear-gradient(145deg, var(--color-primary-light), var(--color-primary));
-  box-shadow:
-    -2px -2px 6px rgba(255, 255, 255, 0.05),
-    2px 2px 6px rgba(0, 0, 0, 0.5);
-}
-
-.toggle-checkbox:checked + .switch .led {
-  background: #ffcc00;
-  box-shadow: 0 0 12px 3px #ffcc00;
-}
-
-/* Hover Effect */
-.switch:hover .toggle {
-  box-shadow:
-    -3px -3px 9px rgba(255, 255, 255, 0.15),
-    3px 3px 9px rgba(0, 0, 0, 0.5);
-}
-
-.theme-toggle-btn {
-  display: none; /* Hide old toggle */
-}
-
-/* =========================================================
-   🃏 Shared Card / Surface Token utility classes
-   ========================================================= */
-/* =========================================================
-   🃏 Shared Card / Surface Token utility classes
+   🃏 Card & Surface Styles (High-Gloss Cinematic Finish)
    ========================================================= */
 .card-surface {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 1.5rem; /* Smoother corners as requested */
-  box-shadow: var(--shadow-card);
-  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: linear-gradient(180deg, rgba(28, 16, 22, 0.82) 0%, rgba(12, 8, 12, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    0 16px 40px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(255, 0, 51, 0.1);
+  border-radius: 1.5rem;
+  transition: all 0.35s ease;
 }
 
-/* Neumorphic button style */
+.card-surface:hover {
+  border-color: rgba(255, 0, 51, 0.7) !important;
+  border-top-color: rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.35),
+    0 20px 50px rgba(0, 0, 0, 0.9), 
+    0 0 35px rgba(255, 0, 51, 0.35) !important;
+}
+
 .btn-neumorphic {
   background: var(--color-surface);
   border-radius: 12px;
@@ -330,81 +98,18 @@ body {
   transform: scale(0.98);
 }
 
-/* Cyberpunk Specific Overrides */
-[data-theme="cyberpunk"] .card-surface {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  background: linear-gradient(135deg, rgba(10, 15, 36, 0.8) 0%, rgba(5, 9, 20, 0.9) 100%);
-}
-
-[data-theme="cyberpunk"] .card-surface:hover {
-  border-color: var(--color-primary-hover);
-  box-shadow: 0 0 25px rgba(244, 63, 94, 0.4), inset 0 0 15px rgba(6, 182, 212, 0.2);
-  transform: translateY(-2px);
-}
-
-[data-theme="cyberpunk"] .btn-neumorphic {
-  border: 1px solid var(--color-border);
-  background: linear-gradient(145deg, rgba(10, 15, 36, 0.8), rgba(5, 9, 20, 0.9));
-  color: var(--color-text-primary);
-  text-shadow: 0 0 5px var(--color-primary);
-}
-
-[data-theme="cyberpunk"] .btn-neumorphic:hover {
-  border-color: var(--color-primary-hover);
-  box-shadow: 0 0 20px rgba(244, 63, 94, 0.6), inset 0 0 10px rgba(255, 255, 255, 0.5);
-  text-shadow: 0 0 8px var(--color-primary-hover);
-}
-
-/* Input neumorphic style */
 .input-neumorphic {
   background: var(--color-surface);
-  border: none;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
   box-shadow: var(--shadow-inset);
   padding: 0.75rem 1rem;
   outline: none;
-}
-
-[data-theme="cyberpunk"] .input-neumorphic {
-  border: 1px solid var(--color-border-soft);
-  background: rgba(5, 9, 20, 0.8);
   color: var(--color-text-primary);
 }
 
-[data-theme="cyberpunk"] .input-neumorphic:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 15px rgba(6, 182, 212, 0.5), inset 0 0 5px rgba(6, 182, 212, 0.3);
-}
-
-/* Glassmorphism Dark Specific Overrides */
-[data-theme="glassmorphism-dark"] .card-surface {
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
-}
-
-[data-theme="glassmorphism-dark"] .card-surface:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
-}
-
-[data-theme="glassmorphism-dark"] .btn-neumorphic {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-[data-theme="glassmorphism-dark"] .btn-neumorphic:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
 /* =========================================================
-   🛠️ Clip-path utilities (preserved from original)
+   🛠️ Clip-path Utilities
    ========================================================= */
 @layer utilities {
   .clip-path-custom {
@@ -416,4 +121,249 @@ body {
   .clip-path-custom-3 {
     clip-path: polygon(0 0, 100% 0, 100% 98%, 75% 96%, 0 100%);
   }
+}
+
+/* =========================================================
+   ✨ MOTION & ANIMATION UTILITIES
+   ========================================================= */
+
+/* Gradient shimmer text animation */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-text-animated {
+  background: linear-gradient(
+    270deg,
+    var(--gradient-hero-from),
+    var(--gradient-hero-to),
+    var(--color-primary),
+    var(--gradient-hero-from)
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 5s ease infinite;
+}
+
+/* Floating animation */
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+.float-animation {
+  animation: floatBob 4s ease-in-out infinite;
+}
+
+/* Pulsing glow ring */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 0, 51, 0.4); }
+  50%       { box-shadow: 0 0 0 16px rgba(255, 0, 51, 0); }
+}
+
+.glow-pulse {
+  animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+/* Timeline dot pulse */
+@keyframes timelinePing {
+  0%        { transform: scale(1); opacity: 0.8; }
+  70%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+.timeline-dot-ping::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+  animation: timelinePing 1.8s ease-out infinite;
+}
+
+/* Skill badge hover */
+.skill-badge {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.skill-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+.skill-badge:hover::after {
+  transform: translateX(100%);
+}
+.skill-badge:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: #FF0033 !important;
+  box-shadow: 0 4px 20px rgba(255, 0, 51, 0.25);
+}
+
+/* Card hover glow */
+.card-hover-glow {
+  transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.3s ease;
+}
+.card-hover-glow:hover {
+  box-shadow: 0 8px 40px rgba(255, 0, 51, 0.2), var(--shadow-card);
+  border-color: #FF0033 !important;
+  transform: translateY(-4px);
+}
+
+/* =========================================================
+   🔴 Cinematic Red Custom Neon Elements & Keyframes
+   ========================================================= */
+@keyframes redOrbitPulse {
+  0%, 100% {
+    transform: rotate(-18deg) scale(1);
+    filter: drop-shadow(0 0 16px rgba(255, 30, 66, 0.8)) drop-shadow(0 0 35px rgba(255, 30, 66, 0.4));
+  }
+  50% {
+    transform: rotate(-15deg) scale(1.02);
+    filter: drop-shadow(0 0 24px rgba(255, 30, 66, 0.95)) drop-shadow(0 0 50px rgba(255, 30, 66, 0.6));
+  }
+}
+
+.cinematic-orbit-ring {
+  animation: redOrbitPulse 4s ease-in-out infinite;
+}
+
+@keyframes planetGlowPulse {
+  0%, 100% {
+    opacity: 0.9;
+    filter: drop-shadow(0 -10px 40px rgba(255, 30, 66, 0.5));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 -15px 60px rgba(255, 30, 66, 0.75));
+  }
+}
+
+.planet-arc-glow {
+  animation: planetGlowPulse 5s ease-in-out infinite;
+}
+
+/* Red matrix grid dots */
+.red-matrix-dots {
+  background-image: radial-gradient(rgba(255, 30, 66, 0.45) 1.2px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+/* Red brush underline */
+.red-brush-underline {
+  position: relative;
+  display: inline-block;
+}
+.red-brush-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 7px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2,7 C45,2 110,10 198,4 C160,11 60,10 2,7 Z' fill='%23ff0033'/%3E%3C/svg%3E") no-repeat center bottom;
+  background-size: 100% 100%;
+  filter: drop-shadow(0 0 8px #ff0033);
+}
+
+/* Glassmorphism Navigation Bar Pill (Reflective High-Gloss Liquid Finish) */
+.nav-glass-pill {
+  background: linear-gradient(180deg, rgba(34, 18, 24, 0.88) 0%, rgba(14, 8, 12, 0.94) 100%);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 2px 0 rgba(0, 0, 0, 0.5),
+    0 20px 50px rgba(0, 0, 0, 0.9),
+    0 0 35px rgba(255, 0, 51, 0.25);
+}
+
+/* High-Gloss Crimson Active Pill */
+.glossy-red-active {
+  background: linear-gradient(180deg, #FF2E4F 0%, #D80020 48%, #9E0016 100%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.45),
+    0 0 25px rgba(255, 0, 51, 0.85),
+    0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* High-Gloss Crimson Outlined Button (Let's Talk) */
+.glossy-red-outline {
+  background: linear-gradient(180deg, rgba(255, 0, 51, 0.18) 0%, rgba(139, 0, 21, 0.38) 100%);
+  border: 1.5px solid rgba(255, 0, 51, 0.8);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 0 20px rgba(255, 0, 51, 0.45),
+    0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+.glossy-red-outline:hover {
+  background: linear-gradient(180deg, #FF2E4F 0%, #D80020 100%);
+  border-color: #FF0033;
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+    0 0 30px rgba(255, 0, 51, 0.9),
+    0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* High-Gloss Crimson Solid Button */
+.glossy-red-btn {
+  background: linear-gradient(180deg, #FF2E4F 0%, #C8001C 50%, #9E0016 100%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.45),
+    0 0 28px rgba(255, 0, 51, 0.75),
+    0 4px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* High-Gloss Dark Glass Button / Surface */
+.glossy-dark-btn {
+  background: linear-gradient(180deg, rgba(34, 20, 26, 0.85) 0%, rgba(14, 8, 12, 0.92) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.38);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
+    0 8px 24px rgba(0, 0, 0, 0.7),
+    0 0 20px rgba(255, 0, 51, 0.12);
+}
+
+/* Diagonal Red Laser Rays */
+.diagonal-laser-ray {
+  position: absolute;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 0, 51, 0.55) 50%, transparent 100%);
+  filter: blur(1.5px) drop-shadow(0 0 10px #ff0033);
+  transform: rotate(-35deg);
+}
+
+.diagonal-laser-ray-thin {
+  position: absolute;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 0, 51, 0.8) 50%, transparent 100%);
+  filter: drop-shadow(0 0 6px #ff1028);
+  transform: rotate(-35deg);
 }

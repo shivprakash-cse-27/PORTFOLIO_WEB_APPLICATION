@@ -2,36 +2,22 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 
 const ThemeContext = createContext();
 
-const themes = ["light", "dark", "neumorphism", "cyberpunk", "dark-neumorphism", "glassmorphism-dark"];
+const themes = ["cinematic-red"];
 
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState(() => {
-    // Read persisted preference; default to dark
-    return localStorage.getItem("portfolio-theme") || "dark";
-  });
+  const [theme] = useState("cinematic-red");
 
   useEffect(() => {
-    // Apply data-theme to <html>
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("portfolio-theme", theme);
-  }, [theme]);
+    // Apply data-theme="cinematic-red" to <html>
+    document.documentElement.setAttribute("data-theme", "cinematic-red");
+    localStorage.setItem("portfolio-theme", "cinematic-red");
+  }, []);
 
-  const toggleTheme = () => {
-    setTheme((prev) => {
-      const currentIndex = themes.indexOf(prev);
-      const nextIndex = (currentIndex + 1) % themes.length;
-      return themes[nextIndex];
-    });
-  };
-
-  const setThemeExplicitly = (newTheme) => {
-    if (themes.includes(newTheme)) {
-      setTheme(newTheme);
-    }
-  };
+  const toggleTheme = () => {};
+  const setThemeExplicitly = () => {};
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setThemeExplicitly, themes }}>
+    <ThemeContext.Provider value={{ theme: "cinematic-red", toggleTheme, setThemeExplicitly, themes }}>
       {children}
     </ThemeContext.Provider>
   );

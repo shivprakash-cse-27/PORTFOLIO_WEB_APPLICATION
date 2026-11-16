@@ -1,86 +1,166 @@
-// src/components/Skills/Skills.jsx
-import React from "react";
+import React, { useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import { SkillsInfo } from "../../constants";
-import Tilt from "react-parallax-tilt";
 
+/* ── Section Header ── */
+const SectionHeader = ({ tag, title, subtitle }) => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-60px" });
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: -30 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      className="text-center mb-14"
+    >
+      <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-[0.25em] uppercase text-[#FF0033] bg-[#FF0033]/10 border border-[#FF0033]/30 mb-5">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#FF0033] shadow-[0_0_8px_#FF0033] animate-pulse" />
+        {tag}
+      </span>
+      <h2 className="text-4xl sm:text-5xl font-black text-white tracking-tight mb-4">
+        {title}
+      </h2>
+      <div className="flex items-center justify-center gap-3 mb-5">
+        <div className="h-px w-16 bg-gradient-to-r from-transparent to-[#FF0033]" />
+        <div className="w-2 h-2 rounded-full bg-[#FF0033] shadow-[0_0_10px_#FF0033]" />
+        <div className="h-px w-16 bg-gradient-to-l from-transparent to-[#FF0033]" />
+      </div>
+      {subtitle && (
+        <p className="text-[#B8B8B8] text-base max-w-lg mx-auto leading-relaxed">{subtitle}</p>
+      )}
+    </motion.div>
+  );
+};
+
+/* ── Skill Badge ── */
+const SkillBadge = ({ skill, index }) => (
+  <motion.div
+    initial={{ opacity: 0, scale: 0.8, y: 15 }}
+    whileInView={{ opacity: 1, scale: 1, y: 0 }}
+    viewport={{ once: true, margin: "-30px" }}
+    transition={{ duration: 0.4, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+    whileHover={{ scale: 1.08, y: -4 }}
+    className="group relative flex items-center gap-2.5 px-4 py-2.5 rounded-full cursor-default overflow-hidden
+      bg-gradient-to-b from-[rgba(34,18,24,0.9)] to-[rgba(14,8,12,0.95)]
+      border border-white/10 border-t-white/25
+      shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_6px_20px_rgba(0,0,0,0.6)]
+      hover:border-[#FF0033]/60 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.2),0_0_20px_rgba(255,0,51,0.3),0_6px_20px_rgba(0,0,0,0.6)]
+      transition-all duration-300"
+  >
+    <img src={skill.logo} alt={skill.name} className="w-5 h-5 object-contain flex-shrink-0" />
+    <span className="text-xs font-semibold text-white/90 group-hover:text-white transition-colors whitespace-nowrap">{skill.name}</span>
+  </motion.div>
+);
+
+/* ── Category Card ── */
+const CategoryCard = ({ category, cardIndex }) => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const [hovered, setHovered] = useState(false);
+
+  const categoryIcons = {
+    Frontend: "⚡",
+    Backend: "🛠",
+    Languages: "{ }",
+    Tools: "🔧",
+  };
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 50 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay: cardIndex * 0.12, ease: [0.22, 1, 0.36, 1] }}
+      onHoverStart={() => setHovered(true)}
+      onHoverEnd={() => setHovered(false)}
+      className="relative w-full sm:w-[48%] rounded-3xl overflow-hidden
+        bg-gradient-to-b from-[rgba(28,16,22,0.88)] to-[rgba(12,8,12,0.95)]
+        border border-white/12
+        transition-all duration-500 p-7"
+      style={{
+        boxShadow: hovered
+          ? "inset 0 1.5px 1.5px rgba(255,255,255,0.3), 0 0 40px rgba(255,0,51,0.2), 0 20px 50px rgba(0,0,0,0.9)"
+          : "inset 0 1px 1px rgba(255,255,255,0.18), 0 20px 50px rgba(0,0,0,0.85)",
+        borderColor: hovered ? "rgba(255,0,51,0.4)" : "rgba(255,255,255,0.12)",
+        borderTopColor: hovered ? "rgba(255,255,255,0.4)" : "rgba(255,255,255,0.28)",
+      }}
+    >
+      {/* Top red accent bar */}
+      <div
+        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF0033] to-transparent transition-opacity duration-300"
+        style={{ opacity: hovered ? 1 : 0.4 }}
+      />
+
+      {/* Corner radial glow */}
+      <div className="pointer-events-none absolute -top-10 -right-10 w-32 h-32 rounded-full bg-[#FF0033]/8 blur-2xl" />
+
+      {/* Card header */}
+      <div className="flex items-center gap-3 mb-6">
+        <div className="w-10 h-10 rounded-xl bg-[#FF0033]/15 border border-[#FF0033]/35
+          flex items-center justify-center text-sm font-black text-[#FF0033]
+          shadow-[0_0_15px_rgba(255,0,51,0.3)]">
+          {categoryIcons[category.title] || "⚙️"}
+        </div>
+        <div>
+          <h3 className="text-lg font-black text-white tracking-tight">{category.title}</h3>
+          <p className="text-xs text-[#8a8a8a] font-medium">{category.skills.length} technologies</p>
+        </div>
+      </div>
+
+      {/* Skills grid */}
+      <div className="flex flex-wrap gap-2">
+        {category.skills.map((skill, i) => (
+          <SkillBadge key={skill.name} skill={skill} index={i} />
+        ))}
+      </div>
+    </motion.div>
+  );
+};
+
+/* ── Main Section ── */
 const Skills = () => (
   <section
     id="skills"
-    className="py-24 pb-24 px-[12vw] md:px-[7vw] lg:px-[20vw] font-sans bg-skills-gradient clip-path-custom"
+    className="relative py-28 px-4 sm:px-8 xl:px-[120px] overflow-hidden"
+    style={{ background: "linear-gradient(180deg, #050505 0%, #080306 50%, #050505 100%)" }}
   >
-    {/* Section Title */}
-    <div className="text-center mb-8">
-      <h2
-        className="text-3xl sm:text-4xl font-bold"
-        style={{ color: "var(--color-text-primary)" }}
-      >
-        SKILLS
-      </h2>
-      <div
-        className="w-24 h-1 mx-auto mt-2"
-        style={{ backgroundColor: "var(--color-primary)" }}
+    {/* Background red glow */}
+    <div className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[500px] rounded-full bg-[#FF0033]/5 blur-[150px]" />
+    <div className="pointer-events-none absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-[#8B0015]/12 blur-[120px]" />
+
+    {/* Matrix dots */}
+    <div
+      className="pointer-events-none absolute top-10 left-8 w-56 h-56 opacity-25"
+      style={{
+        backgroundImage: "radial-gradient(rgba(255,30,66,0.5) 1.2px, transparent 1.2px)",
+        backgroundSize: "14px 14px",
+        maskImage: "radial-gradient(circle at 10% 10%, black 50%, transparent 100%)",
+        WebkitMaskImage: "radial-gradient(circle at 10% 10%, black 50%, transparent 100%)",
+      }}
+    />
+    <div
+      className="pointer-events-none absolute bottom-10 right-10 w-48 h-48 opacity-20"
+      style={{
+        backgroundImage: "radial-gradient(rgba(255,30,66,0.5) 1.2px, transparent 1.2px)",
+        backgroundSize: "14px 14px",
+        maskImage: "radial-gradient(circle at 90% 90%, black 50%, transparent 100%)",
+        WebkitMaskImage: "radial-gradient(circle at 90% 90%, black 50%, transparent 100%)",
+      }}
+    />
+
+    <div className="max-w-[1700px] mx-auto">
+      <SectionHeader
+        tag="Technical Arsenal"
+        title="My Skills"
+        subtitle="A collection of technologies, languages, and tools I've mastered through hands-on projects and real-world experience."
       />
-      <p
-        className="mt-4 text-lg font-semibold"
-        style={{ color: "var(--color-text-muted)" }}
-      >
-        A collection of my technical skills and expertise honed through various
-        projects and experiences
-      </p>
-    </div>
 
-    {/* Skill Categories */}
-    <div className="flex flex-wrap gap-1 lg:gap-5 py-10 justify-between">
-      {SkillsInfo.map((category) => (
-        <div
-          key={category.title}
-          className="card-surface px-6 sm:px-10 py-8 sm:py-6 mb-10 w-full sm:w-[48%] transition-all duration-300"
-        >
-          <h3
-            className="text-2xl sm:text-3xl font-semibold mb-6 text-center"
-            style={{ color: "var(--color-text-primary)" }}
-          >
-            {category.title}
-          </h3>
-
-          {/* Skill Items */}
-          <Tilt
-            key={category.title}
-            tiltMaxAngleX={20}
-            tiltMaxAngleY={20}
-            perspective={1000}
-            scale={1.05}
-            transitionSpeed={1000}
-            gyroscope={true}
-          >
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full">
-              {category.skills.map((skill) => (
-                <div
-                  key={skill.name}
-                  className="flex items-center justify-center space-x-2 rounded-3xl py-2 px-2 sm:py-2 sm:px-2 text-center transition-all duration-200"
-                  style={{
-                    border: "1px solid var(--color-border)",
-                    backgroundColor: "var(--color-surface-alt)",
-                    boxShadow: "var(--shadow-inset)",
-                  }}
-                >
-                  <img
-                    src={skill.logo}
-                    alt={`${skill.name} logo`}
-                    className="w-6 h-6 sm:w-8 sm:h-8"
-                  />
-                  <span
-                    className="text-xs sm:text-sm"
-                    style={{ color: "var(--color-text-secondary)" }}
-                  >
-                    {skill.name}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </Tilt>
-        </div>
-      ))}
+      <div className="flex flex-wrap gap-5 justify-between">
+        {SkillsInfo.map((category, i) => (
+          <CategoryCard key={category.title} category={category} cardIndex={i} />
+        ))}
+      </div>
     </div>
   </section>
 );
