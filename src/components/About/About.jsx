@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import shivPortrait from "../../assets/shiv-portrait-tight.png";
+import shivHaloPortrait from "../../assets/shiv-halo-portrait-faded.png";
 import download from "../../assets/Shiv_Prakash_Resume.pdf";
 import { FaGithub, FaLinkedin, FaYoutube, FaTwitter } from "react-icons/fa";
 import { FiDownload, FiCode, FiBriefcase, FiLayers } from "react-icons/fi";
@@ -32,7 +32,7 @@ const About = () => {
   return (
     <>
       {/* =========================================================================
-          🔥 1. HERO VIEWPORT (100% 1:1 with 1920 × 1080 Mockup)
+          🔥 1. HERO VIEWPORT (100% 1:1 with 1920 × 1080 Mockup + Red Halo Portrait)
          ========================================================================= */}
       <section
         id="home"
@@ -40,10 +40,10 @@ const About = () => {
       >
         {/* ── A. Deep Atmospheric Spotlight Glow (Behind Shiv) ── */}
         <div
-          className="pointer-events-none absolute top-1/2 right-[8%] sm:right-[14%] xl:right-[18%] -translate-y-1/2 w-[550px] sm:w-[700px] xl:w-[850px] h-[550px] sm:h-[700px] xl:h-[850px] rounded-full -z-10"
+          className="pointer-events-none absolute top-1/2 right-[10%] xl:right-[15%] -translate-y-1/2 w-[550px] sm:w-[700px] xl:w-[850px] h-[550px] sm:h-[700px] xl:h-[850px] rounded-full -z-10"
           style={{
             background:
-              "radial-gradient(circle at 50% 50%, rgba(255, 30, 66, 0.42) 0%, rgba(180, 0, 30, 0.22) 36%, rgba(6, 6, 6, 0) 70%)",
+              "radial-gradient(circle at 50% 50%, rgba(255, 30, 66, 0.38) 0%, rgba(180, 0, 30, 0.18) 36%, rgba(6, 6, 6, 0) 70%)",
             filter: "blur(40px)",
           }}
         />
@@ -144,15 +144,15 @@ const About = () => {
           </motion.div>
         </div>
 
-        {/* ── D. Right Portrait Cutout of Shiv Prakash ── */}
-        <div className="absolute right-0 sm:right-[2%] xl:right-[8%] 2xl:right-[10%] bottom-0 z-10 pointer-events-none select-none flex items-end justify-center">
+        {/* ── D. Right Portrait with Neon Halo (media_1794847981220_654c8b23.jpg) ── */}
+        <div className="absolute right-0 sm:right-[1%] xl:right-[4%] 2xl:right-[6%] bottom-0 z-10 pointer-events-none select-none flex items-end justify-center">
           <motion.img
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            src={shivPortrait}
+            src={shivHaloPortrait}
             alt="Shiv Prakash - Full-Stack Developer"
-            className="h-[80vh] sm:h-[86vh] xl:h-[92vh] max-h-[960px] w-auto object-contain object-bottom filter contrast-110 brightness-105"
+            className="h-[82vh] sm:h-[88vh] xl:h-[94vh] max-h-[960px] w-auto object-contain object-bottom filter contrast-105 brightness-105"
           />
         </div>
       </section>
