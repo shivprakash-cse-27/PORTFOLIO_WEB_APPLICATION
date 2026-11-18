@@ -5,7 +5,7 @@ import SocialLinks from "./SocialLinks";
 
 const Hero = () => {
   return (
-    <div className="relative w-full flex-1 flex flex-col justify-center overflow-hidden">
+    <div className="relative w-full h-full flex-1 flex flex-col justify-center overflow-hidden">
       {/* =========================================================================
           🎨 DIAGONAL TWO-PANEL SPLIT: LEFT CHARCOAL GREY vs RIGHT DEEP BLACK
           50.6% at Top  ──────>  37% at Bottom
@@ -18,17 +18,31 @@ const Hero = () => {
         <defs>
           {/* Left Panel: Distinct Sleek Charcoal Grey Gradient */}
           <linearGradient id="charcoalGreyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1e1e24" />
-            <stop offset="45%" stopColor="#17171c" />
-            <stop offset="100%" stopColor="#111114" />
+            <stop offset="0%" stopColor="#2c2d36" />
+            <stop offset="35%" stopColor="#22232a" />
+            <stop offset="70%" stopColor="#1a1b20" />
+            <stop offset="100%" stopColor="#121316" />
           </linearGradient>
 
-          {/* Right Panel: Pitch Black Gradient with Subtle Crimson Undertone */}
+          {/* Charcoal ambient soft glow */}
+          <radialGradient id="charcoalSoftGlow" cx="22%" cy="46%" r="50%">
+            <stop offset="0%" stopColor="#373944" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#1a1b20" stopOpacity="0" />
+          </radialGradient>
+
+          {/* Right Panel: Pitch Black Gradient with Deep Crimson Undertone */}
           <linearGradient id="deepBlackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#080204" />
-            <stop offset="40%" stopColor="#050505" />
-            <stop offset="100%" stopColor="#020202" />
+            <stop offset="0%" stopColor="#0a0204" />
+            <stop offset="40%" stopColor="#040102" />
+            <stop offset="100%" stopColor="#000000" />
           </linearGradient>
+
+          {/* Right Panel: Crimson Radial Glow Behind Portrait */}
+          <radialGradient id="portraitCrimsonGlow" cx="72%" cy="52%" r="48%">
+            <stop offset="0%" stopColor="#800018" stopOpacity="0.55" />
+            <stop offset="50%" stopColor="#3d000c" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="#040102" stopOpacity="0" />
+          </radialGradient>
 
           {/* Glowing Red Laser Filter */}
           <filter id="laserLineGlow" x="-50%" y="-50%" width="200%" height="200%">
@@ -55,11 +69,19 @@ const Hero = () => {
           points="0,0 50.6,0 37,100 0,100"
           fill="url(#charcoalGreyGrad)"
         />
+        <polygon
+          points="0,0 50.6,0 37,100 0,100"
+          fill="url(#charcoalSoftGlow)"
+        />
 
         {/* ── 2. RIGHT PANEL: DEEP PITCH BLACK POLYGON ── */}
         <polygon
           points="50.6,0 100,0 100,100 37,100"
           fill="url(#deepBlackGrad)"
+        />
+        <polygon
+          points="50.6,0 100,0 100,100 37,100"
+          fill="url(#portraitCrimsonGlow)"
         />
 
         {/* ── 3. SHADOW ALONG THE DIAGONAL SEAM ── */}
@@ -97,7 +119,7 @@ const Hero = () => {
       </svg>
 
       {/* ── Left Panel Content: Introduction & Social Links ── */}
-      <div className="w-full z-20 px-[6%] xl:px-[8%] 2xl:px-[9.8%] flex flex-col justify-center my-auto pb-6 sm:pb-8">
+      <div className="w-full z-20 px-[6%] xl:px-[8%] 2xl:px-[9.8%] flex flex-col justify-center my-auto pt-24 sm:pt-28 xl:pt-32 pb-6 sm:pb-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}

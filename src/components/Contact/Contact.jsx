@@ -1,5 +1,7 @@
 import React, { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import { FiMail, FiAlertCircle } from "react-icons/fi";
+import { FaLinkedinIn, FaGithub } from "react-icons/fa6";
 
 // ── Animated SVG Checkmark ─────────────────────────────────────────────────────
 const AnimatedCheck = ({ show }) => (
@@ -254,19 +256,19 @@ const Contact = () => {
 
               <div className="flex flex-col gap-3">
                 <ContactInfoItem
-                  icon="📧"
+                  icon={<FiMail size={18} />}
                   label="Email"
                   value="shivprakash.dev@gmail.com"
                   href="mailto:shivprakash.dev@gmail.com"
                 />
                 <ContactInfoItem
-                  icon="💼"
+                  icon={<FaLinkedinIn size={18} />}
                   label="LinkedIn"
                   value="linkedin.com/in/shiv-prakash-984914324"
                   href="https://www.linkedin.com/in/shiv-prakash-984914324"
                 />
                 <ContactInfoItem
-                  icon="🐱"
+                  icon={<FaGithub size={18} />}
                   label="GitHub"
                   value="github.com/shivprakash-cse-27"
                   href="https://github.com/shivprakash-cse-27"
@@ -311,7 +313,7 @@ const Contact = () => {
 
               <div className="p-8">
                 <h3 className="text-xl font-bold mb-7 text-white">
-                  Send a <span className="text-[#FF0033]">Message</span> 🚀
+                  Send a <span className="text-[#FF0033]">Message</span>
                 </h3>
 
                 {/* ── Form ── */}
@@ -422,7 +424,7 @@ const Contact = () => {
                     {status === "loading" ? (
                       <><Spinner /><span>Sending…</span></>
                     ) : status === "error" ? (
-                      <><span>⚠️</span><span>Failed — try again</span></>
+                      <><FiAlertCircle size={16} /><span>Failed — try again</span></>
                     ) : (
                       <><SendIcon /><span>Send Message</span></>
                     )}

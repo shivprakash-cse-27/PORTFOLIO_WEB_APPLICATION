@@ -22,15 +22,20 @@
 .master-website-container {
   width: 96.5%;
   max-width: 1860px;
-  height: 95vh;
-  min-height: 720px;
-  max-height: 1030px;
+  height: 100%;
+  max-height: 100%;
   background-color: var(--color-main-bg);
   border: 1px solid var(--color-border-charcoal);
   border-radius: 14px;
   position: relative;
   overflow: hidden;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 40px rgba(0, 0, 0, 0.7);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.master-website-container::-webkit-scrollbar {
+  display: none;
 }
 
 /* Contact Me Button (Section 5) */

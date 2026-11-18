@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { SkillsInfo } from "../../constants";
+import { FiLayout, FiServer, FiCode, FiCpu } from "react-icons/fi";
 
 /* ── Section Header ── */
 const SectionHeader = ({ tag, title, subtitle }) => {
@@ -60,10 +61,10 @@ const CategoryCard = ({ category, cardIndex }) => {
   const [hovered, setHovered] = useState(false);
 
   const categoryIcons = {
-    Frontend: "⚡",
-    Backend: "🛠",
-    Languages: "{ }",
-    Tools: "🔧",
+    Frontend: <FiLayout size={19} />,
+    Backend: <FiServer size={19} />,
+    Languages: <FiCode size={19} />,
+    Tools: <FiCpu size={19} />,
   };
 
   return (
@@ -100,7 +101,7 @@ const CategoryCard = ({ category, cardIndex }) => {
         <div className="w-10 h-10 rounded-xl bg-[#FF0033]/15 border border-[#FF0033]/35
           flex items-center justify-center text-sm font-black text-[#FF0033]
           shadow-[0_0_15px_rgba(255,0,51,0.3)]">
-          {categoryIcons[category.title] || "⚙️"}
+          {categoryIcons[category.title] || <FiCode size={19} />}
         </div>
         <div>
           <h3 className="text-lg font-black text-white tracking-tight">{category.title}</h3>

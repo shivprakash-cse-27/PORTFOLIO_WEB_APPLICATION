@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { education } from "../../constants";
+import { FiCalendar } from "react-icons/fi";
 
 /* ── Section Header ── */
 const SectionHeader = ({ tag, title, redWord, subtitle }) => {
@@ -128,14 +129,15 @@ const EducationCard = ({ edu, index }) => {
           <div className="flex flex-col flex-1 min-w-0">
             {/* Date pill */}
             <span
-              className="text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-full inline-block w-fit mb-3"
+              className="text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-full inline-flex items-center gap-1.5 w-fit mb-3"
               style={{
                 background: "rgba(255,0,51,0.12)",
                 border: "1px solid rgba(255,0,51,0.3)",
                 color: "#FF0033",
               }}
             >
-              📅 {edu.date}
+              <FiCalendar size={12} />
+              <span>{edu.date}</span>
             </span>
 
             {/* Degree */}

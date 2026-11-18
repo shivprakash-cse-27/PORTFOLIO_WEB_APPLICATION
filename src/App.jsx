@@ -135,11 +135,11 @@ const App = () => {
         {/* ── Fixed Universal Navbar (Works Across ALL Sections in 1920x1080) ── */}
         <Navbar />
 
-        {/* ── Main Website Container: Framed Hero (Section 4: 96-97% width, 95-96vh height) ── */}
-        <div className="w-full flex items-center justify-center p-2 sm:p-3.5 md:p-5 pt-3 sm:pt-4">
+        {/* ── Main Website Container: Framed Hero (Exact 1920x1080 Viewport Framed Hero) ── */}
+        <div className="w-full h-screen max-h-screen flex items-center justify-center p-2 sm:p-3 md:p-4 box-border overflow-hidden">
           <main
             id="home"
-            className="master-website-container flex flex-col justify-between pt-20 sm:pt-24"
+            className="master-website-container flex flex-col justify-between"
           >
             <Hero />
           </main>

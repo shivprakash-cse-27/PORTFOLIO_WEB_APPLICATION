@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { experiences } from "../../constants";
+import { FiTrendingUp, FiTerminal, FiAward, FiLayers, FiSend, FiCalendar } from "react-icons/fi";
 
 /* ── Section Header ── */
 const SectionHeader = ({ tag, title, subtitle }) => {
@@ -79,9 +80,10 @@ const ExperienceCard = ({ experience, index }) => {
           <div className="flex flex-col flex-1 min-w-0">
             <h3 className="text-base font-black text-white leading-tight truncate">{experience.role}</h3>
             <span className="text-sm font-bold text-[#FF0033] mt-0.5">{experience.company}</span>
-            <span className="mt-1.5 text-xs font-semibold tracking-wide px-2.5 py-0.5 rounded-full inline-block w-fit
+            <span className="mt-1.5 text-xs font-semibold tracking-wide px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5 w-fit
               bg-[#FF0033]/12 border border-[#FF0033]/30 text-[#FF0033]">
-              📅 {experience.date}
+              <FiCalendar size={12} />
+              <span>{experience.date}</span>
             </span>
           </div>
         </div>
@@ -110,7 +112,7 @@ const ExperienceCard = ({ experience, index }) => {
   );
 };
 
-/* ── Empty State (when experiences array is empty) ── */
+/* ── Empty State (Fresher / 0 Years Experience) ── */
 const EmptyExperience = () => (
   <motion.div
     initial={{ opacity: 0, y: 30 }}
@@ -126,27 +128,31 @@ const EmptyExperience = () => (
     {/* Top red accent */}
     <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF0033] to-transparent opacity-60" />
 
-    <div className="text-5xl mb-6">🚀</div>
-    <h3 className="text-2xl font-black text-white mb-3">Building My Journey</h3>
+    <div className="w-16 h-16 rounded-2xl bg-[#FF0033]/12 border border-[#FF0033]/30 flex items-center justify-center text-[#FF0033] shadow-[0_0_24px_rgba(255,0,51,0.3)] mx-auto mb-5">
+      <FiTrendingUp size={28} />
+    </div>
+    <h3 className="text-2xl font-black text-white mb-1.5">Fresher • Ready to Contribute</h3>
+    <p className="text-[#FF0033] text-xs font-bold uppercase tracking-widest mb-3">0 Years Experience • Open to Work</p>
     <p className="text-[#B8B8B8] text-sm leading-relaxed mb-6 max-w-md mx-auto">
-      I'm actively seeking opportunities to apply my MERN stack skills and contribute to innovative projects. 
-      Let's build something amazing together!
+      I am a fresh Computer Science Engineering student specializing in full-stack MERN development. Actively seeking opportunities to build scalable web applications.
     </p>
 
     {/* Highlights */}
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
       {[
-        { icon: "💻", label: "Full-Stack Dev", desc: "MERN Stack Expert" },
-        { icon: "🎓", label: "CS Student", desc: "B.Tech 2023–2027" },
-        { icon: "⚡", label: "10+ Projects", desc: "Built & Deployed" },
+        { icon: <FiTerminal size={22} className="text-[#FF0033]" />, label: "Full-Stack Dev", desc: "MERN Stack Specialist" },
+        { icon: <FiAward size={22} className="text-[#FF0033]" />, label: "CS Student", desc: "B.Tech CSE 2023–2027" },
+        { icon: <FiLayers size={22} className="text-[#FF0033]" />, label: "10+ Projects", desc: "Built & Deployed" },
       ].map((item) => (
         <div
           key={item.label}
-          className="rounded-2xl p-4
+          className="rounded-2xl p-4 flex flex-col items-center text-center
             bg-gradient-to-b from-[rgba(255,0,51,0.08)] to-[rgba(139,0,21,0.05)]
             border border-[#FF0033]/20 hover:border-[#FF0033]/40 transition-all duration-300"
         >
-          <div className="text-2xl mb-2">{item.icon}</div>
+          <div className="w-10 h-10 rounded-xl bg-[#FF0033]/15 border border-[#FF0033]/30 flex items-center justify-center mb-2.5">
+            {item.icon}
+          </div>
           <div className="text-sm font-bold text-white">{item.label}</div>
           <div className="text-xs text-[#B8B8B8] mt-0.5">{item.desc}</div>
         </div>
@@ -162,7 +168,8 @@ const EmptyExperience = () => (
         hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),0_0_35px_rgba(255,0,51,0.9)]
         transition-all duration-300 hover:-translate-y-0.5"
     >
-      Hire Me 🤝
+      <FiSend size={15} />
+      <span>Get In Touch</span>
     </a>
   </motion.div>
 );
@@ -195,9 +202,9 @@ const Experience = () => {
 
       <div className="max-w-[1700px] mx-auto">
         <SectionHeader
-          tag="My Journey"
+          tag="0 Years Exp • Fresher"
           title="Experience"
-          subtitle="Professional roles and contributions that have shaped my skills and perspective as a developer."
+          subtitle="Passionate fresher developer eager to apply MERN stack expertise and contribute to high-impact projects."
         />
 
         {experiences.length > 0 ? (

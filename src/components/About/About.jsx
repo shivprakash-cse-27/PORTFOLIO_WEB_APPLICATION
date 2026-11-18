@@ -60,15 +60,15 @@ const About = () => {
             </div>
           </div>
 
-          {/* Card 2: 2+ Years Experience */}
+          {/* Card 2: 0 Years Experience (Fresher) */}
           <div className="p-6 rounded-2xl bg-gradient-to-b from-[#180a11]/90 to-[#0e060a]/95 border border-white/10 backdrop-blur-xl shadow-xl flex items-center gap-5 hover:border-[#FF123D]/50 transition-all">
             <div className="w-14 h-14 rounded-2xl bg-[#8B0015]/40 border border-[#FF123D]/50 flex items-center justify-center text-[#FF123D] shadow-[0_0_15px_rgba(255,18,61,0.35)] shrink-0">
               <FiBriefcase size={26} />
             </div>
             <div>
-              <div className="text-3xl font-black text-white leading-none">2+</div>
+              <div className="text-3xl font-black text-white leading-none">0</div>
               <div className="text-sm text-zinc-400 font-medium mt-1">
-                Years Experience
+                Years Exp (Fresher)
               </div>
             </div>
           </div>
