@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
-import { FiMenu, FiX, FiSend } from "react-icons/fi";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { FiSend, FiMenu, FiX } from "react-icons/fi";
 
 const navLinks = [
   { label: "About Me", href: "#about" },
@@ -10,17 +10,7 @@ const navLinks = [
 ];
 
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const handleScrollTo = (e, href) => {
     e.preventDefault();
@@ -31,7 +21,7 @@ const Navbar = () => {
     }
     const target = document.querySelector(href);
     if (target) {
-      const topOffset = 80;
+      const topOffset = 70;
       const elementPosition = target.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - topOffset;
       window.scrollTo({ top: offsetPosition, behavior: "smooth" });
@@ -39,116 +29,93 @@ const Navbar = () => {
   };
 
   return (
-    <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "bg-[#060606]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.8)] py-4"
-            : "bg-transparent py-6 sm:py-7"
-        }`}
+    <header className="relative w-full z-30 px-[5%] sm:px-[6%] pt-6 sm:pt-8 pb-4 flex items-center justify-between">
+      {/* ── Left: </> Shiv Prakash Brand Logo (Section 5) ── */}
+      <a
+        href="#home"
+        onClick={(e) => handleScrollTo(e, "#home")}
+        className="flex items-center gap-3.5 cursor-pointer select-none group"
       >
-        <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 xl:px-20 2xl:px-24 flex items-center justify-between">
-          
-          {/* ── Left: </> Shiv Prakash Brand Logo ── */}
-          <a
-            href="#home"
-            onClick={(e) => handleScrollTo(e, "#home")}
-            className="flex items-center gap-3 cursor-pointer select-none group"
-          >
-            <span className="text-[#FF1E42] text-2xl sm:text-3xl font-black tracking-tighter drop-shadow-[0_0_14px_rgba(255,30,66,0.85)] group-hover:scale-105 transition-transform">
-              &lt;/&gt;
-            </span>
-            <span className="text-xl sm:text-2xl font-black tracking-tight">
-              <span className="text-white">Shiv </span>
-              <span className="text-[#FF1E42] drop-shadow-[0_0_16px_rgba(255,30,66,0.7)]">
-                Prakash
-              </span>
-            </span>
-          </a>
+        <span className="text-[#FF123D] font-extrabold text-3xl sm:text-[34px] tracking-tighter drop-shadow-[0_0_12px_rgba(255,18,61,0.7)] group-hover:scale-105 transition-transform">
+          &lt;/&gt;
+        </span>
+        <span className="text-2xl sm:text-[30px] xl:text-[32px] font-extrabold tracking-tight leading-none">
+          <span className="text-[#FFFFFF]">Shiv </span>
+          <span className="text-[#FF123D]">Prakash</span>
+        </span>
+      </a>
 
-          {/* ── Right: Desktop Nav Links & Contact Me CTA ── */}
-          <div className="hidden md:flex items-center gap-8 xl:gap-12">
-            <nav className="flex items-center gap-7 xl:gap-9">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={(e) => handleScrollTo(e, link.href)}
-                  className="text-sm xl:text-base font-medium text-white/90 hover:text-[#FF1E42] transition-colors duration-200 cursor-pointer"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-
-            {/* Contact Me Red Pill CTA */}
-            <motion.a
-              href="#contact"
-              onClick={(e) => handleScrollTo(e, "#contact")}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#FF1E42] hover:bg-[#FF0033] text-white font-bold text-sm tracking-wide shadow-[0_0_22px_rgba(255,30,66,0.7)] hover:shadow-[0_0_32px_rgba(255,30,66,0.95)] transition-all cursor-pointer"
+      {/* ── Right: Navigation Links & Contact Me CTA Button ── */}
+      <div className="hidden md:flex items-center gap-8 lg:gap-11">
+        <nav className="flex items-center gap-7 lg:gap-9">
+          {navLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              onClick={(e) => handleScrollTo(e, link.href)}
+              className="text-[15px] sm:text-[16px] font-semibold text-[#FFFFFF] hover:text-[#FF123D] transition-colors duration-200 cursor-pointer tracking-normal"
             >
-              <FiSend size={15} className="transform -rotate-12" />
-              <span>Contact Me</span>
-            </motion.a>
-          </div>
+              {link.label}
+            </a>
+          ))}
+        </nav>
 
-          {/* ── Mobile Hamburger Button ── */}
-          <div className="flex md:hidden items-center">
-            <button
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label="Toggle navigation menu"
-              className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white cursor-pointer"
-            >
-              {mobileMenuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
-            </button>
-          </div>
+        {/* Contact Me Red Pill Button (Section 5) */}
+        <motion.a
+          href="#contact"
+          onClick={(e) => handleScrollTo(e, "#contact")}
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.96 }}
+          className="btn-contact-me"
+        >
+          <FiSend size={16} className="transform -rotate-12" />
+          <span>Contact Me</span>
+        </motion.a>
+      </div>
 
-        </div>
-      </header>
+      {/* ── Mobile Hamburger Toggle ── */}
+      <div className="flex md:hidden items-center">
+        <button
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-label="Toggle navigation menu"
+          className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white cursor-pointer"
+        >
+          {mobileMenuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
+        </button>
+      </div>
 
       {/* ── Mobile Drawer ── */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 z-40 bg-black/80 backdrop-blur-md md:hidden"
-            />
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.25 }}
-              className="fixed top-20 left-4 right-4 z-40 p-6 rounded-3xl bg-[#0e070b]/95 border border-white/15 backdrop-blur-2xl shadow-2xl flex flex-col gap-4 md:hidden"
-            >
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={(e) => handleScrollTo(e, link.href)}
-                  className="text-base font-semibold text-zinc-200 hover:text-white py-2 px-3 rounded-xl hover:bg-white/5 transition-all"
-                >
-                  {link.label}
-                </a>
-              ))}
+          <motion.div
+            initial={{ opacity: 0, y: -15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.2 }}
+            className="absolute top-20 left-4 right-4 z-50 p-6 rounded-2xl bg-[#090909]/95 border border-[#383838] backdrop-blur-2xl shadow-2xl flex flex-col gap-4 md:hidden"
+          >
+            {navLinks.map((link) => (
               <a
-                href="#contact"
-                onClick={(e) => handleScrollTo(e, "#contact")}
-                className="mt-2 w-full py-3 rounded-full bg-[#FF1E42] text-white text-center font-bold text-sm flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,30,66,0.7)]"
+                key={link.label}
+                href={link.href}
+                onClick={(e) => handleScrollTo(e, link.href)}
+                className="text-base font-semibold text-zinc-100 hover:text-[#FF123D] py-2 px-3 rounded-lg hover:bg-white/5 transition-all"
               >
-                <FiSend size={16} />
-                <span>Contact Me</span>
+                {link.label}
               </a>
-            </motion.div>
-          </>
+            ))}
+            <a
+              href="#contact"
+              onClick={(e) => handleScrollTo(e, "#contact")}
+              className="btn-contact-me justify-center w-full mt-2"
+            >
+              <FiSend size={16} className="transform -rotate-12" />
+              <span>Contact Me</span>
+            </a>
+          </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 };
 

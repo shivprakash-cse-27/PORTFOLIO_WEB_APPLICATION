@@ -1,0 +1,83 @@
+/* =========================================================
+   🎬 CINEMATIC HERO & WEBSITE CONTAINER STYLES
+   Exact 1647 × 925 Reference Proportions & Master Prompt
+   ========================================================= */
+
+:root {
+  --color-main-bg: #050505;
+  --color-left-panel: #080808;
+  --color-right-panel: #050203;
+  --color-primary-red: #FF123D;
+  --color-accent-red: #F50036;
+  --color-contact-red: #FF073A;
+  --color-crimson-glow: #8A001D;
+  --color-main-text: #FFFFFF;
+  --color-secondary-text: #B0B0B0;
+  --color-role-text: #AFAFAF;
+  --color-border-charcoal: #383838;
+  --color-social-border: #B5B5B5;
+}
+
+/* Outer Website Container (Section 4) */
+.master-website-container {
+  width: 96.5%;
+  max-width: 1720px;
+  height: 95vh;
+  min-height: 680px;
+  max-height: 980px;
+  background-color: var(--color-main-bg);
+  border: 1px solid var(--color-border-charcoal);
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 40px rgba(0, 0, 0, 0.7);
+}
+
+/* Contact Me Button (Section 5) */
+.btn-contact-me {
+  background-color: var(--color-contact-red);
+  color: #ffffff;
+  border-radius: 50px;
+  padding: 14px 30px;
+  font-weight: 700;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 18px rgba(255, 7, 58, 0.45);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.btn-contact-me:hover {
+  background-color: #FF1E42;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(255, 7, 58, 0.65);
+}
+
+/* Social Media Outlined Square Button (Section 7) */
+.social-square-btn {
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--color-social-border);
+  border-radius: 12px;
+  background-color: transparent;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.social-square-btn:hover {
+  border-color: var(--color-primary-red);
+  color: var(--color-primary-red);
+  box-shadow: 0 0 16px rgba(255, 18, 61, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Diagonal Laser Divider Glow Filter (Section 8) */
+.diagonal-divider-glow {
+  filter: drop-shadow(0 0 8px rgba(255, 23, 68, 0.85)) drop-shadow(0 0 20px rgba(255, 18, 61, 0.4));
+}
