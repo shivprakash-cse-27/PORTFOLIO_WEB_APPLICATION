@@ -130,19 +130,23 @@ const App = () => {
         {!loaded && <PageLoader key="loader" onDone={() => setLoaded(true)} />}
       </AnimatePresence>
 
-      <div className="min-h-screen bg-[#030303] text-white flex flex-col items-center justify-start p-2 sm:p-3.5 md:p-5 overflow-x-hidden selection:bg-[#FF123D]/40 selection:text-white">
+      <div className="min-h-screen bg-[#030303] text-white flex flex-col items-center justify-start overflow-x-hidden selection:bg-[#FF123D]/40 selection:text-white">
         
-        {/* ── Main Website Container (Section 4: 96-97% width, 95-96vh height, rounded-14px, #383838 border) ── */}
-        <main
-          id="home"
-          className="master-website-container flex flex-col justify-between"
-        >
-          <Navbar />
-          <Hero />
-        </main>
+        {/* ── Fixed Universal Navbar (Works Across ALL Sections in 1920x1080) ── */}
+        <Navbar />
 
-        {/* ── Page Sections Below Hero (Smooth Scroll Targets) ── */}
-        <div className="w-full max-w-7xl mx-auto pt-8">
+        {/* ── Main Website Container: Framed Hero (Section 4: 96-97% width, 95-96vh height) ── */}
+        <div className="w-full flex items-center justify-center p-2 sm:p-3.5 md:p-5 pt-3 sm:pt-4">
+          <main
+            id="home"
+            className="master-website-container flex flex-col justify-between pt-20 sm:pt-24"
+          >
+            <Hero />
+          </main>
+        </div>
+
+        {/* ── Full 1920x1080 Responsive Page Sections (Projects, Skills, Experience, Contact) ── */}
+        <div className="w-full max-w-[1760px] mx-auto px-4 sm:px-8 xl:px-12 space-y-4">
           <About />
           <Skills />
           <Experience />
