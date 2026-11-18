@@ -29,31 +29,31 @@ const Navbar = () => {
   };
 
   return (
-    <header className="relative w-full z-30 px-[5%] sm:px-[6%] pt-6 sm:pt-8 pb-4 flex items-center justify-between">
+    <header className="relative w-full z-30 px-[6%] xl:px-[8%] 2xl:px-[9.8%] pt-6 sm:pt-8 xl:pt-10 pb-4 flex items-center justify-between">
       {/* ── Left: </> Shiv Prakash Brand Logo (Section 5) ── */}
       <a
         href="#home"
         onClick={(e) => handleScrollTo(e, "#home")}
-        className="flex items-center gap-3.5 cursor-pointer select-none group"
+        className="flex items-center gap-3 sm:gap-4 cursor-pointer select-none group"
       >
-        <span className="text-[#FF123D] font-extrabold text-3xl sm:text-[34px] tracking-tighter drop-shadow-[0_0_12px_rgba(255,18,61,0.7)] group-hover:scale-105 transition-transform">
+        <span className="text-[#FF123D] font-extrabold text-3xl sm:text-[34px] xl:text-[38px] tracking-tighter drop-shadow-[0_0_12px_rgba(255,18,61,0.7)] group-hover:scale-105 transition-transform leading-none">
           &lt;/&gt;
         </span>
-        <span className="text-2xl sm:text-[30px] xl:text-[32px] font-extrabold tracking-tight leading-none">
+        <span className="text-2xl sm:text-[28px] xl:text-[32px] font-extrabold tracking-tight leading-none">
           <span className="text-[#FFFFFF]">Shiv </span>
           <span className="text-[#FF123D]">Prakash</span>
         </span>
       </a>
 
       {/* ── Right: Navigation Links & Contact Me CTA Button ── */}
-      <div className="hidden md:flex items-center gap-8 lg:gap-11">
-        <nav className="flex items-center gap-7 lg:gap-9">
+      <div className="hidden md:flex items-center gap-8 lg:gap-11 xl:gap-12">
+        <nav className="flex items-center gap-7 lg:gap-9 xl:gap-10">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={(e) => handleScrollTo(e, link.href)}
-              className="text-[15px] sm:text-[16px] font-semibold text-[#FFFFFF] hover:text-[#FF123D] transition-colors duration-200 cursor-pointer tracking-normal"
+              className="text-[15px] sm:text-[16px] xl:text-[17px] font-semibold text-[#FFFFFF] hover:text-[#FF123D] transition-colors duration-200 cursor-pointer tracking-normal"
             >
               {link.label}
             </a>

@@ -1,6 +1,6 @@
 /* =========================================================
    🎬 CINEMATIC HERO & WEBSITE CONTAINER STYLES
-   Exact 1647 × 925 Reference Proportions & Master Prompt
+   Exact 1920 × 1080 & 1647 × 925 Proportions — Master Prompt
    ========================================================= */
 
 :root {
@@ -18,13 +18,13 @@
   --color-social-border: #B5B5B5;
 }
 
-/* Outer Website Container (Section 4) */
+/* Outer Website Container (Exact 1920 × 1080 Framed Proportion) */
 .master-website-container {
   width: 96.5%;
-  max-width: 1720px;
+  max-width: 1860px;
   height: 95vh;
-  min-height: 680px;
-  max-height: 980px;
+  min-height: 720px;
+  max-height: 1030px;
   background-color: var(--color-main-bg);
   border: 1px solid var(--color-border-charcoal);
   border-radius: 14px;
@@ -38,7 +38,7 @@
   background-color: var(--color-contact-red);
   color: #ffffff;
   border-radius: 50px;
-  padding: 14px 30px;
+  padding: 13px 28px;
   font-weight: 700;
   font-size: 15px;
   display: inline-flex;
@@ -47,6 +47,7 @@
   box-shadow: 0 4px 18px rgba(255, 7, 58, 0.45);
   transition: all 0.25s ease;
   cursor: pointer;
+  letter-spacing: 0.01em;
 }
 
 .btn-contact-me:hover {
@@ -57,8 +58,8 @@
 
 /* Social Media Outlined Square Button (Section 7) */
 .social-square-btn {
-  width: 60px;
-  height: 60px;
+  width: 58px;
+  height: 58px;
   border: 1px solid var(--color-social-border);
   border-radius: 12px;
   background-color: transparent;
