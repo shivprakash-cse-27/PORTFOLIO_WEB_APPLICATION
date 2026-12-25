@@ -116,9 +116,10 @@ const DesktopWindow = ({
           zIndex,
           backgroundColor: "var(--mac-window-bg)",
           borderColor: "var(--mac-window-border)",
-          boxShadow: "var(--mac-shadow-window)",
+          boxShadow:
+            "var(--mac-shadow-window), inset 0 1px 0 var(--mac-window-highlight)",
         }}
-        className="fixed top-10 bottom-[78px] left-2.5 right-2.5 flex flex-col rounded-2xl overflow-hidden backdrop-blur-2xl border transition-colors duration-200"
+        className="fixed top-10 bottom-[78px] left-2.5 right-2.5 flex flex-col rounded-2xl overflow-hidden mac-glass-window border transition-[background-color,border-color,box-shadow] duration-200"
       >
         <div
           className="flex items-center justify-between px-4 py-3 border-b shrink-0"
@@ -199,10 +200,10 @@ const DesktopWindow = ({
           ? "var(--mac-window-border)"
           : "var(--mac-window-border-inactive)",
         boxShadow: isFocused
-          ? "var(--mac-shadow-window)"
-          : "0 18px 48px rgba(2,4,16,0.35)",
+          ? "var(--mac-shadow-window), inset 0 1px 0 var(--mac-window-highlight)"
+          : "var(--mac-shadow-window-inactive), inset 0 1px 0 var(--mac-window-highlight)",
       }}
-      className="flex flex-col rounded-2xl overflow-hidden backdrop-blur-2xl border transition-colors duration-200"
+      className="flex flex-col rounded-2xl overflow-hidden mac-glass-window border transition-[background-color,border-color,box-shadow] duration-200"
     >
       {/* Translucent Title Bar */}
       <div

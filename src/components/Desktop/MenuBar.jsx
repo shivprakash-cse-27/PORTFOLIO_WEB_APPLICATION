@@ -30,7 +30,7 @@ const MenuBar = ({ onMonogramClick }) => {
   return (
     <header
       className="fixed top-0 left-0 right-0 h-8 z-[95] px-3.5 sm:px-5 flex items-center justify-between
-        backdrop-blur-xl border-b shadow-[0_1px_12px_rgba(0,0,0,0.2)] select-none transition-colors duration-200"
+        mac-glass-chrome border-b shadow-[0_1px_12px_rgba(0,0,0,0.16)] select-none transition-colors duration-200"
       style={{
         backgroundColor: "var(--mac-menubar-bg)",
         borderColor: "var(--mac-menubar-border)",

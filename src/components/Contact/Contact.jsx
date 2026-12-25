@@ -534,8 +534,8 @@ const Contact = () => {
             {/* Success overlay */}
             <div
               aria-hidden={status !== "success"}
-              style={{ backgroundColor: "var(--mac-window-bg)" }}
-              className={`absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 p-8 backdrop-blur-md transition-opacity duration-300 ${
+              style={{ backgroundColor: "var(--mac-overlay-bg)" }}
+              className={`absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 p-8 mac-glass-overlay transition-opacity duration-300 ${
                 status === "success"
                   ? "opacity-100 pointer-events-auto"
                   : "opacity-0 pointer-events-none"

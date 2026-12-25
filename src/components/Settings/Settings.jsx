@@ -264,7 +264,7 @@ const Settings = ({
                           </span>
                         )}
 
-                        <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-black/55 text-white backdrop-blur-md border border-white/15">
+                        <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-black/55 text-white mac-glass-chrome border border-white/15">
                           {wp.tag}
                         </span>
                       </div>

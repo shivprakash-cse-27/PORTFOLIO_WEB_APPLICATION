@@ -20,24 +20,6 @@ const Hero = ({ onOpenSection }) => {
       id="home"
       className="relative w-full min-h-full flex flex-col justify-between p-6 sm:p-8 lg:p-10 overflow-hidden"
     >
-      {/* Restrained midnight-blue, violet, and coral studio glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -left-24 w-80 h-80 rounded-full opacity-25 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(99,102,241,0.42) 0%, transparent 72%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 right-0 w-96 h-96 rounded-full opacity-25 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(255,133,119,0.28) 0%, rgba(124,58,237,0.22) 48%, transparent 75%)",
-        }}
-      />
-
       {/* Main Two-Column Welcome Content */}
       <div className="relative z-10 flex-1 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
         {/* Left: Introduction, Role, Actions & Social Links */}
@@ -114,28 +96,14 @@ const Hero = ({ onOpenSection }) => {
         >
           <div
             className="relative w-56 h-64 sm:w-64 sm:h-72 lg:w-72 lg:h-80 rounded-3xl overflow-hidden
-              bg-gradient-to-b from-[#161e3c] via-[#0e142b] to-[#080c1b]
-              border border-[var(--mac-card-border)] shadow-[0_20px_48px_rgba(15,23,42,0.34),inset_0_1px_0_rgba(255,255,255,0.12)]
+              bg-black/25 border border-[var(--mac-card-border)]
+              shadow-[0_18px_42px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.14)]
               flex items-end justify-center"
           >
-            {/* Soft midnight-blue / violet / coral studio rim */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(circle at 50% 42%, rgba(99,102,241,0.22) 0%, rgba(139,92,246,0.16) 44%, rgba(255,133,119,0.1) 66%, transparent 82%)",
-              }}
-            />
             <img
               src={shivPortrait}
               alt="Shiv Prakash - Full-Stack Developer"
-              className="relative z-10 w-full h-[94%] object-contain object-bottom drop-shadow-[0_12px_26px_rgba(2,5,18,0.6)]"
-            />
-            {/* Clean bottom edge blend so the studio cutout sits naturally in the frame */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-10 z-20 bg-gradient-to-t from-[#080c1b]/80 to-transparent"
+              className="relative z-10 w-full h-[94%] object-contain object-bottom drop-shadow-[0_10px_22px_rgba(0,0,0,0.45)]"
             />
           </div>
         </motion.div>

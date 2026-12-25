@@ -453,7 +453,7 @@ const Skills = () => {
                   exit={{ opacity: 0, y: 8 }}
                   transition={MOTION.control}
                   aria-live="polite"
-                  className="sticky bottom-2 z-10 rounded-xl bg-[var(--mac-sidebar-bg)] backdrop-blur-xl border border-[var(--mac-accent-indigo-border)] shadow-[var(--mac-shadow-window)] p-3.5 sm:p-4"
+                  className="sticky bottom-2 z-10 rounded-xl bg-[var(--mac-inspector-bg)] mac-glass-chrome border border-[var(--mac-accent-indigo-border)] shadow-[var(--mac-shadow-window)] p-3.5 sm:p-4"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">

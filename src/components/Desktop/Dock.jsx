@@ -187,10 +187,9 @@ const Dock = ({
         style={{
           backgroundColor: "var(--mac-dock-bg)",
           borderColor: "var(--mac-dock-border)",
-          boxShadow:
-            "0 16px 40px rgba(2, 6, 22, 0.28), inset 0 1px 0 var(--mac-dock-highlight)",
+          boxShadow: "var(--mac-shadow-dock)",
         }}
-        className={`flex items-end justify-center backdrop-blur-2xl border transition-colors duration-200
+        className={`flex items-end justify-center mac-glass-chrome border transition-colors duration-200
           ${
             isMobile
               ? "gap-1.5 px-2 pt-2 pb-1.5 rounded-2xl"

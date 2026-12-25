@@ -27,7 +27,7 @@ export default function Example() {
             }}
           >
             <Card className="group h-full overflow-hidden flex flex-col mac-card-interactive">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0a0f22] shrink-0">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/25 shrink-0">
                 <img
                   src={item.image}
                   alt={item.title}
@@ -40,14 +40,14 @@ export default function Example() {
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(to top, rgba(17,23,45,0.72) 0%, rgba(17,23,45,0.12) 45%, transparent 100%)",
+                      "linear-gradient(to top, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.08) 45%, transparent 100%)",
                   }}
                 />
                 <span
-                  className="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider border backdrop-blur-md"
+                  className="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider border mac-glass-chrome"
                   style={{
                     ...TONE_STYLES.coral,
-                    backgroundColor: "var(--mac-card-bg)",
+                    backgroundColor: "var(--mac-tooltip-bg)",
                   }}
                 >
                   #{String(index + 1).padStart(2, "0")}

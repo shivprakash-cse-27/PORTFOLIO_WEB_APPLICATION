@@ -84,7 +84,7 @@ const ProjectCard = ({ project, index, onOpen }) => {
         transition-colors duration-200
         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:-translate-y-0.5"
     >
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0a0f22] shrink-0">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/25 shrink-0">
         <img
           src={project.image}
           alt={project.title}
@@ -95,7 +95,7 @@ const ProjectCard = ({ project, index, onOpen }) => {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(to top, rgba(17,23,45,0.82) 0%, rgba(17,23,45,0.18) 52%, transparent 100%)",
+              "linear-gradient(to top, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.12) 48%, transparent 100%)",
           }}
         />
       </div>
@@ -176,7 +176,7 @@ const ProjectDetailView = ({ project, onBack }) => {
       </div>
 
       <div className="rounded-2xl overflow-hidden bg-[var(--mac-card-bg)] border border-[var(--mac-card-border)] shadow-[var(--mac-shadow-window)]">
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0a0f22]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-black/25">
           <img
             src={project.image}
             alt={project.title}
@@ -186,7 +186,7 @@ const ProjectDetailView = ({ project, onBack }) => {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(to top, rgba(17,23,45,0.9) 0%, rgba(17,23,45,0.18) 45%, transparent 100%)",
+                "linear-gradient(to top, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.12) 45%, transparent 100%)",
             }}
           />
         </div>
