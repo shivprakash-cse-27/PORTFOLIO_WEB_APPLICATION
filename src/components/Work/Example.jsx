@@ -1,67 +1,65 @@
-import React from "react";
+import { motion } from "framer-motion";
 import { creations } from "../../constants";
+import Card from "../ui/Card";
+import SectionHeader from "../ui/SectionHeader";
+import { MOTION, TONE_STYLES } from "../ui/tokens";
 
 export default function Example() {
   return (
-    <div>
-      <h3 className="text-2xl sm:text-3xl font-extrabold text-white text-center mx-auto">
-        My Journey in Tech
-      </h3>
-
-      <div
-        className="mx-auto mt-3.5 w-full max-w-[260px] h-[3px] rounded-full"
-        style={{
-          background: "linear-gradient(to right, #60A5FA, #A78BFA, #FF8577)",
-        }}
+    <div className="w-full">
+      <SectionHeader
+        eyebrow="Tech Journey"
+        title="My Journey in"
+        accent="Tech"
+        subtitle="A collection of memorable moments from my learning journey, coding experiences, hackathons, team collaborations, and achievements that have shaped my growth as a developer."
+        tone="coral"
       />
 
-      <p className="text-sm text-slate-400 text-center mt-3 max-w-lg mx-auto">
-        A collection of memorable moments from my learning journey, coding experiences, hackathons, team collaborations, and achievements that have shaped my growth as a developer.
-      </p>
-
-      {/* Desktop interactive strip */}
-      <div className="hidden md:flex items-stretch gap-4 h-[320px] w-full mt-8 mx-auto">
-        {creations.map((item) => (
-          <div
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        {creations.map((item, index) => (
+          <motion.div
             key={item.id}
-            className="relative group flex-grow transition-all w-44 h-[320px] duration-300 hover:w-full rounded-xl overflow-hidden border border-white/10"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              ...MOTION.reveal,
+              delay: Math.min(index * 0.04, 0.2),
+            }}
           >
-            <img
-              className={`h-full w-full object-cover ${item.objectPosition}`}
-              src={item.image}
-              alt={item.title}
-            />
-            <div className="absolute inset-0 flex flex-col justify-end p-6 text-white bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-250">
-              <h4 className="text-lg font-bold leading-snug">{item.title}</h4>
-              <p className="text-xs text-slate-200 mt-1 line-clamp-3">
-                {item.description}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
+            <Card className="group h-full overflow-hidden flex flex-col hover:border-indigo-400/45 hover:bg-[#151d38]/92">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0a0f22] shrink-0">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  className={`w-full h-full object-cover ${
+                    item.objectPosition || "object-center"
+                  } transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]`}
+                />
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(to top, rgba(17,23,45,0.72) 0%, rgba(17,23,45,0.12) 45%, transparent 100%)",
+                  }}
+                />
+                <span
+                  className={`absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider border backdrop-blur-md ${TONE_STYLES.coral.badge}`}
+                >
+                  #{String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
 
-      {/* Mobile: 2-col grid */}
-      <div className="grid grid-cols-2 gap-3 mt-7 md:hidden">
-        {creations.map((item) => (
-          <div
-            key={item.id}
-            className="relative group overflow-hidden rounded-xl aspect-[3/4] border border-white/10"
-          >
-            <img
-              src={item.image}
-              alt={item.title}
-              className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${item.objectPosition}`}
-            />
-            <div className="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/80 via-black/25 to-transparent">
-              <h4 className="text-white text-xs font-semibold line-clamp-2">
-                {item.title}
-              </h4>
-              <p className="text-white/75 text-[11px] mt-0.5 line-clamp-2">
-                {item.description}
-              </p>
-            </div>
-          </div>
+              <div className="p-4 sm:p-5 flex-1 flex flex-col">
+                <h3 className="text-sm sm:text-base font-bold text-white leading-snug mb-1.5">
+                  {item.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-300/85 leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            </Card>
+          </motion.div>
         ))}
       </div>
     </div>

@@ -1,37 +1,37 @@
-import React from "react";
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedinIn, FaYoutube, FaTwitter } from "react-icons/fa";
+import { MOTION } from "../ui/tokens";
 
 const socials = [
   {
     name: "GitHub",
     href: "https://github.com/shivprakash-cse-27",
     icon: FaGithub,
-    size: 19,
+    size: 18,
   },
   {
     name: "LinkedIn",
     href: "https://www.linkedin.com/in/shiv-prakash-984914324",
     icon: FaLinkedinIn,
-    size: 18,
+    size: 17,
   },
   {
     name: "YouTube",
     href: "https://www.youtube.com/@shivprakash-cse",
     icon: FaYoutube,
-    size: 19,
+    size: 18,
   },
   {
     name: "X (Twitter)",
     href: "https://x.com/ShivPrakash_Dev",
     icon: FaTwitter,
-    size: 18,
+    size: 17,
   },
 ];
 
 const SocialLinks = () => {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2.5" aria-label="Social profiles">
       {socials.map((social) => {
         const Icon = social.icon;
         return (
@@ -42,14 +42,14 @@ const SocialLinks = () => {
             rel="noopener noreferrer"
             title={social.name}
             aria-label={social.name}
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.94 }}
-            className="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/15 text-white/85
-              hover:text-[#FF8577] hover:border-[#FF8577]/55 hover:bg-white/[0.11]
-              flex items-center justify-center transition-all duration-200
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8577]"
+            whileHover={{ y: -2, transition: MOTION.control }}
+            whileTap={{ scale: 0.95 }}
+            className="w-10 h-10 rounded-xl bg-[#171e38]/85 border border-white/15 text-slate-200
+              hover:text-[#FF8577] hover:border-indigo-400/50 hover:bg-[#1f2848]
+              flex items-center justify-center transition-colors duration-200
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c1124]"
           >
-            <Icon size={social.size} />
+            <Icon size={social.size} aria-hidden="true" />
           </motion.a>
         );
       })}

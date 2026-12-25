@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 import shivPortrait from "../../assets/shiv-portrait.png";
 

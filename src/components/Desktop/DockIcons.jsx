@@ -1,4 +1,3 @@
-import React from "react";
 import { FiUser, FiCpu, FiFolder, FiBriefcase, FiSend } from "react-icons/fi";
 import { FaGraduationCap } from "react-icons/fa6";
 

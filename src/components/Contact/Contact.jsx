@@ -1,10 +1,23 @@
-import React, { useRef, useState } from "react";
+/* eslint-disable react/prop-types */
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { FiMail, FiAlertCircle } from "react-icons/fi";
-import { FaLinkedinIn, FaGithub } from "react-icons/fa6";
+import {
+  FiAlertCircle,
+  FiArrowLeft,
+  FiArrowUpRight,
+  FiMail,
+  FiMessageSquare,
+  FiSend,
+} from "react-icons/fi";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { MOTION } from "../ui/tokens";
+import SectionHeader from "../ui/SectionHeader";
+import Card from "../ui/Card";
+import IconTile from "../ui/IconTile";
+import Button from "../ui/Button";
 
 const AnimatedCheck = ({ show }) => (
-  <svg viewBox="0 0 80 80" className="w-20 h-20" fill="none">
+  <svg viewBox="0 0 80 80" className="w-20 h-20" fill="none" aria-hidden="true">
     <circle
       cx="40"
       cy="40"
@@ -34,7 +47,12 @@ const AnimatedCheck = ({ show }) => (
 );
 
 const Spinner = () => (
-  <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none">
+  <svg
+    className="animate-spin w-4 h-4"
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
     <circle
       cx="12"
       cy="12"
@@ -51,72 +69,161 @@ const Spinner = () => (
   </svg>
 );
 
-const SendIcon = () => (
-  <svg
-    className="w-4 h-4"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <line x1="22" y1="2" x2="11" y2="13" />
-    <polygon points="22 2 15 22 11 13 2 9 22 2" />
-  </svg>
-);
+const ContactInfoItem = ({ icon, tone, label, value, href }) => {
+  const isExternal = href?.startsWith("http");
 
-const ContactInfoItem = ({ icon, label, value, href }) => (
-  <a
-    href={href}
-    target={href?.startsWith("http") ? "_blank" : undefined}
-    rel="noopener noreferrer"
-    className="flex items-center gap-3.5 group p-3.5 rounded-xl bg-white/[0.04] border border-white/10
-      hover:border-[#FF8577]/45 hover:bg-white/[0.07] transition-all duration-200
-      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8577]"
-  >
-    <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-gradient-to-br from-[#FF8577]/20 to-[#8B5CF6]/20 border border-white/15 text-[#FF8577]">
-      {icon}
-    </div>
-    <div className="min-w-0">
-      <p className="text-[10.5px] font-semibold uppercase tracking-widest text-slate-400">
-        {label}
-      </p>
-      <p className="text-xs sm:text-sm font-medium text-slate-100 truncate">
-        {value}
-      </p>
-    </div>
-  </a>
-);
+  return (
+    <a
+      href={href}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+      className="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.035] border border-white/10
+        hover:border-indigo-400/45 hover:bg-white/[0.07] transition-all duration-200
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c1124]"
+    >
+      <div className="flex items-center gap-3 min-w-0">
+        <IconTile icon={icon} tone={tone} size="md" />
+        <div className="min-w-0">
+          <p className="text-[10.5px] font-bold uppercase tracking-widest text-slate-400">
+            {label}
+          </p>
+          <p className="text-xs sm:text-sm font-medium text-slate-100 truncate">
+            {value}
+          </p>
+        </div>
+      </div>
+      <FiArrowUpRight size={15} className="text-slate-400 shrink-0" aria-hidden="true" />
+    </a>
+  );
+};
 
-const Field = ({ htmlFor, label, children, extra }) => (
+const Field = ({ htmlFor, label, error, extra, children }) => (
   <div className="flex flex-col gap-1.5">
-    <div className="flex items-center justify-between">
+    <div className="flex items-center justify-between gap-2">
       <label
         htmlFor={htmlFor}
-        className="text-[11px] font-bold uppercase tracking-widest text-slate-400"
+        className="text-[11px] font-bold uppercase tracking-widest text-slate-300"
       >
         {label}
       </label>
       {extra}
     </div>
     {children}
+    {error && (
+      <p id={`${htmlFor}-error`} role="alert" className="text-xs text-rose-300">
+        {error}
+      </p>
+    )}
   </div>
 );
 
-const inputClass =
-  "w-full px-3.5 py-2.5 rounded-xl text-sm text-white placeholder:text-slate-500 bg-white/[0.05] border border-white/12 focus:border-[#FF8577]/70 focus:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-[#FF8577]/25 transition-all duration-200";
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const validateFieldValue = (name, value) => {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    switch (name) {
+      case "first_name":
+        return "First name is required.";
+      case "last_name":
+        return "Last name is required.";
+      case "user_email":
+        return "Email address is required.";
+      case "subject":
+        return "Subject is required.";
+      case "message":
+        return "Message is required.";
+      default:
+        return "This field is required.";
+    }
+  }
+  if (name === "user_email" && !EMAIL_PATTERN.test(trimmed)) {
+    return "Please enter a valid email address.";
+  }
+  if (name === "message" && value.length > 500) {
+    return "Message must be 500 characters or fewer.";
+  }
+  return "";
+};
+
+const getInputClass = (hasError) =>
+  `w-full px-3.5 py-2.5 rounded-xl text-sm text-white placeholder:text-slate-500 bg-white/[0.05] border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 ${
+    hasError
+      ? "border-rose-400/80 focus-visible:border-rose-400 focus-visible:ring-rose-400/35"
+      : "border-white/12 focus-visible:border-[#FF8577]/80 focus-visible:bg-white/[0.08] focus-visible:ring-[#FF8577]/35"
+  }`;
 
 const Contact = () => {
-  const form = useRef();
+  const form = useRef(null);
   const [status, setStatus] = useState("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
   const [charCount, setCharCount] = useState(0);
+
+  const handleFieldChange = (e) => {
+    const { name, value } = e.target;
+    if (name === "message") {
+      setCharCount(value.length);
+    }
+    if (status === "error") {
+      setStatus("idle");
+      setErrorMessage("");
+    }
+    if (fieldErrors[name]) {
+      const nextErr = validateFieldValue(name, value);
+      setFieldErrors((prev) => ({ ...prev, [name]: nextErr }));
+    }
+  };
+
+  const handleFieldBlur = (e) => {
+    const { name, value } = e.target;
+    if (value.length > 0) {
+      const nextErr = validateFieldValue(name, value);
+      setFieldErrors((prev) => ({ ...prev, [name]: nextErr }));
+    }
+  };
+
+  const handleFieldInvalid = (e) => {
+    const { name, value, validationMessage } = e.target;
+    const customErr = validateFieldValue(name, value) || validationMessage;
+    setFieldErrors((prev) => ({ ...prev, [name]: customErr }));
+  };
 
   const onSubmit = async (e) => {
     e.preventDefault();
+    const formEl = e.target;
+    const formData = new FormData(formEl);
+
+    const nextErrors = {};
+    for (const fieldName of [
+      "first_name",
+      "last_name",
+      "user_email",
+      "subject",
+      "message",
+    ]) {
+      const err = validateFieldValue(
+        fieldName,
+        String(formData.get(fieldName) || "")
+      );
+      if (err) nextErrors[fieldName] = err;
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      setStatus("error");
+      setErrorMessage("Please complete all required fields accurately before sending.");
+      const firstInvalidName = Object.keys(nextErrors)[0];
+      formEl.elements[firstInvalidName]?.focus();
+      return;
+    }
+
+    setFieldErrors({});
+    setErrorMessage("");
     setStatus("loading");
-    const formData = new FormData(e.target);
+
     formData.append("access_key", import.meta.env.VITE_WEB3FORMS_KEY);
+
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -125,16 +232,24 @@ const Contact = () => {
       const data = await res.json();
       if (data.success) {
         setStatus("success");
-        e.target.reset();
+        formEl.reset();
         setCharCount(0);
-      } else throw new Error();
+      } else {
+        throw new Error(data.message || "Submission failed");
+      }
     } catch {
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 3000);
+      setErrorMessage(
+        "Unable to send right now. Please try again or email shivprakash.dev@gmail.com directly."
+      );
     }
   };
 
-  const resetForm = () => setStatus("idle");
+  const resetForm = () => {
+    setStatus("idle");
+    setErrorMessage("");
+    setFieldErrors({});
+  };
 
   return (
     <motion.section
@@ -142,125 +257,210 @@ const Contact = () => {
       className="relative p-6 sm:p-8 lg:p-10"
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+      transition={MOTION.reveal}
     >
-      <div className="text-center mb-8">
-        <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold tracking-[0.2em] uppercase text-[#FF8577] bg-[#FF8577]/15 border border-[#FF8577]/30 mb-3">
-          Let&apos;s Connect
-        </span>
-        <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
-          Get In{" "}
-          <span className="bg-gradient-to-r from-[#FF8577] to-[#C084FC] bg-clip-text text-transparent">
-            Touch
-          </span>
-        </h2>
-        <p className="text-slate-400 text-sm max-w-lg mx-auto leading-relaxed">
-          I&apos;d love to hear from you — reach out for any opportunities, collaborations, or questions!
-        </p>
-      </div>
+      <SectionHeader
+        eyebrow="Let's Connect"
+        title="Get In"
+        accent="Touch"
+        subtitle="Reach out directly via Mail, LinkedIn, GitHub, or compose a message right here."
+        tone="coral"
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-        {/* Left: Contact Info */}
-        <div className="rounded-2xl p-5 sm:p-6 bg-white/[0.04] border border-white/12">
-          <h3 className="text-lg sm:text-xl font-bold mb-2 text-white">
-            Let&apos;s Build Something{" "}
-            <span className="text-[#FF8577]">Amazing</span>
-          </h3>
-          <p className="text-xs sm:text-sm mb-5 leading-relaxed text-slate-300">
-            Whether you have a project in mind, want to collaborate, or just want to say hi — my inbox is always open.
-          </p>
+      <Card className="overflow-hidden max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.1]">
+          {/* Left Pane: macOS Messages/Mail Sidebar */}
+          <div className="lg:col-span-5 bg-[#0c1124]/65 p-5 sm:p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/[0.08]">
+                <div className="flex items-center gap-2.5">
+                  <IconTile
+                    icon={<FiMail size={16} />}
+                    tone="coral"
+                    size="sm"
+                  />
+                  <div>
+                    <h3 className="text-sm font-bold text-white leading-tight">
+                      Contact Channels
+                    </h3>
+                    <p className="text-[11px] text-slate-400">
+                      Direct inbox &amp; profiles
+                    </p>
+                  </div>
+                </div>
+                <span className="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-white/[0.06] border border-white/10 text-slate-300">
+                  3 links
+                </span>
+              </div>
 
-          <div className="flex flex-col gap-3">
-            <ContactInfoItem
-              icon={<FiMail size={17} />}
-              label="Email"
-              value="shivprakash.dev@gmail.com"
-              href="mailto:shivprakash.dev@gmail.com"
-            />
-            <ContactInfoItem
-              icon={<FaLinkedinIn size={17} />}
-              label="LinkedIn"
-              value="linkedin.com/in/shiv-prakash-984914324"
-              href="https://www.linkedin.com/in/shiv-prakash-984914324"
-            />
-            <ContactInfoItem
-              icon={<FaGithub size={17} />}
-              label="GitHub"
-              value="github.com/shivprakash-cse-27"
-              href="https://github.com/shivprakash-cse-27"
-            />
+              <p className="text-xs sm:text-sm leading-relaxed text-slate-300 mb-4">
+                Whether you have a full-stack role, project idea, or collaboration in mind — my inbox is always open.
+              </p>
+
+              <div className="flex flex-col gap-2.5">
+                <ContactInfoItem
+                  icon={<FiMail size={16} />}
+                  tone="coral"
+                  label="Email"
+                  value="shivprakash.dev@gmail.com"
+                  href="mailto:shivprakash.dev@gmail.com"
+                />
+                <ContactInfoItem
+                  icon={<FaLinkedinIn size={16} />}
+                  tone="sky"
+                  label="LinkedIn"
+                  value="linkedin.com/in/shiv-prakash-984914324"
+                  href="https://www.linkedin.com/in/shiv-prakash-984914324"
+                />
+                <ContactInfoItem
+                  icon={<FaGithub size={16} />}
+                  tone="violet"
+                  label="GitHub"
+                  value="github.com/shivprakash-cse-27"
+                  href="https://github.com/shivprakash-cse-27"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/25">
+              <span
+                aria-hidden="true"
+                className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)] shrink-0"
+              />
+              <span className="text-xs sm:text-sm font-medium text-emerald-200">
+                Currently available for freelance &amp; full-time opportunities
+              </span>
+            </div>
           </div>
 
-          <div className="mt-5 flex items-center gap-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/25">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
-            <span className="text-xs sm:text-sm font-medium text-emerald-200">
-              Currently available for freelance &amp; full-time opportunities
-            </span>
-          </div>
-        </div>
-
-        {/* Right: Contact Form */}
-        <div className="relative overflow-hidden rounded-2xl bg-white/[0.04] border border-white/12">
-          <div className="p-5 sm:p-6">
-            <h3 className="text-lg sm:text-xl font-bold mb-5 text-white">
-              Send a <span className="text-[#FF8577]">Message</span>
-            </h3>
+          {/* Right Pane: macOS Mail Compose Sheet */}
+          <div className="lg:col-span-7 relative p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-white/[0.08]">
+              <div className="flex items-center gap-2.5">
+                <IconTile
+                  icon={<FiMessageSquare size={15} />}
+                  tone="indigo"
+                  size="sm"
+                />
+                <div>
+                  <h3 className="text-sm sm:text-base font-bold text-white leading-tight">
+                    New Message
+                  </h3>
+                  <p className="text-[11px] text-slate-400">
+                    To: shivprakash.dev@gmail.com
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/15 border border-indigo-400/30 text-indigo-300">
+                Web3Forms
+              </span>
+            </div>
 
             <form
               ref={form}
               onSubmit={onSubmit}
               className="flex flex-col gap-4"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <Field htmlFor="contact-first-name" label="First Name">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <Field
+                  htmlFor="contact-first-name"
+                  label="First Name"
+                  error={fieldErrors.first_name}
+                >
                   <input
                     id="contact-first-name"
                     type="text"
                     name="first_name"
                     placeholder="Shiv"
                     required
-                    className={inputClass}
+                    aria-invalid={Boolean(fieldErrors.first_name)}
+                    aria-describedby={
+                      fieldErrors.first_name
+                        ? "contact-first-name-error"
+                        : undefined
+                    }
+                    onChange={handleFieldChange}
+                    onBlur={handleFieldBlur}
+                    onInvalid={handleFieldInvalid}
+                    className={getInputClass(Boolean(fieldErrors.first_name))}
                   />
                 </Field>
-                <Field htmlFor="contact-last-name" label="Last Name">
+
+                <Field
+                  htmlFor="contact-last-name"
+                  label="Last Name"
+                  error={fieldErrors.last_name}
+                >
                   <input
                     id="contact-last-name"
                     type="text"
                     name="last_name"
                     placeholder="Prakash"
                     required
-                    className={inputClass}
+                    aria-invalid={Boolean(fieldErrors.last_name)}
+                    aria-describedby={
+                      fieldErrors.last_name
+                        ? "contact-last-name-error"
+                        : undefined
+                    }
+                    onChange={handleFieldChange}
+                    onBlur={handleFieldBlur}
+                    onInvalid={handleFieldInvalid}
+                    className={getInputClass(Boolean(fieldErrors.last_name))}
                   />
                 </Field>
               </div>
 
-              <Field htmlFor="contact-email" label="Email">
+              <Field
+                htmlFor="contact-email"
+                label="Email"
+                error={fieldErrors.user_email}
+              >
                 <input
                   id="contact-email"
                   type="email"
                   name="user_email"
                   placeholder="shiv@example.com"
                   required
-                  className={inputClass}
+                  aria-invalid={Boolean(fieldErrors.user_email)}
+                  aria-describedby={
+                    fieldErrors.user_email ? "contact-email-error" : undefined
+                  }
+                  onChange={handleFieldChange}
+                  onBlur={handleFieldBlur}
+                  onInvalid={handleFieldInvalid}
+                  className={getInputClass(Boolean(fieldErrors.user_email))}
                 />
               </Field>
 
-              <Field htmlFor="contact-subject" label="Subject">
+              <Field
+                htmlFor="contact-subject"
+                label="Subject"
+                error={fieldErrors.subject}
+              >
                 <input
                   id="contact-subject"
                   type="text"
                   name="subject"
                   placeholder="What's this about?"
                   required
-                  className={inputClass}
+                  aria-invalid={Boolean(fieldErrors.subject)}
+                  aria-describedby={
+                    fieldErrors.subject ? "contact-subject-error" : undefined
+                  }
+                  onChange={handleFieldChange}
+                  onBlur={handleFieldBlur}
+                  onInvalid={handleFieldInvalid}
+                  className={getInputClass(Boolean(fieldErrors.subject))}
                 />
               </Field>
 
               <Field
                 htmlFor="contact-message"
                 label="Message"
+                error={fieldErrors.message}
                 extra={
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[11px] font-medium text-slate-400">
                     {charCount} / 500
                   </span>
                 }
@@ -269,27 +469,40 @@ const Contact = () => {
                   id="contact-message"
                   name="message"
                   placeholder="Write your message here…"
-                  rows={3}
+                  rows={4}
                   maxLength={500}
                   required
-                  onChange={(e) => setCharCount(e.target.value.length)}
-                  className={`${inputClass} resize-none`}
+                  aria-invalid={Boolean(fieldErrors.message)}
+                  aria-describedby={
+                    fieldErrors.message ? "contact-message-error" : undefined
+                  }
+                  onChange={handleFieldChange}
+                  onBlur={handleFieldBlur}
+                  onInvalid={handleFieldInvalid}
+                  className={`${getInputClass(Boolean(fieldErrors.message))} resize-none`}
                 />
               </Field>
 
-              <button
+              {status === "error" && errorMessage && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 p-3 rounded-xl bg-rose-500/12 border border-rose-400/35 text-xs text-rose-200"
+                >
+                  <FiAlertCircle size={16} className="text-rose-300 shrink-0 mt-0.5" />
+                  <span>{errorMessage}</span>
+                </div>
+              )}
+
+              <Button
                 type="submit"
+                variant="coral"
+                size="lg"
                 disabled={status === "loading"}
-                className="w-full py-3.5 mt-1 font-semibold text-sm flex items-center justify-center gap-2 rounded-xl text-white
-                  transition-all duration-200 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
-                style={{
-                  background:
-                    status === "error"
-                      ? "linear-gradient(135deg, #dc2626, #991b1b)"
-                      : "linear-gradient(135deg, #FF6B7A 0%, #E11D48 100%)",
-                  boxShadow: "0 6px 22px rgba(244, 63, 94, 0.35)",
-                }}
+                className={`w-full mt-1 ${
+                  status === "error"
+                    ? "!from-red-600 !to-red-800 !shadow-[0_6px_22px_rgba(220,38,38,0.35)]"
+                    : ""
+                }`}
               >
                 {status === "loading" ? (
                   <>
@@ -303,42 +516,46 @@ const Contact = () => {
                   </>
                 ) : (
                   <>
-                    <SendIcon />
+                    <FiSend size={15} />
                     <span>Send Message</span>
                   </>
                 )}
-              </button>
+              </Button>
             </form>
-          </div>
 
-          {/* Success overlay */}
-          <div
-            className={[
-              "absolute inset-0 z-20 rounded-2xl flex flex-col items-center justify-center gap-4 p-8 transition-opacity duration-300 bg-[#0b1022]/98",
-              status === "success"
-                ? "opacity-100 pointer-events-auto"
-                : "opacity-0 pointer-events-none",
-            ].join(" ")}
-          >
-            <AnimatedCheck show={status === "success"} />
-            <div className="text-center">
-              <h4 className="text-2xl font-bold mb-1.5 text-white">
-                Message Sent!
-              </h4>
-              <p className="text-sm text-slate-300">
-                Thanks for reaching out. I&apos;ll get back to you as soon as possible.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={resetForm}
-              className="mt-2 px-5 py-2.5 text-sm font-medium rounded-xl text-slate-200 bg-white/10 hover:bg-white/15 border border-white/15 transition-all cursor-pointer"
+            {/* Success overlay */}
+            <div
+              aria-hidden={status !== "success"}
+              className={`absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 p-8 transition-opacity duration-300 bg-[#0b1022]/98 ${
+                status === "success"
+                  ? "opacity-100 pointer-events-auto"
+                  : "opacity-0 pointer-events-none"
+              }`}
             >
-              ← Send another message
-            </button>
+              <AnimatedCheck show={status === "success"} />
+              <div className="text-center">
+                <h4 className="text-2xl font-bold mb-1.5 text-white">
+                  Message Sent!
+                </h4>
+                <p className="text-sm text-slate-300">
+                  Thanks for reaching out. I&apos;ll get back to you as soon as possible.
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="secondary"
+                size="md"
+                onClick={resetForm}
+                tabIndex={status === "success" ? 0 : -1}
+                className="mt-2"
+              >
+                <FiArrowLeft size={14} />
+                <span>Send another message</span>
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
+      </Card>
     </motion.section>
   );
 };

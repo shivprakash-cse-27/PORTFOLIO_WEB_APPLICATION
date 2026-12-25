@@ -1,152 +1,281 @@
-import React from "react";
+/* eslint-disable react/prop-types */
 import { motion } from "framer-motion";
-import { experiences } from "../../constants";
+import { experiences, education, projects, creations } from "../../constants";
+import { MOTION, TONE_STYLES } from "../ui/tokens";
+import SectionHeader from "../ui/SectionHeader";
+import Card from "../ui/Card";
+import IconTile from "../ui/IconTile";
+import Button from "../ui/Button";
 import {
-  FiTrendingUp,
-  FiTerminal,
   FiAward,
+  FiBookOpen,
+  FiBriefcase,
+  FiCalendar,
   FiLayers,
   FiSend,
-  FiCalendar,
+  FiTrendingUp,
 } from "react-icons/fi";
 
-const ExperienceCard = ({ experience }) => {
+const btechEntry = education.find((item) =>
+  item.school.toLowerCase().includes("subharti")
+);
+
+const hackathonEntry = creations.find((item) =>
+  item.title.toLowerCase().includes("vigyanotsav")
+);
+
+const featuredProjectNames = projects.slice(0, 3).map((item) => item.title);
+
+const FRESHER_MILESTONES = [
+  {
+    id: "hackathon-2026",
+    date: "2026",
+    title: "AI Hackathon — VIGYANOTSAV 2026",
+    organization: "Team Smart Judicial System · AI Solution",
+    description:
+      hackathonEntry?.description ||
+      "Participated in AI Hackathon – VIGYANOTSAV 2026 and developed a Smart Judicial System, an AI-powered solution designed to improve judicial efficiency and transparency.",
+    tags: ["Smart Judicial System", "AI Solution", "Team Collaboration"],
+    tone: "coral",
+    icon: <FiAward size={18} />,
+  },
+  {
+    id: "btech-2023-2027",
+    date: btechEntry ? btechEntry.date.replace("-", "–") : "2023 – 2027",
+    title: btechEntry?.degree || "B.Tech in Computer Science Engineering",
+    organization:
+      btechEntry?.school || "Swami Vivekanand Subharti University",
+    description:
+      "Building core computer science foundations across Data Structures & Algorithms, OOP, databases, and full-stack web engineering.",
+    tags: ["Computer Science", "DSA & OOP", "Full-Stack Web"],
+    tone: "indigo",
+    icon: <FiBookOpen size={18} />,
+  },
+  {
+    id: "mern-portfolio-ongoing",
+    date: "Ongoing",
+    title: "Full-Stack MERN Portfolio",
+    organization: `${projects.length} Deployed Projects · Production Builds`,
+    description: `Designed, built, and deployed ${projects.length} full-stack web and AI applications including ${featuredProjectNames.join(
+      ", "
+    )}, and more.`,
+    tags: featuredProjectNames,
+    tone: "emerald",
+    icon: <FiLayers size={18} />,
+  },
+];
+
+const TimelineRow = ({
+  index,
+  tone = "indigo",
+  icon,
+  img,
+  imgAlt,
+  date,
+  title,
+  organization,
+  description,
+  tags = [],
+}) => {
+  const toneCls = TONE_STYLES[tone] || TONE_STYLES.indigo;
+
   return (
-    <div className="relative rounded-2xl bg-white/[0.04] border border-white/10 hover:border-emerald-400/40 transition-all duration-200 p-5 sm:p-6">
-      <div className="flex items-start gap-4 mb-3.5">
-        <div className="w-12 h-12 rounded-xl bg-white overflow-hidden flex-shrink-0 border border-white/20">
-          <img
-            src={experience.img}
-            alt={experience.company}
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="flex flex-col flex-1 min-w-0">
-          <h3 className="text-base font-bold text-white leading-tight truncate">
-            {experience.role}
-          </h3>
-          <span className="text-sm font-semibold text-emerald-400 mt-0.5">
-            {experience.company}
-          </span>
-          <span className="mt-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5 w-fit bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
-            <FiCalendar size={12} />
-            <span>{experience.date}</span>
-          </span>
-        </div>
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ ...MOTION.reveal, delay: index * 0.06 }}
+      className="relative pl-12 sm:pl-14"
+    >
+      <div className="absolute left-0 top-1.5 z-10">
+        <IconTile
+          icon={icon}
+          tone={tone}
+          size="md"
+          className="shadow-[0_0_0_4px_rgba(12,17,36,0.92)]"
+        />
       </div>
 
-      <p className="text-sm text-slate-300 leading-relaxed mb-4">
-        {experience.desc}
-      </p>
+      <Card className={`p-5 sm:p-6 ${toneCls.accentBorder}`}>
+        <div className="flex flex-wrap items-start justify-between gap-3 mb-2.5">
+          <div className="flex items-start gap-3 min-w-0">
+            {img && (
+              <div className="w-11 h-11 rounded-xl bg-white overflow-hidden shrink-0 border border-white/20">
+                <img
+                  src={img}
+                  alt={imgAlt || organization}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+            <div className="min-w-0">
+              <h3 className="text-base sm:text-lg font-bold text-white leading-snug">
+                {title}
+              </h3>
+              <p className="text-xs sm:text-sm font-semibold text-slate-300 mt-0.5">
+                {organization}
+              </p>
+            </div>
+          </div>
 
-      <div className="flex flex-wrap gap-1.5">
-        {experience.skills.map((skill, si) => (
           <span
-            key={si}
-            className="px-2.5 py-0.5 text-xs rounded-full font-semibold bg-white/[0.06] border border-white/10 text-slate-200"
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide border shrink-0 ${toneCls.badge}`}
           >
-            {skill}
+            <FiCalendar size={11} />
+            <span>{date}</span>
           </span>
-        ))}
-      </div>
-    </div>
+        </div>
+
+        <p className="text-xs sm:text-sm text-slate-300/90 leading-relaxed mb-3.5">
+          {description}
+        </p>
+
+        {tags.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {tags.map((tag) => (
+              <span
+                key={tag}
+                className="px-2.5 py-0.5 text-[11px] rounded-full font-semibold bg-white/[0.06] border border-white/10 text-slate-200"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+      </Card>
+    </motion.div>
   );
 };
 
-const EmptyExperience = ({ onOpenSection }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 12 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-    className="relative max-w-2xl mx-auto rounded-2xl bg-white/[0.04] border border-white/12 p-6 sm:p-8 text-center"
-  >
-    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400/20 to-teal-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 mx-auto mb-4">
-      <FiTrendingUp size={24} />
-    </div>
-    <h3 className="text-xl sm:text-2xl font-extrabold text-white mb-1.5">
-      Fresher • Ready to Contribute
-    </h3>
-    <p className="text-emerald-300 text-xs font-bold uppercase tracking-widest mb-3">
-      0 Years Experience • Open to Work
-    </p>
-    <p className="text-slate-300 text-sm leading-relaxed mb-6 max-w-md mx-auto">
-      I am a fresh Computer Science Engineering student specializing in full-stack MERN development. Actively seeking opportunities to build scalable web applications.
-    </p>
-
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-6">
-      {[
-        {
-          icon: <FiTerminal size={20} className="text-emerald-300" />,
-          label: "Full-Stack Dev",
-          desc: "MERN Stack Specialist",
-        },
-        {
-          icon: <FiAward size={20} className="text-sky-300" />,
-          label: "CS Student",
-          desc: "B.Tech CSE 2023–2027",
-        },
-        {
-          icon: <FiLayers size={20} className="text-[#FF8577]" />,
-          label: "10+ Projects",
-          desc: "Built & Deployed",
-        },
-      ].map((item) => (
-        <div
-          key={item.label}
-          className="rounded-xl p-4 flex flex-col items-center text-center bg-white/[0.04] border border-white/10"
-        >
-          <div className="w-9 h-9 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center mb-2">
-            {item.icon}
-          </div>
-          <div className="text-sm font-bold text-white">{item.label}</div>
-          <div className="text-xs text-slate-400 mt-0.5">{item.desc}</div>
-        </div>
-      ))}
-    </div>
-
-    <a
-      href="#contact"
-      onClick={(e) => {
-        if (onOpenSection) {
-          e.preventDefault();
-          onOpenSection("contact");
-        }
-      }}
-      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white
-        bg-gradient-to-r from-[#FF6B7A] to-[#E11D48]
-        shadow-[0_6px_20px_rgba(244,63,94,0.35)] hover:brightness-110 transition-all duration-200
-        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
-    >
-      <FiSend size={14} />
-      <span>Get In Touch</span>
-    </a>
-  </motion.div>
-);
-
 const Experience = ({ onOpenSection }) => {
+  const hasExperiences = experiences.length > 0;
+
   return (
     <section id="experience" className="relative p-6 sm:p-8 lg:p-10">
-      <div className="text-center mb-8">
-        <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold tracking-[0.2em] uppercase text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 mb-3">
-          0 Years Exp • Fresher
-        </span>
-        <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
-          Experience
-        </h2>
-        <p className="text-slate-400 text-sm max-w-lg mx-auto leading-relaxed">
-          Passionate fresher developer eager to apply MERN stack expertise and contribute to high-impact projects.
-        </p>
-      </div>
+      <SectionHeader
+        eyebrow={hasExperiences ? "Career Timeline" : "0 Years Experience · Fresher"}
+        title={hasExperiences ? "Work" : "Experience &"}
+        accent={hasExperiences ? "Experience" : "Milestones"}
+        subtitle={
+          hasExperiences
+            ? "Roles, organizations, and engineering work delivered across full-stack projects."
+            : "A transparent timeline of real academic, hackathon, and full-stack engineering milestones as a fresher developer."
+        }
+        tone="emerald"
+      />
 
-      {experiences.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4">
-          {experiences.map((exp) => (
-            <ExperienceCard key={exp.id} experience={exp} />
-          ))}
+      <div className="max-w-3xl mx-auto">
+        {!hasExperiences && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={MOTION.reveal}
+            className="mb-7"
+          >
+            <Card className="p-4 sm:p-5 border-emerald-400/25 bg-emerald-500/[0.06]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <IconTile
+                    icon={<FiTrendingUp size={18} />}
+                    tone="emerald"
+                    size="md"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-xs sm:text-sm font-bold text-white">
+                      0 Years Experience · Fresher · Open to Full-Stack / MERN Roles
+                    </p>
+                    <p className="text-xs text-slate-300/85 mt-0.5">
+                      No prior formal employment listed yet — ready to contribute to production teams.
+                    </p>
+                  </div>
+                </div>
+
+                <Button
+                  variant="coral"
+                  size="sm"
+                  href="#contact"
+                  onClick={(e) => {
+                    if (onOpenSection) {
+                      e.preventDefault();
+                      onOpenSection("contact");
+                    }
+                  }}
+                  className="shrink-0"
+                >
+                  <FiSend size={13} />
+                  <span>Get In Touch</span>
+                </Button>
+              </div>
+            </Card>
+          </motion.div>
+        )}
+
+        <div className="relative">
+          <motion.div
+            aria-hidden="true"
+            initial={{ scaleY: 0, opacity: 0 }}
+            animate={{ scaleY: 1, opacity: 1 }}
+            transition={MOTION.reveal}
+            style={{ transformOrigin: "top" }}
+            className="absolute left-5 top-2 bottom-2 w-px bg-gradient-to-b from-emerald-400/60 via-indigo-400/40 to-transparent"
+          />
+
+          <div className="space-y-5">
+            {hasExperiences
+              ? experiences.map((exp, index) => (
+                  <TimelineRow
+                    key={exp.id}
+                    index={index}
+                    tone="emerald"
+                    icon={<FiBriefcase size={17} />}
+                    img={exp.img}
+                    imgAlt={exp.company}
+                    date={exp.date}
+                    title={exp.role}
+                    organization={exp.company}
+                    description={exp.desc}
+                    tags={exp.skills}
+                  />
+                ))
+              : FRESHER_MILESTONES.map((milestone, index) => (
+                  <TimelineRow
+                    key={milestone.id}
+                    index={index}
+                    tone={milestone.tone}
+                    icon={milestone.icon}
+                    date={milestone.date}
+                    title={milestone.title}
+                    organization={milestone.organization}
+                    description={milestone.description}
+                    tags={milestone.tags}
+                  />
+                ))}
+          </div>
         </div>
-      ) : (
-        <EmptyExperience onOpenSection={onOpenSection} />
-      )}
+
+        {!hasExperiences && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...MOTION.reveal, delay: 0.18 }}
+            className="mt-7 flex justify-center"
+          >
+            <Button
+              variant="coral"
+              size="lg"
+              href="#contact"
+              onClick={(e) => {
+                if (onOpenSection) {
+                  e.preventDefault();
+                  onOpenSection("contact");
+                }
+              }}
+            >
+              <FiSend size={15} />
+              <span>Get In Touch</span>
+            </Button>
+          </motion.div>
+        )}
+      </div>
     </section>
   );
 };

@@ -13,43 +13,43 @@ export const DESKTOP_SECTIONS = [
     id: "about",
     hash: "#about",
     label: "About Me",
-    windowTitle: "About Me",
-    defaultSize: { width: 880, height: 580 },
+    windowTitle: "About Me — Profile",
+    defaultSize: { width: 900, height: 580 },
   },
   {
     id: "skills",
     hash: "#skills",
     label: "Skills",
-    windowTitle: "Skills & Tech Stack",
-    defaultSize: { width: 920, height: 600 },
+    windowTitle: "Settings — Technical Skills",
+    defaultSize: { width: 940, height: 610 },
   },
   {
     id: "work",
     hash: "#work",
     label: "Projects",
-    windowTitle: "Projects & Tech Journey",
-    defaultSize: { width: 1020, height: 640 },
+    windowTitle: "Finder — Projects",
+    defaultSize: { width: 1020, height: 650 },
   },
   {
     id: "experience",
     hash: "#experience",
     label: "Experience",
-    windowTitle: "Experience",
-    defaultSize: { width: 840, height: 560 },
+    windowTitle: "Experience — Timeline",
+    defaultSize: { width: 860, height: 580 },
   },
   {
     id: "education",
     hash: "#education",
     label: "Education",
-    windowTitle: "Education",
+    windowTitle: "Education — Academic History",
     defaultSize: { width: 840, height: 540 },
   },
   {
     id: "contact",
     hash: "#contact",
     label: "Contact",
-    windowTitle: "Contact — Send a Message",
-    defaultSize: { width: 960, height: 610 },
+    windowTitle: "Messages — Get In Touch",
+    defaultSize: { width: 960, height: 620 },
   },
 ];
 
@@ -68,10 +68,39 @@ const HASH_ALIASES = {
   "#contact": "contact",
 };
 
+export function getProjectSlug(project) {
+  return project.title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+export function resolveHashTarget(hash) {
+  if (!hash) return { sectionId: null, projectQuery: null };
+  const raw = hash.trim();
+  const lower = raw.toLowerCase();
+
+  // Direct section hash
+  if (HASH_ALIASES[lower]) {
+    return { sectionId: HASH_ALIASES[lower], projectQuery: null };
+  }
+
+  // Direct project URLs: #work/ai-prompt-hub, #work/0, #projects/ai-prompt-hub, #work?project=0
+  const slashMatch = lower.match(/^#(?:work|projects)\/(.+)$/);
+  if (slashMatch) {
+    return { sectionId: "work", projectQuery: decodeURIComponent(slashMatch[1]) };
+  }
+
+  const queryMatch = lower.match(/^#(?:work|projects)\?project=([^&]+)$/);
+  if (queryMatch) {
+    return { sectionId: "work", projectQuery: decodeURIComponent(queryMatch[1]) };
+  }
+
+  return { sectionId: null, projectQuery: null };
+}
+
 export function resolveSectionFromHash(hash) {
-  if (!hash) return null;
-  const normalized = hash.toLowerCase().trim();
-  return HASH_ALIASES[normalized] || null;
+  return resolveHashTarget(hash).sectionId;
 }
 
 export function getInitialWindowLayout(sectionId, vw, vh) {
@@ -87,7 +116,7 @@ export function getInitialWindowLayout(sectionId, vw, vh) {
   const baseLeft =
     sectionId === "home"
       ? Math.round((vw - width) * 0.42)
-      : Math.round((vw - width) * 0.5) + ((index - 2) * 18);
+      : Math.round((vw - width) * 0.5) + (index - 2) * 18;
   const baseTop =
     MENU_BAR_HEIGHT +
     14 +
@@ -95,7 +124,10 @@ export function getInitialWindowLayout(sectionId, vw, vh) {
     (index > 0 ? ((index % 4) - 1) * 14 : 0);
 
   const x = Math.max(16, Math.min(vw - width - 16, baseLeft));
-  const y = Math.max(MENU_BAR_HEIGHT + 10, Math.min(vh - DOCK_RESERVED_BOTTOM - height, baseTop));
+  const y = Math.max(
+    MENU_BAR_HEIGHT + 10,
+    Math.min(vh - DOCK_RESERVED_BOTTOM - height, baseTop)
+  );
 
   return { x, y, width, height };
 }

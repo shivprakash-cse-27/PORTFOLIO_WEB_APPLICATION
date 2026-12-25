@@ -1,94 +1,236 @@
-import React from "react";
 import { motion } from "framer-motion";
+import {
+  FiDownload,
+  FiCode,
+  FiBriefcase,
+  FiLayers,
+  FiBookOpen,
+  FiMail,
+  FiSend,
+} from "react-icons/fi";
 import download from "../../assets/Shiv_Prakash_Resume.pdf";
-import { FiDownload, FiCode, FiBriefcase, FiLayers } from "react-icons/fi";
+import { SkillsInfo, education, experiences, projects } from "../../constants";
+import Button from "../ui/Button";
+import Card from "../ui/Card";
+import IconTile from "../ui/IconTile";
+import SectionHeader from "../ui/SectionHeader";
+import { MOTION } from "../ui/tokens";
 
-const About = () => {
+const totalSkills = SkillsInfo.reduce(
+  (sum, group) => sum + group.skills.length,
+  0
+);
+const primaryEducation = education[0];
+
+const revealAt = (delay = 0) => ({
+  initial: { opacity: 0, y: 10 },
+  animate: { opacity: 1, y: 0 },
+  transition: { ...MOTION.reveal, delay },
+});
+
+// eslint-disable-next-line react/prop-types
+const About = ({ onOpenSection }) => {
   const highlights = [
     {
       icon: FiCode,
-      value: "10+",
+      tone: "indigo",
+      value: `${projects.length}`,
       label: "Projects Completed",
+      detail: "Full-stack & AI web apps",
     },
     {
       icon: FiBriefcase,
-      value: "0",
+      tone: "coral",
+      value: `${experiences.length}`,
       label: "Years Exp (Fresher)",
+      detail: "Ready for entry-level roles",
     },
     {
       icon: FiLayers,
-      value: "15+",
-      label: "Technologies Mastered",
+      tone: "violet",
+      value: `${totalSkills}`,
+      label: "Technical Skills",
+      detail: `Across ${SkillsInfo.length} skill categories`,
     },
   ];
 
   return (
     <section
       id="about"
-      className="relative w-full p-6 sm:p-8 lg:p-10"
+      className="relative w-full p-6 sm:p-8 lg:p-9"
     >
-      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-        {/* Left Text Column */}
-        <div className="w-full lg:w-3/5 text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-[#FF8577]/35 text-[#FF8577] text-[11px] font-bold uppercase tracking-wider mb-4">
-            <span>About Me</span>
-          </div>
-
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight mb-5">
-            Crafting High-Performance{" "}
-            <span className="bg-gradient-to-r from-[#FF8577] to-[#C084FC] bg-clip-text text-transparent">
-              Web Applications &amp; Solutions
-            </span>
-          </h2>
-
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
-            I&apos;m a passionate full-stack developer skilled in both frontend and backend development. I specialize in the MERN stack and modern technologies to build seamless, user-friendly, and high-performance web applications that scale effortlessly.
-          </p>
-
-          <p className="text-slate-400 text-sm leading-relaxed mb-7">
-            Whether building intuitive user interfaces in React, crafting scalable microservices with Node.js and Express, or architecting robust database schemas with MongoDB and SQL, I focus on clean code, responsiveness, and delightful user experiences.
-          </p>
-
-          {/* Download Resume Button */}
-          <motion.a
-            href={download}
-            download="Shiv_Prakash_Resume.pdf"
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold text-white
-              bg-gradient-to-r from-[#FF6B7A] to-[#E11D48]
-              shadow-[0_6px_22px_rgba(244,63,94,0.38)] hover:brightness-110 transition-all duration-200
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
-          >
-            <FiDownload size={16} />
-            <span>Download Resume</span>
-          </motion.a>
-        </div>
-
-        {/* Right Highlights Cards */}
-        <div className="w-full lg:w-2/5 flex flex-col gap-3.5">
-          {highlights.map((item) => {
-            const Icon = item.icon;
-            return (
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left: macOS Profile Summary Column */}
+        <motion.aside
+          {...revealAt(0)}
+          className="lg:col-span-4"
+          aria-label="Developer profile summary"
+        >
+          <Card className="p-5 sm:p-6 bg-[#11172d]/95">
+            <div className="flex items-center gap-3.5 mb-5">
               <div
-                key={item.label}
-                className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#FF8577]/45
-                  backdrop-blur-md flex items-center gap-4 transition-all duration-200"
+                aria-hidden="true"
+                className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#6366F1] via-[#7C3AED] to-[#FF8577] p-[1px] shrink-0 shadow-[0_10px_24px_rgba(99,102,241,0.28)]"
               >
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#FF8577]/20 to-[#8B5CF6]/20 border border-white/15 flex items-center justify-center text-[#FF8577] shrink-0">
-                  <Icon size={22} />
-                </div>
-                <div>
-                  <div className="text-2xl font-extrabold text-white leading-none">
-                    {item.value}
-                  </div>
-                  <div className="text-xs sm:text-sm text-slate-400 font-medium mt-1">
-                    {item.label}
-                  </div>
+                <div className="w-full h-full rounded-[15px] bg-[#0c1123] flex items-center justify-center">
+                  <span className="text-lg font-extrabold tracking-tight bg-gradient-to-r from-[#818CF8] via-[#A78BFA] to-[#FF8577] bg-clip-text text-transparent">
+                    SP
+                  </span>
                 </div>
               </div>
-            );
-          })}
+
+              <div className="min-w-0">
+                <h3 className="text-lg font-bold text-white tracking-tight truncate">
+                  Shiv Prakash
+                </h3>
+                <p className="text-xs font-medium text-slate-300 truncate">
+                  Full-Stack / MERN Developer
+                </p>
+                <span className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold text-emerald-300 bg-emerald-500/12 border border-emerald-400/25">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  Open to opportunities
+                </span>
+              </div>
+            </div>
+
+            {/* Profile Metadata Rows */}
+            <div className="space-y-2.5 pt-4 border-t border-white/[0.08] mb-5">
+              {primaryEducation && (
+                <div className="flex items-start gap-3">
+                  <IconTile
+                    icon={<FiBookOpen size={15} aria-hidden="true" />}
+                    tone="indigo"
+                    size="sm"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
+                      Education
+                    </p>
+                    <p className="text-xs font-semibold text-slate-100 leading-snug">
+                      {primaryEducation.degree}
+                    </p>
+                    <p className="text-[11px] text-slate-400 leading-snug mt-0.5">
+                      {primaryEducation.school} · {primaryEducation.date}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              <div className="flex items-start gap-3">
+                <IconTile
+                  icon={<FiMail size={15} aria-hidden="true" />}
+                  tone="sky"
+                  size="sm"
+                />
+                <div className="min-w-0">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
+                    Email
+                  </p>
+                  <a
+                    href="mailto:shivprakash.dev@gmail.com"
+                    className="text-xs font-medium text-slate-200 hover:text-indigo-300 transition-colors break-all rounded
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+                  >
+                    shivprakash.dev@gmail.com
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Resume Download & Optional Quick Navigation */}
+            <div className="space-y-2.5">
+              <Button
+                href={download}
+                download="Shiv_Prakash_Resume.pdf"
+                variant="coral"
+                className="w-full"
+              >
+                <FiDownload size={15} aria-hidden="true" />
+                <span>Download Resume</span>
+              </Button>
+
+              {typeof onOpenSection === "function" && (
+                <div className="grid grid-cols-2 gap-2">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => onOpenSection("experience")}
+                  >
+                    <FiBriefcase size={13} aria-hidden="true" />
+                    <span>Experience</span>
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => onOpenSection("contact")}
+                  >
+                    <FiSend size={13} aria-hidden="true" />
+                    <span>Contact Me</span>
+                  </Button>
+                </div>
+              )}
+            </div>
+          </Card>
+        </motion.aside>
+
+        {/* Right: Biography & Highlights Grid */}
+        <div className="lg:col-span-8 flex flex-col gap-5">
+          <motion.div {...revealAt(0.06)}>
+            <SectionHeader
+              eyebrow="About Me"
+              title="Crafting High-Performance"
+              accent="Web Applications"
+              align="left"
+              tone="indigo"
+            />
+
+            <Card className="p-5 sm:p-6 space-y-3.5">
+              <p className="text-slate-200 text-sm sm:text-[15px] leading-relaxed">
+                I&apos;m a passionate full-stack developer skilled in both
+                frontend and backend development. I specialize in the MERN
+                stack and modern technologies to build seamless, user-friendly,
+                and high-performance web applications that scale effortlessly.
+              </p>
+
+              <p className="text-slate-300/90 text-sm leading-relaxed">
+                Whether building intuitive user interfaces in React and Next.js,
+                crafting scalable APIs with Node.js and Express, or architecting
+                robust database schemas with MongoDB and SQL, I focus on clean
+                code, responsiveness, and delightful user experiences.
+              </p>
+            </Card>
+          </motion.div>
+
+          <motion.div
+            {...revealAt(0.12)}
+            className="grid grid-cols-1 sm:grid-cols-3 gap-3.5"
+          >
+            {highlights.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Card key={item.label} className="p-4 sm:p-5 flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <IconTile
+                      icon={<Icon size={18} aria-hidden="true" />}
+                      tone={item.tone}
+                      size="md"
+                    />
+                    <span className="text-2xl sm:text-[26px] font-extrabold text-white tracking-tight leading-none">
+                      {item.value}
+                    </span>
+                  </div>
+                  <div>
+                    <div className="text-xs sm:text-sm font-semibold text-slate-100">
+                      {item.label}
+                    </div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">
+                      {item.detail}
+                    </div>
+                  </div>
+                </Card>
+              );
+            })}
+          </motion.div>
         </div>
       </div>
     </section>

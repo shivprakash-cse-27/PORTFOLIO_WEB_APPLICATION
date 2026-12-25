@@ -1,9 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FiX, FiMinus, FiMaximize2, FiMinimize2 } from "react-icons/fi";
 import { MENU_BAR_HEIGHT, DOCK_RESERVED_BOTTOM } from "./desktopConfig";
-
-const TRANSITION_EASE = [0.22, 1, 0.36, 1];
+import { MOTION } from "../ui/tokens";
 
 const DesktopWindow = ({
   id,
@@ -28,8 +27,9 @@ const DesktopWindow = ({
   const vw = viewport.width;
   const vh = viewport.height;
 
-  // Compute safe target frame (normal or maximized)
-  const targetW = isMaximized ? Math.max(320, vw - 32) : Math.min(width, vw - 24);
+  const targetW = isMaximized
+    ? Math.max(320, vw - 32)
+    : Math.min(width, vw - 24);
   const targetH = isMaximized
     ? Math.max(340, vh - MENU_BAR_HEIGHT - DOCK_RESERVED_BOTTOM - 8)
     : Math.min(height, vh - MENU_BAR_HEIGHT - DOCK_RESERVED_BOTTOM - 8);
@@ -41,7 +41,6 @@ const DesktopWindow = ({
     ? MENU_BAR_HEIGHT + 8
     : Math.max(MENU_BAR_HEIGHT + 4, Math.min(vh - 128, y));
 
-  // Compute icon-to-window origin delta for macOS genie-like launch/minimize motion
   let deltaX = 0;
   let deltaY = 0;
   if (originRect && !isMobile && !reducedMotion) {
@@ -102,7 +101,6 @@ const DesktopWindow = ({
     setIsDragging(true);
   };
 
-  // Mobile readable full-width panel
   if (isMobile) {
     return (
       <motion.section
@@ -110,23 +108,25 @@ const DesktopWindow = ({
         role="dialog"
         aria-label={title}
         aria-modal="false"
-        initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+        initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
         animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
-        transition={{ duration: 0.22, ease: TRANSITION_EASE }}
+        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
+        transition={MOTION.window}
         style={{ zIndex }}
         className="fixed top-10 bottom-[78px] left-2.5 right-2.5 flex flex-col rounded-2xl overflow-hidden
-          bg-[#0b0f1e]/88 backdrop-blur-2xl border border-white/15
+          bg-[#0c1123]/94 backdrop-blur-2xl border border-white/15
           shadow-[0_24px_60px_rgba(2,5,18,0.85)]"
       >
         <div className="flex items-center justify-between px-4 py-3 bg-white/[0.04] border-b border-white/10 shrink-0">
-          <h2 className="text-sm font-semibold text-white/95 truncate pr-3">{title}</h2>
+          <h2 className="text-sm font-semibold text-white/95 truncate pr-3">
+            {title}
+          </h2>
           <button
             type="button"
             onClick={() => onClose(id)}
             aria-label={`Close ${title}`}
             className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/85
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8577]"
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
           >
             <FiX size={15} />
           </button>
@@ -175,8 +175,8 @@ const DesktopWindow = ({
             }
       }
       transition={{
-        duration: isDragging ? 0 : reducedMotion ? 0.15 : 0.24,
-        ease: TRANSITION_EASE,
+        duration: isDragging ? 0 : reducedMotion ? 0.16 : MOTION.window.duration,
+        ease: MOTION.ease,
       }}
       style={{
         zIndex,
@@ -187,11 +187,11 @@ const DesktopWindow = ({
       className={`flex flex-col rounded-2xl overflow-hidden backdrop-blur-2xl transition-shadow duration-200
         ${
           isFocused
-            ? "bg-[#0b0f1e]/82 border border-white/[0.18] shadow-[0_32px_85px_rgba(2,4,16,0.82),0_0_0_1px_rgba(255,255,255,0.06)]"
-            : "bg-[#090d1a]/74 border border-white/[0.11] shadow-[0_18px_48px_rgba(2,4,16,0.62)]"
+            ? "bg-[#0c1123]/92 border border-white/[0.18] shadow-[0_32px_85px_rgba(2,4,16,0.82),0_0_0_1px_rgba(129,140,248,0.08)]"
+            : "bg-[#0a0f1f]/86 border border-white/[0.11] shadow-[0_18px_48px_rgba(2,4,16,0.62)]"
         }`}
     >
-      {/* Window Title Bar */}
+      {/* Translucent Title Bar */}
       <div
         onPointerDown={handleTitleBarPointerDown}
         onDoubleClick={(e) => {
@@ -202,7 +202,6 @@ const DesktopWindow = ({
           bg-white/[0.04] border-b border-white/[0.08]
           ${!isMaximized && !isTouchDevice ? "cursor-grab active:cursor-grabbing" : "cursor-default"}`}
       >
-        {/* Top subtle glass specular highlight */}
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-px"
           style={{
@@ -273,7 +272,7 @@ const DesktopWindow = ({
         {/* Centered Window Title */}
         <h2
           className={`pointer-events-none absolute left-1/2 -translate-x-1/2 text-[13px] font-semibold tracking-tight truncate max-w-[55%]
-            ${isFocused ? "text-white/90" : "text-white/55"}`}
+            ${isFocused ? "text-white/95" : "text-white/55"}`}
         >
           {title}
         </h2>

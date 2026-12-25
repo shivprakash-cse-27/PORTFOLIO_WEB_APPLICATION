@@ -1,238 +1,546 @@
-import React, { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { projects } from "../../constants";
+import {
+  FiArrowLeft,
+  FiArrowRight,
+  FiCompass,
+  FiExternalLink,
+  FiFolder,
+  FiGithub,
+  FiSearch,
+  FiX,
+} from "react-icons/fi";
+import { creations, projects } from "../../constants";
+import { getProjectSlug } from "../Desktop/desktopConfig";
+import Button from "../ui/Button";
+import SectionHeader from "../ui/SectionHeader";
+import { MOTION, TONE_STYLES } from "../ui/tokens";
 import Example from "./Example";
-import { FiGithub, FiExternalLink, FiX } from "react-icons/fi";
+
+const CATEGORY_FILTERS = [
+  {
+    id: "all",
+    label: "All",
+    matches: () => true,
+  },
+  {
+    id: "nextjs",
+    label: "Next.js",
+    matches: (project) =>
+      project.tags.some((tag) => tag.trim().toLowerCase() === "next.js"),
+  },
+  {
+    id: "react",
+    label: "React",
+    matches: (project) =>
+      project.tags.some((tag) => tag.trim().toLowerCase().includes("react")),
+  },
+  {
+    id: "nodejs",
+    label: "Node.js",
+    matches: (project) =>
+      project.tags.some((tag) => tag.trim().toLowerCase() === "node.js"),
+  },
+  {
+    id: "mongodb",
+    label: "MongoDB",
+    matches: (project) =>
+      project.tags.some((tag) => tag.trim().toLowerCase() === "mongodb"),
+  },
+  {
+    id: "ai-ml",
+    label: "AI & ML",
+    matches: (project) => {
+      const haystack = `${project.title} ${project.description} ${project.tags.join(
+        " "
+      )}`.toLowerCase();
+      return /\b(ai|ai-powered|machine learning|natural language processing)\b/i.test(
+        haystack
+      );
+    },
+  },
+];
 
 const ProjectCard = ({ project, index, onOpen }) => {
-  const [hovered, setHovered] = useState(false);
+  const cleanTags = useMemo(
+    () => project.tags.map((tag) => tag.trim()).filter(Boolean),
+    [project.tags]
+  );
 
   return (
     <motion.button
       type="button"
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22, delay: Math.min(index * 0.04, 0.24), ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -4 }}
+      transition={{
+        ...MOTION.reveal,
+        delay: Math.min(index * 0.035, 0.2),
+      }}
+      whileHover={{ y: -3, transition: MOTION.control }}
       onClick={() => onOpen(project)}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="group relative text-left rounded-2xl overflow-hidden cursor-pointer
-        bg-white/[0.04] border border-white/10 hover:border-[#60A5FA]/50
-        transition-all duration-200 flex flex-col
-        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8577]"
+      aria-label={`View details for ${project.title}`}
+      className="group relative text-left rounded-2xl overflow-hidden cursor-pointer flex flex-col h-full
+        bg-[#11172d]/88 border border-white/[0.11]
+        shadow-[0_8px_24px_rgba(3,6,18,0.35),inset_0_1px_0_rgba(255,255,255,0.08)]
+        transition-colors duration-200 hover:border-indigo-400/45 hover:bg-[#151d38]/92
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:-translate-y-0.5"
     >
-      <div className="relative overflow-hidden h-[170px] w-full shrink-0">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0a0f22] shrink-0">
         <img
           src={project.image}
           alt={project.title}
-          className={`w-full h-full object-cover transition-transform duration-300 ${
-            hovered ? "scale-105" : "scale-100"
-          }`}
+          loading="lazy"
+          className="w-full h-full object-cover transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] group-focus-visible:scale-[1.04]"
         />
         <div
-          className="absolute inset-0 transition-opacity duration-200"
+          className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(to top, rgba(9,13,28,0.88) 0%, rgba(9,13,28,0.2) 60%, transparent 100%)",
-            opacity: hovered ? 0.95 : 0.7,
+              "linear-gradient(to top, rgba(17,23,45,0.82) 0%, rgba(17,23,45,0.18) 52%, transparent 100%)",
           }}
         />
-        <div
-          className={`absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full text-[11px] font-semibold text-white whitespace-nowrap
-            bg-[#0f172a]/85 border border-white/20 backdrop-blur-md transition-all duration-200
-            ${hovered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
-        >
-          View Details →
-        </div>
       </div>
 
       <div className="p-4 sm:p-5 flex-1 flex flex-col">
-        <h3 className="text-base sm:text-lg font-bold text-white mb-1.5 group-hover:text-[#FF8577] transition-colors">
+        <h3 className="text-base sm:text-lg font-bold text-white mb-1.5 tracking-tight group-hover:text-[#FF8577] group-focus-visible:text-[#FF8577] transition-colors">
           {project.title}
         </h3>
-        <p
-          className="text-xs sm:text-sm text-slate-300/90 leading-relaxed mb-3.5 flex-1"
-          style={{
-            display: "-webkit-box",
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
-          }}
-        >
+
+        <p className="text-xs sm:text-sm text-slate-300/85 leading-relaxed mb-3.5 line-clamp-2">
           {project.description}
         </p>
-        <div className="flex flex-wrap gap-1.5">
-          {project.tags.slice(0, 4).map((tag, i) => (
+
+        <div className="flex flex-wrap gap-1.5 mb-4">
+          {cleanTags.slice(0, 4).map((tag) => (
             <span
-              key={i}
-              className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-sky-200"
+              key={tag}
+              className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/12 border border-indigo-400/25 text-indigo-200"
             >
               {tag}
             </span>
           ))}
-          {project.tags.length > 4 && (
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-white/10 text-slate-400">
-              +{project.tags.length - 4}
+          {cleanTags.length > 4 && (
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-slate-400">
+              +{cleanTags.length - 4}
             </span>
           )}
+        </div>
+
+        <div className="mt-auto pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
+          <span className="text-slate-400 font-medium">
+            {cleanTags.length} technologies
+          </span>
+          <span className="inline-flex items-center gap-1 font-semibold text-indigo-300 group-hover:text-[#FF8577] group-focus-visible:text-[#FF8577] transition-colors">
+            Details
+            <FiArrowRight
+              size={13}
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            />
+          </span>
         </div>
       </div>
     </motion.button>
   );
 };
 
-const Work = () => {
-  const [selectedProject, setSelectedProject] = useState(null);
+const ProjectDetailView = ({ project, onBack }) => {
+  const cleanTags = useMemo(
+    () => project.tags.map((tag) => tag.trim()).filter(Boolean),
+    [project.tags]
+  );
 
+  return (
+    <motion.div
+      key={`detail-${project.id}`}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 8 }}
+      transition={MOTION.reveal}
+      className="w-full"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <Button variant="secondary" size="sm" onClick={onBack}>
+          <FiArrowLeft size={14} />
+          <span>Back to Projects</span>
+        </Button>
+
+        <div className="hidden sm:flex items-center gap-2 text-xs text-slate-400 font-medium">
+          <span>Finder</span>
+          <span className="text-slate-600">/</span>
+          <span>Projects</span>
+          <span className="text-slate-600">/</span>
+          <span className="text-slate-200 truncate max-w-[220px]">
+            {project.title}
+          </span>
+        </div>
+      </div>
+
+      <div className="rounded-2xl overflow-hidden bg-[#11172d]/88 border border-white/[0.12] shadow-[0_16px_44px_rgba(3,6,18,0.5),inset_0_1px_0_rgba(255,255,255,0.08)]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0a0f22]">
+          <img
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover"
+          />
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to top, rgba(17,23,45,0.9) 0%, rgba(17,23,45,0.18) 45%, transparent 100%)",
+            }}
+          />
+        </div>
+
+        <div className="p-5 sm:p-7 lg:p-8">
+          <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
+            <span
+              className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-[0.14em] uppercase border ${TONE_STYLES.indigo.badge}`}
+            >
+              Project #{String(project.id + 1).padStart(2, "0")}
+            </span>
+          </div>
+
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3">
+            {project.title}
+          </h2>
+
+          <p className="text-sm sm:text-[15px] text-slate-300/90 leading-relaxed mb-6">
+            {project.description}
+          </p>
+
+          <div className="mb-6">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400 mb-2.5">
+              Technology Stack
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {cleanTags.map((tag) => (
+                <span
+                  key={tag}
+                  className="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500/12 border border-indigo-400/25 text-indigo-200"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="h-px bg-white/[0.1] mb-5" />
+
+          <div className="flex flex-col sm:flex-row gap-3">
+            {project.github && (
+              <Button
+                variant="secondary"
+                size="md"
+                href={project.github}
+                target="_blank"
+                className="flex-1"
+              >
+                <FiGithub size={16} />
+                <span>View Code</span>
+              </Button>
+            )}
+            {project.webapp && (
+              <Button
+                variant="coral"
+                size="md"
+                href={project.webapp}
+                target="_blank"
+                className="flex-1"
+              >
+                <FiExternalLink size={16} />
+                <span>View Live</span>
+              </Button>
+            )}
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
+  const [activeTab, setActiveTab] = useState("projects");
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [localSlug, setLocalSlug] = useState(null);
+  const rootRef = useRef(null);
+
+  const isControlled = selectedProjectSlug !== undefined;
+  const activeSlug = isControlled ? selectedProjectSlug : localSlug;
+
+  const handleSelectSlug = useCallback(
+    (slug) => {
+      if (!isControlled) {
+        setLocalSlug(slug);
+      }
+      onSelectProjectSlug?.(slug);
+    },
+    [isControlled, onSelectProjectSlug]
+  );
+
+  const selectedProject = useMemo(() => {
+    if (activeSlug == null || activeSlug === "") return null;
+    const normalized = String(activeSlug).trim().toLowerCase();
+    return (
+      projects.find(
+        (p) => getProjectSlug(p) === normalized || String(p.id) === normalized
+      ) || null
+    );
+  }, [activeSlug]);
+
+  // Escape closes project detail view before window-level Escape closes Finder
   useEffect(() => {
     if (!selectedProject) return;
     const onKeyDown = (e) => {
       if (e.key === "Escape") {
         e.stopPropagation();
-        setSelectedProject(null);
+        handleSelectSlug(null);
       }
     };
     window.addEventListener("keydown", onKeyDown, true);
     return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, [selectedProject, handleSelectSlug]);
+
+  // Scroll window content back to top when opening a project detail view
+  useEffect(() => {
+    if (selectedProject) {
+      rootRef.current?.parentElement?.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }, [selectedProject]);
 
-  const modal = createPortal(
-    <AnimatePresence>
-      {selectedProject && (
-        <motion.div
-          key="project-modal-backdrop"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          onClick={() => setSelectedProject(null)}
-          className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md"
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedProject.title}
-        >
-          <motion.div
-            key="project-modal-content"
-            initial={{ opacity: 0, y: 20, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.96 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[700px] max-h-[88vh] overflow-y-auto rounded-2xl custom-window-scroll
-              bg-[#0b1022]/95 border border-white/18 shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
-          >
-            <div className="relative">
-              <img
-                src={selectedProject.image}
-                alt={selectedProject.title}
-                className="w-full h-56 sm:h-64 object-cover"
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(to top, rgba(11,16,34,0.92) 0%, transparent 55%)",
-                }}
-              />
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                aria-label="Close project details"
-                className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full flex items-center justify-center text-white
-                  bg-black/55 border border-white/20 backdrop-blur-md hover:bg-black/75 transition-all cursor-pointer
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8577]"
-              >
-                <FiX size={18} />
-              </button>
-            </div>
+  const categoryCounts = useMemo(() => {
+    const counts = {};
+    CATEGORY_FILTERS.forEach((cat) => {
+      counts[cat.id] = projects.filter(cat.matches).length;
+    });
+    return counts;
+  }, []);
 
-            <div className="p-6 sm:p-8">
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
-                {selectedProject.title}
-              </h3>
-              <p className="text-sm text-slate-300 leading-relaxed mb-5">
-                {selectedProject.description}
-              </p>
+  const filteredProjects = useMemo(() => {
+    const category =
+      CATEGORY_FILTERS.find((c) => c.id === activeCategory) ||
+      CATEGORY_FILTERS[0];
+    const query = searchQuery.trim().toLowerCase();
 
-              <div className="flex flex-wrap gap-2 mb-6">
-                {selectedProject.tags.map((tag, i) => (
-                  <span
-                    key={i}
-                    className="text-xs font-semibold px-3 py-1 rounded-full bg-white/[0.06] border border-white/12 text-sky-200"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+    return projects.filter((project) => {
+      if (!category.matches(project)) return false;
+      if (!query) return true;
+      const searchable = `${project.title} ${project.description} ${project.tags.join(
+        " "
+      )}`.toLowerCase();
+      return searchable.includes(query);
+    });
+  }, [activeCategory, searchQuery]);
 
-              <div className="h-px bg-white/10 mb-5" />
+  const hasActiveFilters = activeCategory !== "all" || searchQuery.trim() !== "";
 
-              <div className="flex flex-col sm:flex-row gap-3">
-                <a
-                  href={selectedProject.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-3 rounded-xl text-sm font-semibold text-white text-center flex items-center justify-center gap-2
-                    bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 transition-all duration-200
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8577]"
-                >
-                  <FiGithub size={16} /> View Code
-                </a>
-                <a
-                  href={selectedProject.webapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-3 rounded-xl text-sm font-semibold text-white text-center flex items-center justify-center gap-2
-                    bg-gradient-to-r from-[#FF6B7A] to-[#E11D48] hover:brightness-110
-                    shadow-[0_6px_20px_rgba(244,63,94,0.35)] transition-all duration-200
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
-                >
-                  <FiExternalLink size={16} /> View Live
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>,
-    document.body
-  );
+  const resetFilters = () => {
+    setActiveCategory("all");
+    setSearchQuery("");
+  };
+
+  const handleSwitchTab = (tab) => {
+    setActiveTab(tab);
+    if (selectedProject) {
+      handleSelectSlug(null);
+    }
+  };
 
   return (
-    <section id="work" className="relative p-6 sm:p-8 lg:p-10">
-      <div className="text-center mb-8">
-        <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold tracking-[0.2em] uppercase text-sky-300 bg-sky-500/15 border border-sky-400/30 mb-3">
-          My Work
-        </span>
-        <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
-          Featured{" "}
-          <span className="bg-gradient-to-r from-[#60A5FA] via-[#A78BFA] to-[#FF8577] bg-clip-text text-transparent">
-            Projects
-          </span>
-        </h2>
-        <p className="text-slate-400 text-sm max-w-lg mx-auto leading-relaxed">
-          A curated collection of projects reflecting my passion for building thoughtful, high-quality digital experiences.
-        </p>
+    <section
+      id="work"
+      ref={rootRef}
+      className="relative p-5 sm:p-7 lg:p-9 min-h-full"
+    >
+      {/* Top macOS Finder Toolbar */}
+      <div className="mb-6 rounded-2xl bg-[#0b1024]/85 border border-white/[0.11] p-3 sm:p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          {/* Segmented View Switch */}
+          <div
+            role="tablist"
+            aria-label="Finder gallery views"
+            className="inline-flex items-center p-1 rounded-xl bg-[#070b1a]/90 border border-white/[0.09] self-start"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "projects" && !selectedProject}
+              onClick={() => handleSwitchTab("projects")}
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300
+                ${
+                  activeTab === "projects" || selectedProject
+                    ? "bg-gradient-to-r from-[#6366F1] to-[#7C3AED] text-white shadow-[0_4px_14px_rgba(99,102,241,0.35)]"
+                    : "text-slate-300 hover:text-white hover:bg-white/[0.06]"
+                }`}
+            >
+              <FiFolder size={13} />
+              <span>Projects ({projects.length})</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "journey" && !selectedProject}
+              onClick={() => handleSwitchTab("journey")}
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300
+                ${
+                  activeTab === "journey" && !selectedProject
+                    ? "bg-gradient-to-r from-[#FF7E6B] to-[#E11D48] text-white shadow-[0_4px_14px_rgba(244,63,94,0.32)]"
+                    : "text-slate-300 hover:text-white hover:bg-white/[0.06]"
+                }`}
+            >
+              <FiCompass size={13} />
+              <span>Tech Journey ({creations.length})</span>
+            </button>
+          </div>
+
+          {/* Finder Search Field (Projects Gallery view) */}
+          {!selectedProject && activeTab === "projects" && (
+            <div className="relative w-full sm:w-64">
+              <FiSearch
+                size={14}
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+              />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search projects or tech..."
+                aria-label="Search projects"
+                className="w-full pl-8 pr-8 py-1.5 rounded-xl text-xs text-white placeholder:text-slate-400
+                  bg-[#070b1a]/85 border border-white/[0.11]
+                  focus:outline-none focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/25 transition-all"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-white cursor-pointer"
+                >
+                  <FiX size={13} />
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Category Filter Chips (Projects Gallery view) */}
+        {!selectedProject && activeTab === "projects" && (
+          <div className="mt-3 pt-3 border-t border-white/[0.08] flex flex-wrap items-center gap-1.5">
+            {CATEGORY_FILTERS.map((cat) => {
+              const isActive = activeCategory === cat.id;
+              const count = categoryCounts[cat.id] ?? 0;
+
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveCategory(cat.id)}
+                  aria-pressed={isActive}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300
+                    ${
+                      isActive
+                        ? "bg-indigo-500/22 border-indigo-400/55 text-white shadow-[0_2px_10px_rgba(99,102,241,0.22)]"
+                        : "bg-white/[0.04] border-white/[0.09] text-slate-300 hover:text-white hover:border-white/20 hover:bg-white/[0.08]"
+                    }`}
+                >
+                  <span>{cat.label}</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                      isActive
+                        ? "bg-indigo-400/30 text-indigo-100"
+                        : "bg-white/[0.07] text-slate-400"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#FF8577] hover:bg-rose-500/12 border border-rose-400/25 transition-colors cursor-pointer"
+              >
+                <FiX size={12} />
+                <span>Reset</span>
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
-      <div className="grid gap-4 sm:gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, i) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            index={i}
-            onOpen={setSelectedProject}
+      {/* Main Finder Content */}
+      <AnimatePresence mode="wait">
+        {selectedProject ? (
+          <ProjectDetailView
+            key={`detail-${selectedProject.id}`}
+            project={selectedProject}
+            onBack={() => handleSelectSlug(null)}
           />
-        ))}
-      </div>
+        ) : activeTab === "journey" ? (
+          <motion.div
+            key="tech-journey-view"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={MOTION.reveal}
+          >
+            <Example />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="projects-gallery-view"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={MOTION.reveal}
+          >
+            <SectionHeader
+              eyebrow="Finder Gallery"
+              title="Featured"
+              accent="Projects"
+              subtitle="A curated collection of full-stack applications and AI platforms built with modern web technologies."
+              tone="indigo"
+            />
 
-      <div className="mt-14 pt-10 border-t border-white/10">
-        <Example />
-      </div>
-
-      {modal}
+            {filteredProjects.length > 0 ? (
+              <div className="grid gap-4 sm:gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                {filteredProjects.map((project, index) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    index={index}
+                    onOpen={(item) => handleSelectSlug(getProjectSlug(item))}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-2xl bg-[#11172d]/85 border border-white/[0.11] p-8 sm:p-12 text-center max-w-md mx-auto my-6">
+                <div className="w-12 h-12 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-indigo-500/15 border border-indigo-400/30 text-indigo-300">
+                  <FiFolder size={22} />
+                </div>
+                <h3 className="text-lg font-bold text-white mb-1.5">
+                  No matching projects
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-300/80 leading-relaxed mb-5">
+                  No projects match the current filter criteria. Reset the
+                  filters to view all {projects.length} projects.
+                </p>
+                <Button variant="primary" size="sm" onClick={resetFilters}>
+                  Reset Filters
+                </Button>
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

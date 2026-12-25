@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, useReducedMotion } from "framer-motion";
 import wallpaperImg from "./assets/macos-wallpaper.jpg";
 import MenuBar from "./components/Desktop/MenuBar";
@@ -8,7 +8,7 @@ import {
   DESKTOP_SECTIONS,
   SECTION_BY_ID,
   getInitialWindowLayout,
-  resolveSectionFromHash,
+  resolveHashTarget,
 } from "./components/Desktop/desktopConfig";
 import Hero from "./components/Hero/Hero";
 import About from "./components/About/About";
@@ -50,10 +50,12 @@ const App = () => {
     );
   });
 
-  const initialSection =
-    (typeof window !== "undefined" &&
-      resolveSectionFromHash(window.location.hash)) ||
-    "home";
+  const initialTarget =
+    typeof window !== "undefined"
+      ? resolveHashTarget(window.location.hash)
+      : { sectionId: "home", projectQuery: null };
+
+  const initialSection = initialTarget.sectionId || "home";
 
   const [windows, setWindows] = useState(() =>
     buildInitialWindows(
@@ -63,11 +65,14 @@ const App = () => {
     )
   );
   const [activeId, setActiveId] = useState(initialSection);
+  const [selectedProjectSlug, setSelectedProjectSlug] = useState(
+    initialTarget.sectionId === "work" ? initialTarget.projectQuery : null
+  );
   const zCounterRef = useRef(25);
 
   const isMobile = viewport.width < 768;
 
-  // Keep viewport & pointer capability updated
+  // Keep viewport & pointer capability updated; adapt window layouts across resizes and breakpoints
   useEffect(() => {
     let wasMobile = window.innerWidth < 768;
     const onResize = () => {
@@ -76,20 +81,33 @@ const App = () => {
       const nowMobile = nextW < 768;
       setViewport({ width: nextW, height: nextH });
 
-      if (wasMobile !== nowMobile) {
-        wasMobile = nowMobile;
-        setWindows((prev) => {
-          const updated = { ...prev };
-          DESKTOP_SECTIONS.forEach((sec) => {
-            const layout = getInitialWindowLayout(sec.id, nextW, nextH);
+      const breakpointChanged = wasMobile !== nowMobile;
+      wasMobile = nowMobile;
+
+      setWindows((prev) => {
+        const updated = { ...prev };
+        DESKTOP_SECTIONS.forEach((sec) => {
+          const cur = updated[sec.id];
+          const layout = getInitialWindowLayout(sec.id, nextW, nextH);
+
+          if (breakpointChanged || !cur?.isOpen) {
+            updated[sec.id] = { ...cur, ...layout };
+          } else {
+            const clampedW = Math.min(cur.width, layout.width);
+            const clampedH = Math.min(cur.height, layout.height);
+            const maxX = Math.max(16, nextW - clampedW - 16);
+            const maxY = Math.max(42, nextH - 108 - clampedH);
             updated[sec.id] = {
-              ...updated[sec.id],
-              ...layout,
+              ...cur,
+              width: clampedW,
+              height: clampedH,
+              x: Math.max(16, Math.min(maxX, cur.x)),
+              y: Math.max(42, Math.min(maxY, cur.y)),
             };
-          });
-          return updated;
+          }
         });
-      }
+        return updated;
+      });
     };
     const coarseQuery = window.matchMedia?.("(pointer: coarse)");
     const onPointerChange = (e) => setIsTouchDevice(e.matches);
@@ -102,16 +120,17 @@ const App = () => {
     };
   }, []);
 
-  const syncHash = useCallback((sectionId) => {
-    const sec = SECTION_BY_ID[sectionId];
-    if (sec && window.location.hash !== sec.hash) {
-      window.history.replaceState(null, "", sec.hash);
+  const pushHash = useCallback((targetHash) => {
+    if (targetHash && window.location.hash !== targetHash) {
+      window.history.pushState(null, "", targetHash);
     }
   }, []);
 
   const openOrFocusSection = useCallback(
-    (sectionId, originRect = null) => {
+    (sectionId, originRect = null, options = {}) => {
+      const { skipHistory = false, projectSlug = undefined } = options;
       if (!SECTION_BY_ID[sectionId]) return;
+
       zCounterRef.current += 1;
       const nextZ = zCounterRef.current;
 
@@ -148,9 +167,27 @@ const App = () => {
       });
 
       setActiveId(sectionId);
-      syncHash(sectionId);
+
+      const resolvedProjectSlug =
+        sectionId === "work"
+          ? projectSlug !== undefined
+            ? projectSlug
+            : selectedProjectSlug
+          : null;
+
+      if (projectSlug !== undefined) {
+        setSelectedProjectSlug(projectSlug);
+      }
+
+      if (!skipHistory) {
+        const targetHash =
+          sectionId === "work" && resolvedProjectSlug
+            ? `#work/${resolvedProjectSlug}`
+            : SECTION_BY_ID[sectionId].hash;
+        pushHash(targetHash);
+      }
     },
-    [syncHash]
+    [pushHash, selectedProjectSlug]
   );
 
   const focusWindow = useCallback(
@@ -166,9 +203,14 @@ const App = () => {
         };
       });
       setActiveId(sectionId);
-      syncHash(sectionId);
+
+      const targetHash =
+        sectionId === "work" && selectedProjectSlug
+          ? `#work/${selectedProjectSlug}`
+          : SECTION_BY_ID[sectionId]?.hash;
+      if (targetHash) pushHash(targetHash);
     },
-    [syncHash]
+    [pushHash, selectedProjectSlug]
   );
 
   const closeWindow = useCallback((sectionId) => {
@@ -182,7 +224,6 @@ const App = () => {
           isMaximized: false,
         },
       };
-      // Determine highest remaining visible window for activeId
       const visible = Object.entries(next)
         .filter(([, w]) => w.isOpen && !w.isMinimized)
         .sort((a, b) => b[1].zIndex - a[1].zIndex);
@@ -208,22 +249,19 @@ const App = () => {
     });
   }, []);
 
-  const toggleMaximizeWindow = useCallback(
-    (sectionId) => {
-      zCounterRef.current += 1;
-      const nextZ = zCounterRef.current;
-      setWindows((prev) => ({
-        ...prev,
-        [sectionId]: {
-          ...prev[sectionId],
-          isMaximized: !prev[sectionId].isMaximized,
-          zIndex: nextZ,
-        },
-      }));
-      setActiveId(sectionId);
-    },
-    []
-  );
+  const toggleMaximizeWindow = useCallback((sectionId) => {
+    zCounterRef.current += 1;
+    const nextZ = zCounterRef.current;
+    setWindows((prev) => ({
+      ...prev,
+      [sectionId]: {
+        ...prev[sectionId],
+        isMaximized: !prev[sectionId].isMaximized,
+        zIndex: nextZ,
+      },
+    }));
+    setActiveId(sectionId);
+  }, []);
 
   const moveWindow = useCallback((sectionId, nextX, nextY) => {
     setWindows((prev) => ({
@@ -236,22 +274,44 @@ const App = () => {
     }));
   }, []);
 
-  // Support deep linking via URL hash changes
+  const handleSelectProjectSlug = useCallback(
+    (slug) => {
+      setSelectedProjectSlug(slug);
+      pushHash(slug ? `#work/${slug}` : "#work");
+    },
+    [pushHash]
+  );
+
+  // Sync deep links, project URLs, and browser Back / Forward navigation
   useEffect(() => {
-    const onHashChange = () => {
-      const id = resolveSectionFromHash(window.location.hash);
-      if (id) {
-        openOrFocusSection(id);
+    const onRouteChange = () => {
+      const rawHash = window.location.hash;
+      const { sectionId, projectQuery } = resolveHashTarget(rawHash);
+      const targetSection = sectionId || (rawHash === "" ? "home" : null);
+      if (targetSection) {
+        openOrFocusSection(targetSection, null, {
+          skipHistory: true,
+          projectSlug: targetSection === "work" ? projectQuery : null,
+        });
       }
     };
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
+    window.addEventListener("hashchange", onRouteChange);
+    window.addEventListener("popstate", onRouteChange);
+    return () => {
+      window.removeEventListener("hashchange", onRouteChange);
+      window.removeEventListener("popstate", onRouteChange);
+    };
   }, [openOrFocusSection]);
 
-  // Escape closes the currently focused window
+  // Escape closes the currently focused window (after any open sub-modal/detail capture)
   useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.key === "Escape" && activeId && windows[activeId]?.isOpen && !windows[activeId]?.isMinimized) {
+      if (
+        e.key === "Escape" &&
+        activeId &&
+        windows[activeId]?.isOpen &&
+        !windows[activeId]?.isMinimized
+      ) {
         closeWindow(activeId);
       }
     };
@@ -264,11 +324,16 @@ const App = () => {
       case "home":
         return <Hero onOpenSection={(id) => openOrFocusSection(id)} />;
       case "about":
-        return <About />;
+        return <About onOpenSection={(id) => openOrFocusSection(id)} />;
       case "skills":
         return <Skills />;
       case "work":
-        return <Work />;
+        return (
+          <Work
+            selectedProjectSlug={selectedProjectSlug}
+            onSelectProjectSlug={handleSelectProjectSlug}
+          />
+        );
       case "experience":
         return <Experience onOpenSection={(id) => openOrFocusSection(id)} />;
       case "education":
@@ -295,7 +360,10 @@ const App = () => {
         <MenuBar onMonogramClick={() => openOrFocusSection("home")} />
 
         {/* Desktop Workspace / Open Windows */}
-        <main className="relative w-full h-full z-10" aria-label="Portfolio desktop workspace">
+        <main
+          className="relative w-full h-full z-10"
+          aria-label="Portfolio desktop workspace"
+        >
           <AnimatePresence>
             {DESKTOP_SECTIONS.map((section) => {
               const win = windows[section.id];
@@ -332,7 +400,7 @@ const App = () => {
           isMobile={isMobile}
           isTouchDevice={isTouchDevice}
           reducedMotion={reducedMotion}
-          onSelectSection={openOrFocusSection}
+          onSelectSection={(id, rect) => openOrFocusSection(id, rect)}
         />
       </div>
     </MotionConfig>

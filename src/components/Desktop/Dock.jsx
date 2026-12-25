@@ -1,17 +1,12 @@
-import React, { useRef, useState } from "react";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  AnimatePresence,
-} from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { DESKTOP_SECTIONS } from "./desktopConfig";
 import { DockAppIcon } from "./DockIcons";
+import Tooltip from "../ui/Tooltip";
 
 const BASE_SIZE = 48;
-const MAX_SIZE = 72;
-const DISTANCE_LIMIT = 145;
+const MAX_SIZE = 70;
+const DISTANCE_LIMIT = 140;
 
 const DockItem = ({
   section,
@@ -37,7 +32,7 @@ const DockItem = ({
 
   const widthSync = useTransform(
     distance,
-    [-DISTANCE_LIMIT, -75, 0, 75, DISTANCE_LIMIT],
+    [-DISTANCE_LIMIT, -72, 0, 72, DISTANCE_LIMIT],
     [BASE_SIZE, 56, MAX_SIZE, 56, BASE_SIZE]
   );
 
@@ -59,25 +54,8 @@ const DockItem = ({
 
   return (
     <div className="relative flex flex-col items-center justify-end">
-      {/* Hover / Keyboard Focus Label Above Icon */}
-      <AnimatePresence>
-        {hovered && !isMobile && (
-          <motion.div
-            initial={{ opacity: 0, y: 4, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.94 }}
-            transition={{ duration: 0.16, ease: "easeOut" }}
-            className="pointer-events-none absolute -top-10 px-2.5 py-1 rounded-lg whitespace-nowrap
-              bg-[#0a0f22]/90 backdrop-blur-xl border border-white/15 text-[11px] font-semibold text-white/95
-              shadow-[0_8px_20px_rgba(0,0,0,0.45)] z-20"
-            role="tooltip"
-          >
-            {section.label}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Tooltip show={hovered && !isMobile} label={section.label} />
 
-      {/* Dock Icon Button */}
       <motion.button
         ref={setRefs}
         type="button"
@@ -96,7 +74,7 @@ const DockItem = ({
         }
         whileTap={{ scale: 0.92 }}
         className={`relative flex items-center justify-center rounded-[24%] cursor-pointer
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8577] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0f22]
+          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0f22]
           ${
             enableMagnification
               ? "will-change-[width,height]"
@@ -162,7 +140,7 @@ const Dock = ({
           enableMagnification ? () => mouseX.set(Infinity) : undefined
         }
         className={`flex items-end justify-center
-          bg-[#0c1126]/65 backdrop-blur-2xl
+          bg-[#0c1126]/68 backdrop-blur-2xl
           border border-white/[0.16] border-t-white/[0.26]
           shadow-[0_20px_55px_rgba(2,5,16,0.75),inset_0_1px_1px_rgba(255,255,255,0.22)]
           ${
