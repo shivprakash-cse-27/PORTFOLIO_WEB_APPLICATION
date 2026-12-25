@@ -1,5 +1,11 @@
 import { useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import {
+  motion,
+  useAnimationControls,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import {
   PORTFOLIO_SECTIONS,
   SETTINGS_SECTION,
@@ -9,13 +15,14 @@ import { DockAppIcon } from "./DockIcons";
 import Tooltip from "../ui/Tooltip";
 
 const BASE_SIZE = 46;
-const MAX_SIZE = 68;
+const MAX_SIZE = 66;
 const DISTANCE_LIMIT = 140;
 
 const DockItem = ({
   section,
   mouseX,
   enableMagnification,
+  reducedMotion,
   isMobile,
   isActive,
   isOpen,
@@ -26,6 +33,7 @@ const DockItem = ({
 }) => {
   const ref = useRef(null);
   const [hovered, setHovered] = useState(false);
+  const bounceControls = useAnimationControls();
 
   const distance = useTransform(mouseX, (val) => {
     if (!enableMagnification || val === Infinity) return DISTANCE_LIMIT + 1;
@@ -48,6 +56,12 @@ const DockItem = ({
 
   const handleActivate = () => {
     const rect = ref.current?.getBoundingClientRect() || null;
+    if (!reducedMotion && (!isOpen || !isActive)) {
+      bounceControls.start({
+        y: [0, -9, 0, -3, 0],
+        transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] },
+      });
+    }
     onSelect(section.id, rect);
   };
 
@@ -69,15 +83,19 @@ const DockItem = ({
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
         onKeyDown={(e) => onKeyNavigate(e, itemIndex)}
-        aria-label={`Open ${section.label}`}
+        aria-label={section.label}
         aria-current={isActive ? "page" : undefined}
         style={
           enableMagnification
-            ? { width: animatedSize, height: animatedSize }
-            : undefined
+            ? {
+                width: animatedSize,
+                height: animatedSize,
+                transformOrigin: "bottom center",
+              }
+            : { transformOrigin: "bottom center" }
         }
-        whileTap={{ scale: 0.92 }}
-        className={`relative flex items-center justify-center rounded-[24%] cursor-pointer
+        whileTap={reducedMotion ? undefined : { scale: 0.93 }}
+        className={`relative flex items-center justify-center rounded-[23%] cursor-pointer
           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--mac-desktop-bg)]
           ${
             enableMagnification
@@ -87,7 +105,12 @@ const DockItem = ({
               : "w-[46px] h-[46px] transition-transform duration-200 hover:-translate-y-0.5"
           }`}
       >
-        <DockAppIcon id={section.id} />
+        <motion.div
+          animate={bounceControls}
+          className="w-full h-full"
+        >
+          <DockAppIcon id={section.id} />
+        </motion.div>
       </motion.button>
 
       {/* Active / Open Section Indicator Dot */}
@@ -101,7 +124,7 @@ const DockItem = ({
             backgroundColor: isActive
               ? "var(--mac-dock-dot)"
               : "var(--mac-dock-dot-muted)",
-            boxShadow: isActive ? "0 0 8px rgba(129,140,248,0.65)" : "none",
+            boxShadow: isActive ? "0 1px 2px rgba(0, 0, 0, 0.35)" : "none",
           }}
         />
       </div>
@@ -134,6 +157,12 @@ const Dock = ({
       const prev =
         (index - 1 + DESKTOP_SECTIONS.length) % DESKTOP_SECTIONS.length;
       buttonRefs.current[prev]?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      buttonRefs.current[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      buttonRefs.current[DESKTOP_SECTIONS.length - 1]?.focus();
     }
   };
 
@@ -145,7 +174,7 @@ const Dock = ({
     !settingsWin?.isMinimized;
 
   return (
-    <div className="fixed bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 z-[90] max-w-[calc(100vw-12px)]">
+    <div className="fixed bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 z-[90] max-w-[calc(100vw-16px)]">
       <nav
         aria-label="Portfolio Dock"
         role="toolbar"
@@ -159,7 +188,7 @@ const Dock = ({
           backgroundColor: "var(--mac-dock-bg)",
           borderColor: "var(--mac-dock-border)",
           boxShadow:
-            "0 20px 55px rgba(2,5,16,0.35), inset 0 1px 1px var(--mac-dock-highlight)",
+            "0 16px 40px rgba(2, 6, 22, 0.28), inset 0 1px 0 var(--mac-dock-highlight)",
         }}
         className={`flex items-end justify-center backdrop-blur-2xl border transition-colors duration-200
           ${
@@ -180,6 +209,7 @@ const Dock = ({
               section={section}
               mouseX={mouseX}
               enableMagnification={enableMagnification}
+              reducedMotion={reducedMotion}
               isMobile={isMobile}
               isActive={isActive}
               isOpen={isOpen}
@@ -206,6 +236,7 @@ const Dock = ({
           section={SETTINGS_SECTION}
           mouseX={mouseX}
           enableMagnification={enableMagnification}
+          reducedMotion={reducedMotion}
           isMobile={isMobile}
           isActive={settingsActive}
           isOpen={settingsOpen}
