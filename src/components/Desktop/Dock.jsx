@@ -1,11 +1,15 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { DESKTOP_SECTIONS } from "./desktopConfig";
+import {
+  PORTFOLIO_SECTIONS,
+  SETTINGS_SECTION,
+  DESKTOP_SECTIONS,
+} from "./desktopConfig";
 import { DockAppIcon } from "./DockIcons";
 import Tooltip from "../ui/Tooltip";
 
-const BASE_SIZE = 48;
-const MAX_SIZE = 70;
+const BASE_SIZE = 46;
+const MAX_SIZE = 68;
 const DISTANCE_LIMIT = 140;
 
 const DockItem = ({
@@ -33,7 +37,7 @@ const DockItem = ({
   const widthSync = useTransform(
     distance,
     [-DISTANCE_LIMIT, -72, 0, 72, DISTANCE_LIMIT],
-    [BASE_SIZE, 56, MAX_SIZE, 56, BASE_SIZE]
+    [BASE_SIZE, 54, MAX_SIZE, 54, BASE_SIZE]
   );
 
   const animatedSize = useSpring(widthSync, {
@@ -74,13 +78,13 @@ const DockItem = ({
         }
         whileTap={{ scale: 0.92 }}
         className={`relative flex items-center justify-center rounded-[24%] cursor-pointer
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0f22]
+          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--mac-desktop-bg)]
           ${
             enableMagnification
               ? "will-change-[width,height]"
               : isMobile
-              ? "w-10 h-10"
-              : "w-12 h-12 transition-transform duration-200 hover:-translate-y-0.5"
+              ? "w-9 h-9"
+              : "w-[46px] h-[46px] transition-transform duration-200 hover:-translate-y-0.5"
           }`}
       >
         <DockAppIcon id={section.id} />
@@ -89,13 +93,16 @@ const DockItem = ({
       {/* Active / Open Section Indicator Dot */}
       <div className="mt-1 h-1.5 flex items-center justify-center">
         <span
-          className={`rounded-full transition-all duration-200 ${
-            isActive
-              ? "w-1.5 h-1.5 bg-white shadow-[0_0_8px_rgba(255,255,255,0.95)] opacity-100"
-              : isOpen
-              ? "w-1 h-1 bg-white/50 opacity-100"
-              : "w-1 h-1 opacity-0"
-          }`}
+          className="rounded-full transition-all duration-200"
+          style={{
+            width: isActive ? "6px" : "4px",
+            height: isActive ? "6px" : "4px",
+            opacity: isActive || isOpen ? 1 : 0,
+            backgroundColor: isActive
+              ? "var(--mac-dock-dot)"
+              : "var(--mac-dock-dot-muted)",
+            boxShadow: isActive ? "0 0 8px rgba(129,140,248,0.65)" : "none",
+          }}
         />
       </div>
     </div>
@@ -108,12 +115,14 @@ const Dock = ({
   isMobile,
   isTouchDevice,
   reducedMotion,
+  dockMagnification = true,
   onSelectSection,
 }) => {
   const mouseX = useMotionValue(Infinity);
   const buttonRefs = useRef([]);
 
-  const enableMagnification = !isMobile && !isTouchDevice && !reducedMotion;
+  const enableMagnification =
+    dockMagnification && !isMobile && !isTouchDevice && !reducedMotion;
 
   const handleKeyNavigate = (e, index) => {
     if (e.key === "ArrowRight") {
@@ -128,8 +137,15 @@ const Dock = ({
     }
   };
 
+  const settingsWin = windows[SETTINGS_SECTION.id];
+  const settingsOpen = Boolean(settingsWin?.isOpen);
+  const settingsActive =
+    activeId === SETTINGS_SECTION.id &&
+    settingsOpen &&
+    !settingsWin?.isMinimized;
+
   return (
-    <div className="fixed bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 z-[90] max-w-[calc(100vw-16px)]">
+    <div className="fixed bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 z-[90] max-w-[calc(100vw-12px)]">
       <nav
         aria-label="Portfolio Dock"
         role="toolbar"
@@ -139,20 +155,24 @@ const Dock = ({
         onMouseLeave={
           enableMagnification ? () => mouseX.set(Infinity) : undefined
         }
-        className={`flex items-end justify-center
-          bg-[#0c1126]/68 backdrop-blur-2xl
-          border border-white/[0.16] border-t-white/[0.26]
-          shadow-[0_20px_55px_rgba(2,5,16,0.75),inset_0_1px_1px_rgba(255,255,255,0.22)]
+        style={{
+          backgroundColor: "var(--mac-dock-bg)",
+          borderColor: "var(--mac-dock-border)",
+          boxShadow:
+            "0 20px 55px rgba(2,5,16,0.35), inset 0 1px 1px var(--mac-dock-highlight)",
+        }}
+        className={`flex items-end justify-center backdrop-blur-2xl border transition-colors duration-200
           ${
             isMobile
-              ? "gap-2 px-2.5 pt-2 pb-1.5 rounded-2xl"
-              : "gap-2.5 px-3.5 pt-2.5 pb-1.5 rounded-[22px] h-[70px]"
+              ? "gap-1.5 px-2 pt-2 pb-1.5 rounded-2xl"
+              : "gap-2.5 px-3.5 pt-2.5 pb-1.5 rounded-[22px] h-[68px]"
           }`}
       >
-        {DESKTOP_SECTIONS.map((section, idx) => {
+        {PORTFOLIO_SECTIONS.map((section, idx) => {
           const win = windows[section.id];
           const isOpen = Boolean(win?.isOpen);
-          const isActive = activeId === section.id && isOpen && !win?.isMinimized;
+          const isActive =
+            activeId === section.id && isOpen && !win?.isMinimized;
 
           return (
             <DockItem
@@ -172,6 +192,30 @@ const Dock = ({
             />
           );
         })}
+
+        {/* Subtle divider separating portfolio sections from System Settings */}
+        <div
+          aria-hidden="true"
+          className={`self-center w-px shrink-0 ${
+            isMobile ? "h-6 mx-0.5" : "h-9 mx-1"
+          }`}
+          style={{ backgroundColor: "var(--mac-card-border)" }}
+        />
+
+        <DockItem
+          section={SETTINGS_SECTION}
+          mouseX={mouseX}
+          enableMagnification={enableMagnification}
+          isMobile={isMobile}
+          isActive={settingsActive}
+          isOpen={settingsOpen}
+          onSelect={onSelectSection}
+          onKeyNavigate={handleKeyNavigate}
+          itemIndex={PORTFOLIO_SECTIONS.length}
+          buttonRefCallback={(i, el) => {
+            buttonRefs.current[i] = el;
+          }}
+        />
       </nav>
     </div>
   );

@@ -6,7 +6,7 @@ const IconTile = ({
   size = "md",
   className = "",
 }) => {
-  const toneCls = TONE_STYLES[tone]?.tile || TONE_STYLES.indigo.tile;
+  const toneStyle = TONE_STYLES[tone] || TONE_STYLES.indigo;
   const sizeCls =
     size === "sm"
       ? "w-8 h-8 rounded-lg"
@@ -16,7 +16,8 @@ const IconTile = ({
 
   return (
     <div
-      className={`flex items-center justify-center shrink-0 border ${sizeCls} ${toneCls} ${className}`}
+      className={`flex items-center justify-center shrink-0 border ${sizeCls} ${className}`}
+      style={toneStyle}
     >
       {icon}
     </div>

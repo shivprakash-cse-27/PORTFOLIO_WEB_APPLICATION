@@ -10,7 +10,7 @@ import {
   FiSend,
 } from "react-icons/fi";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
-import { MOTION } from "../ui/tokens";
+import { MOTION, TONE_STYLES } from "../ui/tokens";
 import SectionHeader from "../ui/SectionHeader";
 import Card from "../ui/Card";
 import IconTile from "../ui/IconTile";
@@ -77,22 +77,22 @@ const ContactInfoItem = ({ icon, tone, label, value, href }) => {
       href={href}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
-      className="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.035] border border-white/10
-        hover:border-indigo-400/45 hover:bg-white/[0.07] transition-all duration-200
-        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c1124]"
+      className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--mac-surface-subtle)] border border-[var(--mac-card-border)]
+        hover:border-[var(--mac-accent-indigo-border)] hover:bg-[var(--mac-surface-hover)] transition-all duration-200
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--mac-window-bg)]"
     >
       <div className="flex items-center gap-3 min-w-0">
         <IconTile icon={icon} tone={tone} size="md" />
         <div className="min-w-0">
-          <p className="text-[10.5px] font-bold uppercase tracking-widest text-slate-400">
+          <p className="text-[10.5px] font-bold uppercase tracking-widest text-[var(--mac-text-muted)]">
             {label}
           </p>
-          <p className="text-xs sm:text-sm font-medium text-slate-100 truncate">
+          <p className="text-xs sm:text-sm font-medium text-[var(--mac-text-primary)] truncate">
             {value}
           </p>
         </div>
       </div>
-      <FiArrowUpRight size={15} className="text-slate-400 shrink-0" aria-hidden="true" />
+      <FiArrowUpRight size={15} className="text-[var(--mac-text-muted)] shrink-0" aria-hidden="true" />
     </a>
   );
 };
@@ -102,7 +102,7 @@ const Field = ({ htmlFor, label, error, extra, children }) => (
     <div className="flex items-center justify-between gap-2">
       <label
         htmlFor={htmlFor}
-        className="text-[11px] font-bold uppercase tracking-widest text-slate-300"
+        className="text-[11px] font-bold uppercase tracking-widest text-[var(--mac-text-secondary)]"
       >
         {label}
       </label>
@@ -110,7 +110,7 @@ const Field = ({ htmlFor, label, error, extra, children }) => (
     </div>
     {children}
     {error && (
-      <p id={`${htmlFor}-error`} role="alert" className="text-xs text-rose-300">
+      <p id={`${htmlFor}-error`} role="alert" className="text-xs text-[var(--mac-accent-coral)]">
         {error}
       </p>
     )}
@@ -147,10 +147,10 @@ const validateFieldValue = (name, value) => {
 };
 
 const getInputClass = (hasError) =>
-  `w-full px-3.5 py-2.5 rounded-xl text-sm text-white placeholder:text-slate-500 bg-white/[0.05] border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 ${
+  `w-full px-3.5 py-2.5 rounded-xl text-sm bg-[var(--mac-input-bg)] text-[var(--mac-text-primary)] placeholder:text-[var(--mac-text-muted)] border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 ${
     hasError
-      ? "border-rose-400/80 focus-visible:border-rose-400 focus-visible:ring-rose-400/35"
-      : "border-white/12 focus-visible:border-[#FF8577]/80 focus-visible:bg-white/[0.08] focus-visible:ring-[#FF8577]/35"
+      ? "border-rose-500/80 focus-visible:border-rose-500 focus-visible:ring-rose-500/30"
+      : "border-[var(--mac-input-border)] focus-visible:border-[var(--mac-accent-coral)] focus-visible:ring-[var(--mac-accent-coral-border)]"
   }`;
 
 const Contact = () => {
@@ -268,11 +268,11 @@ const Contact = () => {
       />
 
       <Card className="overflow-hidden max-w-5xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.1]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--mac-card-border)]">
           {/* Left Pane: macOS Messages/Mail Sidebar */}
-          <div className="lg:col-span-5 bg-[#0c1124]/65 p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div className="lg:col-span-5 bg-[var(--mac-sidebar-bg)] p-5 sm:p-6 flex flex-col justify-between gap-5">
             <div>
-              <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/[0.08]">
+              <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-[var(--mac-card-border)]">
                 <div className="flex items-center gap-2.5">
                   <IconTile
                     icon={<FiMail size={16} />}
@@ -280,20 +280,20 @@ const Contact = () => {
                     size="sm"
                   />
                   <div>
-                    <h3 className="text-sm font-bold text-white leading-tight">
+                    <h3 className="text-sm font-bold text-[var(--mac-text-primary)] leading-tight">
                       Contact Channels
                     </h3>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-[var(--mac-text-muted)]">
                       Direct inbox &amp; profiles
                     </p>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-white/[0.06] border border-white/10 text-slate-300">
+                <span className="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-[var(--mac-surface-subtle)] border border-[var(--mac-card-border)] text-[var(--mac-text-secondary)]">
                   3 links
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm leading-relaxed text-slate-300 mb-4">
+              <p className="text-xs sm:text-sm leading-relaxed text-[var(--mac-text-secondary)] mb-4">
                 Whether you have a full-stack role, project idea, or collaboration in mind — my inbox is always open.
               </p>
 
@@ -322,12 +322,16 @@ const Contact = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/25">
+            <div
+              className="flex items-center gap-3 p-3.5 rounded-xl border"
+              style={TONE_STYLES.emerald}
+            >
               <span
                 aria-hidden="true"
-                className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)] shrink-0"
+                className="w-2.5 h-2.5 rounded-full shrink-0"
+                style={{ backgroundColor: "var(--mac-accent-emerald)" }}
               />
-              <span className="text-xs sm:text-sm font-medium text-emerald-200">
+              <span className="text-xs sm:text-sm font-medium">
                 Currently available for freelance &amp; full-time opportunities
               </span>
             </div>
@@ -335,7 +339,7 @@ const Contact = () => {
 
           {/* Right Pane: macOS Mail Compose Sheet */}
           <div className="lg:col-span-7 relative p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-white/[0.08]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-[var(--mac-card-border)]">
               <div className="flex items-center gap-2.5">
                 <IconTile
                   icon={<FiMessageSquare size={15} />}
@@ -343,15 +347,18 @@ const Contact = () => {
                   size="sm"
                 />
                 <div>
-                  <h3 className="text-sm sm:text-base font-bold text-white leading-tight">
+                  <h3 className="text-sm sm:text-base font-bold text-[var(--mac-text-primary)] leading-tight">
                     New Message
                   </h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-[var(--mac-text-muted)]">
                     To: shivprakash.dev@gmail.com
                   </p>
                 </div>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/15 border border-indigo-400/30 text-indigo-300">
+              <span
+                className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border"
+                style={TONE_STYLES.indigo}
+              >
                 Web3Forms
               </span>
             </div>
@@ -460,7 +467,7 @@ const Contact = () => {
                 label="Message"
                 error={fieldErrors.message}
                 extra={
-                  <span className="text-[11px] font-medium text-slate-400">
+                  <span className="text-[11px] font-medium text-[var(--mac-text-muted)]">
                     {charCount} / 500
                   </span>
                 }
@@ -486,9 +493,10 @@ const Contact = () => {
               {status === "error" && errorMessage && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 p-3 rounded-xl bg-rose-500/12 border border-rose-400/35 text-xs text-rose-200"
+                  className="flex items-start gap-2.5 p-3 rounded-xl border text-xs"
+                  style={TONE_STYLES.coral}
                 >
-                  <FiAlertCircle size={16} className="text-rose-300 shrink-0 mt-0.5" />
+                  <FiAlertCircle size={16} className="shrink-0 mt-0.5" />
                   <span>{errorMessage}</span>
                 </div>
               )}
@@ -526,7 +534,8 @@ const Contact = () => {
             {/* Success overlay */}
             <div
               aria-hidden={status !== "success"}
-              className={`absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 p-8 transition-opacity duration-300 bg-[#0b1022]/98 ${
+              style={{ backgroundColor: "var(--mac-window-bg)" }}
+              className={`absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 p-8 backdrop-blur-md transition-opacity duration-300 ${
                 status === "success"
                   ? "opacity-100 pointer-events-auto"
                   : "opacity-0 pointer-events-none"
@@ -534,10 +543,10 @@ const Contact = () => {
             >
               <AnimatedCheck show={status === "success"} />
               <div className="text-center">
-                <h4 className="text-2xl font-bold mb-1.5 text-white">
+                <h4 className="text-2xl font-bold mb-1.5 text-[var(--mac-text-primary)]">
                   Message Sent!
                 </h4>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-[var(--mac-text-secondary)]">
                   Thanks for reaching out. I&apos;ll get back to you as soon as possible.
                 </p>
               </div>

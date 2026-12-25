@@ -7,28 +7,28 @@ export const MOTION = {
 
 export const TONE_STYLES = {
   indigo: {
-    badge: "bg-indigo-500/15 border-indigo-400/30 text-indigo-300",
-    tile: "bg-indigo-500/18 border-indigo-400/30 text-indigo-300",
-    accentBorder: "hover:border-indigo-400/50",
+    color: "var(--mac-accent-indigo)",
+    backgroundColor: "var(--mac-accent-indigo-bg)",
+    borderColor: "var(--mac-accent-indigo-border)",
   },
   violet: {
-    badge: "bg-violet-500/15 border-violet-400/30 text-violet-300",
-    tile: "bg-violet-500/18 border-violet-400/30 text-violet-300",
-    accentBorder: "hover:border-violet-400/50",
+    color: "var(--mac-accent-violet)",
+    backgroundColor: "var(--mac-accent-violet-bg)",
+    borderColor: "var(--mac-accent-violet-border)",
   },
   sky: {
-    badge: "bg-sky-500/15 border-sky-400/30 text-sky-300",
-    tile: "bg-sky-500/18 border-sky-400/30 text-sky-300",
-    accentBorder: "hover:border-sky-400/50",
+    color: "var(--mac-accent-sky)",
+    backgroundColor: "var(--mac-accent-sky-bg)",
+    borderColor: "var(--mac-accent-sky-border)",
   },
   emerald: {
-    badge: "bg-emerald-500/15 border-emerald-400/30 text-emerald-300",
-    tile: "bg-emerald-500/18 border-emerald-400/30 text-emerald-300",
-    accentBorder: "hover:border-emerald-400/50",
+    color: "var(--mac-accent-emerald)",
+    backgroundColor: "var(--mac-accent-emerald-bg)",
+    borderColor: "var(--mac-accent-emerald-border)",
   },
   coral: {
-    badge: "bg-rose-500/15 border-rose-400/30 text-[#FF8577]",
-    tile: "bg-rose-500/18 border-rose-400/30 text-[#FF8577]",
-    accentBorder: "hover:border-[#FF8577]/50",
+    color: "var(--mac-accent-coral)",
+    backgroundColor: "var(--mac-accent-coral-bg)",
+    borderColor: "var(--mac-accent-coral-border)",
   },
 };

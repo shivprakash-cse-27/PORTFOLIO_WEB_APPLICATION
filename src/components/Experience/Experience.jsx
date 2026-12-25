@@ -77,7 +77,7 @@ const TimelineRow = ({
   description,
   tags = [],
 }) => {
-  const toneCls = TONE_STYLES[tone] || TONE_STYLES.indigo;
+  const toneStyle = TONE_STYLES[tone] || TONE_STYLES.indigo;
 
   return (
     <motion.div
@@ -91,15 +91,18 @@ const TimelineRow = ({
           icon={icon}
           tone={tone}
           size="md"
-          className="shadow-[0_0_0_4px_rgba(12,17,36,0.92)]"
+          className="ring-4 ring-[var(--mac-window-bg)]"
         />
       </div>
 
-      <Card className={`p-5 sm:p-6 ${toneCls.accentBorder}`}>
+      <Card
+        className="p-5 sm:p-6"
+        style={{ borderColor: toneStyle.borderColor }}
+      >
         <div className="flex flex-wrap items-start justify-between gap-3 mb-2.5">
           <div className="flex items-start gap-3 min-w-0">
             {img && (
-              <div className="w-11 h-11 rounded-xl bg-white overflow-hidden shrink-0 border border-white/20">
+              <div className="w-11 h-11 rounded-xl bg-white overflow-hidden shrink-0 border border-[var(--mac-card-border)]">
                 <img
                   src={img}
                   alt={imgAlt || organization}
@@ -108,24 +111,25 @@ const TimelineRow = ({
               </div>
             )}
             <div className="min-w-0">
-              <h3 className="text-base sm:text-lg font-bold text-white leading-snug">
+              <h3 className="text-base sm:text-lg font-bold text-[var(--mac-text-primary)] leading-snug">
                 {title}
               </h3>
-              <p className="text-xs sm:text-sm font-semibold text-slate-300 mt-0.5">
+              <p className="text-xs sm:text-sm font-semibold text-[var(--mac-text-secondary)] mt-0.5">
                 {organization}
               </p>
             </div>
           </div>
 
           <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide border shrink-0 ${toneCls.badge}`}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide border shrink-0"
+            style={toneStyle}
           >
             <FiCalendar size={11} />
             <span>{date}</span>
           </span>
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-300/90 leading-relaxed mb-3.5">
+        <p className="text-xs sm:text-sm text-[var(--mac-text-secondary)] leading-relaxed mb-3.5">
           {description}
         </p>
 
@@ -134,7 +138,7 @@ const TimelineRow = ({
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="px-2.5 py-0.5 text-[11px] rounded-full font-semibold bg-white/[0.06] border border-white/10 text-slate-200"
+                className="px-2.5 py-0.5 text-[11px] rounded-full font-semibold bg-[var(--mac-surface-subtle)] border border-[var(--mac-card-border)] text-[var(--mac-text-secondary)]"
               >
                 {tag}
               </span>
@@ -171,7 +175,13 @@ const Experience = ({ onOpenSection }) => {
             transition={MOTION.reveal}
             className="mb-7"
           >
-            <Card className="p-4 sm:p-5 border-emerald-400/25 bg-emerald-500/[0.06]">
+            <Card
+              className="p-4 sm:p-5"
+              style={{
+                borderColor: TONE_STYLES.emerald.borderColor,
+                backgroundColor: TONE_STYLES.emerald.backgroundColor,
+              }}
+            >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5 min-w-0">
                   <IconTile
@@ -180,10 +190,10 @@ const Experience = ({ onOpenSection }) => {
                     size="md"
                   />
                   <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-bold text-white">
+                    <p className="text-xs sm:text-sm font-bold text-[var(--mac-text-primary)]">
                       0 Years Experience · Fresher · Open to Full-Stack / MERN Roles
                     </p>
-                    <p className="text-xs text-slate-300/85 mt-0.5">
+                    <p className="text-xs text-[var(--mac-text-secondary)] mt-0.5">
                       No prior formal employment listed yet — ready to contribute to production teams.
                     </p>
                   </div>

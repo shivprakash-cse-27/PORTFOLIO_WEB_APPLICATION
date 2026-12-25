@@ -1,7 +1,7 @@
 export const MENU_BAR_HEIGHT = 32;
 export const DOCK_RESERVED_BOTTOM = 104;
 
-export const DESKTOP_SECTIONS = [
+export const PORTFOLIO_SECTIONS = [
   {
     id: "home",
     hash: "#home",
@@ -20,7 +20,7 @@ export const DESKTOP_SECTIONS = [
     id: "skills",
     hash: "#skills",
     label: "Skills",
-    windowTitle: "Settings — Technical Skills",
+    windowTitle: "Technical Skills",
     defaultSize: { width: 940, height: 610 },
   },
   {
@@ -53,6 +53,16 @@ export const DESKTOP_SECTIONS = [
   },
 ];
 
+export const SETTINGS_SECTION = {
+  id: "settings",
+  hash: "#settings",
+  label: "Settings",
+  windowTitle: "System Settings",
+  defaultSize: { width: 900, height: 610 },
+};
+
+export const DESKTOP_SECTIONS = [...PORTFOLIO_SECTIONS, SETTINGS_SECTION];
+
 export const SECTION_BY_ID = Object.fromEntries(
   DESKTOP_SECTIONS.map((s) => [s.id, s])
 );
@@ -66,6 +76,7 @@ const HASH_ALIASES = {
   "#experience": "experience",
   "#education": "education",
   "#contact": "contact",
+  "#settings": "settings",
 };
 
 export function getProjectSlug(project) {
@@ -80,12 +91,10 @@ export function resolveHashTarget(hash) {
   const raw = hash.trim();
   const lower = raw.toLowerCase();
 
-  // Direct section hash
   if (HASH_ALIASES[lower]) {
     return { sectionId: HASH_ALIASES[lower], projectQuery: null };
   }
 
-  // Direct project URLs: #work/ai-prompt-hub, #work/0, #projects/ai-prompt-hub, #work?project=0
   const slashMatch = lower.match(/^#(?:work|projects)\/(.+)$/);
   if (slashMatch) {
     return { sectionId: "work", projectQuery: decodeURIComponent(slashMatch[1]) };
@@ -112,11 +121,10 @@ export function getInitialWindowLayout(sectionId, vw, vh) {
   const width = Math.min(section.defaultSize.width, safeW);
   const height = Math.min(section.defaultSize.height, safeH);
 
-  // Place Welcome subtly left-of-center over the quiet midnight-blue zone
   const baseLeft =
     sectionId === "home"
       ? Math.round((vw - width) * 0.42)
-      : Math.round((vw - width) * 0.5) + (index - 2) * 18;
+      : Math.round((vw - width) * 0.5) + (index - 2) * 16;
   const baseTop =
     MENU_BAR_HEIGHT +
     14 +

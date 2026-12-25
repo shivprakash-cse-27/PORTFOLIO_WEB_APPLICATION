@@ -44,10 +44,10 @@ const SocialLinks = () => {
             aria-label={social.name}
             whileHover={{ y: -2, transition: MOTION.control }}
             whileTap={{ scale: 0.95 }}
-            className="w-10 h-10 rounded-xl bg-[#171e38]/85 border border-white/15 text-slate-200
-              hover:text-[#FF8577] hover:border-indigo-400/50 hover:bg-[#1f2848]
+            className="w-10 h-10 rounded-xl bg-[var(--mac-surface-subtle)] border border-[var(--mac-card-border)] text-[var(--mac-text-secondary)]
+              hover:text-[var(--mac-accent-coral)] hover:border-[var(--mac-accent-indigo-border)] hover:bg-[var(--mac-surface-hover)]
               flex items-center justify-center transition-colors duration-200
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c1124]"
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--mac-window-bg)]"
           >
             <Icon size={social.size} aria-hidden="true" />
           </motion.a>

@@ -80,10 +80,9 @@ const ProjectCard = ({ project, index, onOpen }) => {
       onClick={() => onOpen(project)}
       aria-label={`View details for ${project.title}`}
       className="group relative text-left rounded-2xl overflow-hidden cursor-pointer flex flex-col h-full
-        bg-[#11172d]/88 border border-white/[0.11]
-        shadow-[0_8px_24px_rgba(3,6,18,0.35),inset_0_1px_0_rgba(255,255,255,0.08)]
-        transition-colors duration-200 hover:border-indigo-400/45 hover:bg-[#151d38]/92
-        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:-translate-y-0.5"
+        mac-card-surface mac-card-interactive border
+        transition-colors duration-200
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:-translate-y-0.5"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0a0f22] shrink-0">
         <img
@@ -102,11 +101,11 @@ const ProjectCard = ({ project, index, onOpen }) => {
       </div>
 
       <div className="p-4 sm:p-5 flex-1 flex flex-col">
-        <h3 className="text-base sm:text-lg font-bold text-white mb-1.5 tracking-tight group-hover:text-[#FF8577] group-focus-visible:text-[#FF8577] transition-colors">
+        <h3 className="text-base sm:text-lg font-bold text-[var(--mac-text-primary)] mb-1.5 tracking-tight group-hover:text-[var(--mac-accent-coral)] group-focus-visible:text-[var(--mac-accent-coral)] transition-colors">
           {project.title}
         </h3>
 
-        <p className="text-xs sm:text-sm text-slate-300/85 leading-relaxed mb-3.5 line-clamp-2">
+        <p className="text-xs sm:text-sm text-[var(--mac-text-secondary)] leading-relaxed mb-3.5 line-clamp-2">
           {project.description}
         </p>
 
@@ -114,23 +113,24 @@ const ProjectCard = ({ project, index, onOpen }) => {
           {cleanTags.slice(0, 4).map((tag) => (
             <span
               key={tag}
-              className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/12 border border-indigo-400/25 text-indigo-200"
+              className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border"
+              style={TONE_STYLES.indigo}
             >
               {tag}
             </span>
           ))}
           {cleanTags.length > 4 && (
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-slate-400">
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--mac-surface-subtle)] border border-[var(--mac-card-border)] text-[var(--mac-text-muted)]">
               +{cleanTags.length - 4}
             </span>
           )}
         </div>
 
-        <div className="mt-auto pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
-          <span className="text-slate-400 font-medium">
+        <div className="mt-auto pt-3 border-t border-[var(--mac-card-border)] flex items-center justify-between text-xs">
+          <span className="text-[var(--mac-text-muted)] font-medium">
             {cleanTags.length} technologies
           </span>
-          <span className="inline-flex items-center gap-1 font-semibold text-indigo-300 group-hover:text-[#FF8577] group-focus-visible:text-[#FF8577] transition-colors">
+          <span className="inline-flex items-center gap-1 font-semibold text-[var(--mac-accent-indigo)] group-hover:text-[var(--mac-accent-coral)] group-focus-visible:text-[var(--mac-accent-coral)] transition-colors">
             Details
             <FiArrowRight
               size={13}
@@ -164,18 +164,18 @@ const ProjectDetailView = ({ project, onBack }) => {
           <span>Back to Projects</span>
         </Button>
 
-        <div className="hidden sm:flex items-center gap-2 text-xs text-slate-400 font-medium">
+        <div className="hidden sm:flex items-center gap-2 text-xs text-[var(--mac-text-muted)] font-medium">
           <span>Finder</span>
-          <span className="text-slate-600">/</span>
+          <span className="opacity-50">/</span>
           <span>Projects</span>
-          <span className="text-slate-600">/</span>
-          <span className="text-slate-200 truncate max-w-[220px]">
+          <span className="opacity-50">/</span>
+          <span className="text-[var(--mac-text-primary)] truncate max-w-[220px]">
             {project.title}
           </span>
         </div>
       </div>
 
-      <div className="rounded-2xl overflow-hidden bg-[#11172d]/88 border border-white/[0.12] shadow-[0_16px_44px_rgba(3,6,18,0.5),inset_0_1px_0_rgba(255,255,255,0.08)]">
+      <div className="rounded-2xl overflow-hidden bg-[var(--mac-card-bg)] border border-[var(--mac-card-border)] shadow-[var(--mac-shadow-window)]">
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0a0f22]">
           <img
             src={project.image}
@@ -194,29 +194,31 @@ const ProjectDetailView = ({ project, onBack }) => {
         <div className="p-5 sm:p-7 lg:p-8">
           <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
             <span
-              className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-[0.14em] uppercase border ${TONE_STYLES.indigo.badge}`}
+              className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-[0.14em] uppercase border"
+              style={TONE_STYLES.indigo}
             >
               Project #{String(project.id + 1).padStart(2, "0")}
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--mac-text-primary)] tracking-tight mb-3">
             {project.title}
           </h2>
 
-          <p className="text-sm sm:text-[15px] text-slate-300/90 leading-relaxed mb-6">
+          <p className="text-sm sm:text-[15px] text-[var(--mac-text-secondary)] leading-relaxed mb-6">
             {project.description}
           </p>
 
           <div className="mb-6">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400 mb-2.5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--mac-text-muted)] mb-2.5">
               Technology Stack
             </p>
             <div className="flex flex-wrap gap-2">
               {cleanTags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500/12 border border-indigo-400/25 text-indigo-200"
+                  className="text-xs font-semibold px-3 py-1 rounded-full border"
+                  style={TONE_STYLES.indigo}
                 >
                   {tag}
                 </span>
@@ -224,7 +226,7 @@ const ProjectDetailView = ({ project, onBack }) => {
             </div>
           </div>
 
-          <div className="h-px bg-white/[0.1] mb-5" />
+          <div className="h-px bg-[var(--mac-card-border)] mb-5" />
 
           <div className="flex flex-col sm:flex-row gap-3">
             {project.github && (
@@ -353,13 +355,13 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
       className="relative p-5 sm:p-7 lg:p-9 min-h-full"
     >
       {/* Top macOS Finder Toolbar */}
-      <div className="mb-6 rounded-2xl bg-[#0b1024]/85 border border-white/[0.11] p-3 sm:p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+      <div className="mb-6 rounded-2xl bg-[var(--mac-sidebar-bg)] border border-[var(--mac-card-border)] p-3 sm:p-3.5 shadow-[var(--mac-shadow-card)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Segmented View Switch */}
           <div
             role="tablist"
             aria-label="Finder gallery views"
-            className="inline-flex items-center p-1 rounded-xl bg-[#070b1a]/90 border border-white/[0.09] self-start"
+            className="inline-flex items-center p-1 rounded-xl bg-[var(--mac-surface-subtle)] border border-[var(--mac-card-border)] self-start"
           >
             <button
               type="button"
@@ -367,11 +369,11 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
               aria-selected={activeTab === "projects" && !selectedProject}
               onClick={() => handleSwitchTab("projects")}
               className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400
                 ${
                   activeTab === "projects" || selectedProject
                     ? "bg-gradient-to-r from-[#6366F1] to-[#7C3AED] text-white shadow-[0_4px_14px_rgba(99,102,241,0.35)]"
-                    : "text-slate-300 hover:text-white hover:bg-white/[0.06]"
+                    : "text-[var(--mac-text-secondary)] hover:text-[var(--mac-text-primary)] hover:bg-[var(--mac-surface-hover)]"
                 }`}
             >
               <FiFolder size={13} />
@@ -384,11 +386,11 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
               aria-selected={activeTab === "journey" && !selectedProject}
               onClick={() => handleSwitchTab("journey")}
               className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400
                 ${
                   activeTab === "journey" && !selectedProject
                     ? "bg-gradient-to-r from-[#FF7E6B] to-[#E11D48] text-white shadow-[0_4px_14px_rgba(244,63,94,0.32)]"
-                    : "text-slate-300 hover:text-white hover:bg-white/[0.06]"
+                    : "text-[var(--mac-text-secondary)] hover:text-[var(--mac-text-primary)] hover:bg-[var(--mac-surface-hover)]"
                 }`}
             >
               <FiCompass size={13} />
@@ -401,7 +403,7 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
             <div className="relative w-full sm:w-64">
               <FiSearch
                 size={14}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--mac-text-muted)]"
               />
               <input
                 type="text"
@@ -409,8 +411,8 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search projects or tech..."
                 aria-label="Search projects"
-                className="w-full pl-8 pr-8 py-1.5 rounded-xl text-xs text-white placeholder:text-slate-400
-                  bg-[#070b1a]/85 border border-white/[0.11]
+                className="w-full pl-8 pr-8 py-1.5 rounded-xl text-xs text-[var(--mac-text-primary)] placeholder:text-[var(--mac-text-muted)]
+                  bg-[var(--mac-input-bg)] border border-[var(--mac-input-border)]
                   focus:outline-none focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/25 transition-all"
               />
               {searchQuery && (
@@ -418,7 +420,7 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-white cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-[var(--mac-text-muted)] hover:text-[var(--mac-text-primary)] cursor-pointer"
                 >
                   <FiX size={13} />
                 </button>
@@ -429,7 +431,7 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
 
         {/* Category Filter Chips (Projects Gallery view) */}
         {!selectedProject && activeTab === "projects" && (
-          <div className="mt-3 pt-3 border-t border-white/[0.08] flex flex-wrap items-center gap-1.5">
+          <div className="mt-3 pt-3 border-t border-[var(--mac-card-border)] flex flex-wrap items-center gap-1.5">
             {CATEGORY_FILTERS.map((cat) => {
               const isActive = activeCategory === cat.id;
               const count = categoryCounts[cat.id] ?? 0;
@@ -441,19 +443,19 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
                   onClick={() => setActiveCategory(cat.id)}
                   aria-pressed={isActive}
                   className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400
                     ${
                       isActive
-                        ? "bg-indigo-500/22 border-indigo-400/55 text-white shadow-[0_2px_10px_rgba(99,102,241,0.22)]"
-                        : "bg-white/[0.04] border-white/[0.09] text-slate-300 hover:text-white hover:border-white/20 hover:bg-white/[0.08]"
+                        ? "bg-indigo-600 border-indigo-500 text-white shadow-[0_2px_10px_rgba(99,102,241,0.28)]"
+                        : "bg-[var(--mac-surface-subtle)] border-[var(--mac-card-border)] text-[var(--mac-text-secondary)] hover:text-[var(--mac-text-primary)] hover:bg-[var(--mac-surface-hover)]"
                     }`}
                 >
                   <span>{cat.label}</span>
                   <span
                     className={`text-[10px] px-1.5 py-0.2 rounded-full ${
                       isActive
-                        ? "bg-indigo-400/30 text-indigo-100"
-                        : "bg-white/[0.07] text-slate-400"
+                        ? "bg-white/20 text-white"
+                        : "bg-[var(--mac-surface-hover)] text-[var(--mac-text-muted)]"
                     }`}
                   >
                     {count}
@@ -466,7 +468,8 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#FF8577] hover:bg-rose-500/12 border border-rose-400/25 transition-colors cursor-pointer"
+                style={TONE_STYLES.coral}
+                className="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border hover:opacity-85 transition-opacity cursor-pointer"
               >
                 <FiX size={12} />
                 <span>Reset</span>
@@ -522,14 +525,17 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
                 ))}
               </div>
             ) : (
-              <div className="rounded-2xl bg-[#11172d]/85 border border-white/[0.11] p-8 sm:p-12 text-center max-w-md mx-auto my-6">
-                <div className="w-12 h-12 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-indigo-500/15 border border-indigo-400/30 text-indigo-300">
+              <div className="rounded-2xl bg-[var(--mac-card-bg)] border border-[var(--mac-card-border)] shadow-[var(--mac-shadow-card)] p-8 sm:p-12 text-center max-w-md mx-auto my-6">
+                <div
+                  className="w-12 h-12 rounded-2xl mx-auto mb-4 flex items-center justify-center border"
+                  style={TONE_STYLES.indigo}
+                >
                   <FiFolder size={22} />
                 </div>
-                <h3 className="text-lg font-bold text-white mb-1.5">
+                <h3 className="text-lg font-bold text-[var(--mac-text-primary)] mb-1.5">
                   No matching projects
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300/80 leading-relaxed mb-5">
+                <p className="text-xs sm:text-sm text-[var(--mac-text-secondary)] leading-relaxed mb-5">
                   No projects match the current filter criteria. Reset the
                   filters to view all {projects.length} projects.
                 </p>

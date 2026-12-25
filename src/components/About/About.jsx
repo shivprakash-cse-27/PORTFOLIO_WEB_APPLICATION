@@ -14,7 +14,7 @@ import Button from "../ui/Button";
 import Card from "../ui/Card";
 import IconTile from "../ui/IconTile";
 import SectionHeader from "../ui/SectionHeader";
-import { MOTION } from "../ui/tokens";
+import { MOTION, TONE_STYLES } from "../ui/tokens";
 
 const totalSkills = SkillsInfo.reduce(
   (sum, group) => sum + group.skills.length,
@@ -66,35 +66,38 @@ const About = ({ onOpenSection }) => {
           className="lg:col-span-4"
           aria-label="Developer profile summary"
         >
-          <Card className="p-5 sm:p-6 bg-[#11172d]/95">
+          <Card className="p-5 sm:p-6">
             <div className="flex items-center gap-3.5 mb-5">
               <div
                 aria-hidden="true"
                 className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#6366F1] via-[#7C3AED] to-[#FF8577] p-[1px] shrink-0 shadow-[0_10px_24px_rgba(99,102,241,0.28)]"
               >
-                <div className="w-full h-full rounded-[15px] bg-[#0c1123] flex items-center justify-center">
-                  <span className="text-lg font-extrabold tracking-tight bg-gradient-to-r from-[#818CF8] via-[#A78BFA] to-[#FF8577] bg-clip-text text-transparent">
+                <div className="w-full h-full rounded-[15px] bg-[var(--mac-window-bg)] flex items-center justify-center">
+                  <span className="text-lg font-extrabold tracking-tight bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#F43F5E] bg-clip-text text-transparent">
                     SP
                   </span>
                 </div>
               </div>
 
               <div className="min-w-0">
-                <h3 className="text-lg font-bold text-white tracking-tight truncate">
+                <h3 className="text-lg font-bold text-[var(--mac-text-primary)] tracking-tight truncate">
                   Shiv Prakash
                 </h3>
-                <p className="text-xs font-medium text-slate-300 truncate">
+                <p className="text-xs font-medium text-[var(--mac-text-secondary)] truncate">
                   Full-Stack / MERN Developer
                 </p>
-                <span className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold text-emerald-300 bg-emerald-500/12 border border-emerald-400/25">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span
+                  className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold border"
+                  style={TONE_STYLES.emerald}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-current" />
                   Open to opportunities
                 </span>
               </div>
             </div>
 
             {/* Profile Metadata Rows */}
-            <div className="space-y-2.5 pt-4 border-t border-white/[0.08] mb-5">
+            <div className="space-y-2.5 pt-4 border-t border-[var(--mac-card-border)] mb-5">
               {primaryEducation && (
                 <div className="flex items-start gap-3">
                   <IconTile
@@ -103,13 +106,13 @@ const About = ({ onOpenSection }) => {
                     size="sm"
                   />
                   <div className="min-w-0">
-                    <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
+                    <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[var(--mac-text-muted)]">
                       Education
                     </p>
-                    <p className="text-xs font-semibold text-slate-100 leading-snug">
+                    <p className="text-xs font-semibold text-[var(--mac-text-primary)] leading-snug">
                       {primaryEducation.degree}
                     </p>
-                    <p className="text-[11px] text-slate-400 leading-snug mt-0.5">
+                    <p className="text-[11px] text-[var(--mac-text-muted)] leading-snug mt-0.5">
                       {primaryEducation.school} · {primaryEducation.date}
                     </p>
                   </div>
@@ -123,13 +126,13 @@ const About = ({ onOpenSection }) => {
                   size="sm"
                 />
                 <div className="min-w-0">
-                  <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[var(--mac-text-muted)]">
                     Email
                   </p>
                   <a
                     href="mailto:shivprakash.dev@gmail.com"
-                    className="text-xs font-medium text-slate-200 hover:text-indigo-300 transition-colors break-all rounded
-                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+                    className="text-xs font-medium text-[var(--mac-text-secondary)] hover:text-[var(--mac-accent-indigo)] transition-colors break-all rounded
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                   >
                     shivprakash.dev@gmail.com
                   </a>
@@ -185,14 +188,14 @@ const About = ({ onOpenSection }) => {
             />
 
             <Card className="p-5 sm:p-6 space-y-3.5">
-              <p className="text-slate-200 text-sm sm:text-[15px] leading-relaxed">
+              <p className="text-[var(--mac-text-primary)] text-sm sm:text-[15px] leading-relaxed">
                 I&apos;m a passionate full-stack developer skilled in both
                 frontend and backend development. I specialize in the MERN
                 stack and modern technologies to build seamless, user-friendly,
                 and high-performance web applications that scale effortlessly.
               </p>
 
-              <p className="text-slate-300/90 text-sm leading-relaxed">
+              <p className="text-[var(--mac-text-secondary)] text-sm leading-relaxed">
                 Whether building intuitive user interfaces in React and Next.js,
                 crafting scalable APIs with Node.js and Express, or architecting
                 robust database schemas with MongoDB and SQL, I focus on clean
@@ -215,15 +218,15 @@ const About = ({ onOpenSection }) => {
                       tone={item.tone}
                       size="md"
                     />
-                    <span className="text-2xl sm:text-[26px] font-extrabold text-white tracking-tight leading-none">
+                    <span className="text-2xl sm:text-[26px] font-extrabold text-[var(--mac-text-primary)] tracking-tight leading-none">
                       {item.value}
                     </span>
                   </div>
                   <div>
-                    <div className="text-xs sm:text-sm font-semibold text-slate-100">
+                    <div className="text-xs sm:text-sm font-semibold text-[var(--mac-text-primary)]">
                       {item.label}
                     </div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">
+                    <div className="text-[11px] text-[var(--mac-text-muted)] mt-0.5">
                       {item.detail}
                     </div>
                   </div>

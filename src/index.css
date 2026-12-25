@@ -5,11 +5,116 @@
 @tailwind utilities;
 
 :root,
-[data-theme="cinematic-red"],
-[data-theme="dark"] {
-  --color-background: #050816;
-  --color-text-primary: #ffffff;
-  --color-selection: rgba(255, 133, 119, 0.35);
+[data-appearance="dark"] {
+  color-scheme: dark;
+  --mac-desktop-bg: #050816;
+  --mac-menubar-bg: rgba(7, 11, 24, 0.72);
+  --mac-menubar-border: rgba(255, 255, 255, 0.09);
+  --mac-dock-bg: rgba(12, 17, 38, 0.68);
+  --mac-dock-border: rgba(255, 255, 255, 0.16);
+  --mac-dock-highlight: rgba(255, 255, 255, 0.26);
+  --mac-dock-dot: #ffffff;
+  --mac-dock-dot-muted: rgba(255, 255, 255, 0.5);
+  --mac-window-bg: rgba(12, 17, 35, 0.92);
+  --mac-window-bg-inactive: rgba(10, 15, 31, 0.86);
+  --mac-window-border: rgba(255, 255, 255, 0.18);
+  --mac-window-border-inactive: rgba(255, 255, 255, 0.11);
+  --mac-titlebar-bg: rgba(255, 255, 255, 0.04);
+  --mac-titlebar-border: rgba(255, 255, 255, 0.08);
+  --mac-card-bg: rgba(17, 23, 45, 0.88);
+  --mac-card-hover-bg: rgba(23, 31, 60, 0.95);
+  --mac-card-border: rgba(255, 255, 255, 0.11);
+  --mac-surface-subtle: rgba(255, 255, 255, 0.05);
+  --mac-surface-hover: rgba(255, 255, 255, 0.1);
+  --mac-sidebar-bg: rgba(9, 13, 29, 0.72);
+  --mac-input-bg: rgba(255, 255, 255, 0.06);
+  --mac-input-border: rgba(255, 255, 255, 0.14);
+  --mac-text-primary: #f8fafc;
+  --mac-text-secondary: #cbd5e1;
+  --mac-text-muted: #94a3b8;
+  --mac-tooltip-bg: rgba(11, 16, 36, 0.96);
+  --mac-tooltip-text: #f8fafc;
+  --mac-scrollbar: rgba(255, 255, 255, 0.22);
+  --mac-shadow-window: 0 32px 85px rgba(2, 4, 16, 0.82);
+  --mac-shadow-card: 0 8px 24px rgba(3, 6, 18, 0.35);
+
+  --mac-accent-indigo: #a5b4fc;
+  --mac-accent-indigo-bg: rgba(99, 102, 241, 0.16);
+  --mac-accent-indigo-border: rgba(129, 140, 248, 0.32);
+
+  --mac-accent-violet: #d8b4fe;
+  --mac-accent-violet-bg: rgba(139, 92, 246, 0.16);
+  --mac-accent-violet-border: rgba(167, 139, 250, 0.32);
+
+  --mac-accent-sky: #7dd3fc;
+  --mac-accent-sky-bg: rgba(14, 165, 233, 0.16);
+  --mac-accent-sky-border: rgba(56, 189, 248, 0.32);
+
+  --mac-accent-emerald: #6ee7b7;
+  --mac-accent-emerald-bg: rgba(16, 185, 129, 0.16);
+  --mac-accent-emerald-border: rgba(52, 211, 153, 0.32);
+
+  --mac-accent-coral: #ff9486;
+  --mac-accent-coral-bg: rgba(244, 63, 94, 0.16);
+  --mac-accent-coral-border: rgba(255, 133, 119, 0.34);
+
+  --mac-selection: rgba(129, 140, 248, 0.38);
+}
+
+[data-appearance="light"] {
+  color-scheme: light;
+  --mac-desktop-bg: #e7ecf6;
+  --mac-menubar-bg: rgba(248, 250, 255, 0.78);
+  --mac-menubar-border: rgba(15, 23, 42, 0.1);
+  --mac-dock-bg: rgba(255, 255, 255, 0.72);
+  --mac-dock-border: rgba(15, 23, 42, 0.14);
+  --mac-dock-highlight: rgba(255, 255, 255, 0.92);
+  --mac-dock-dot: #1e293b;
+  --mac-dock-dot-muted: rgba(30, 41, 59, 0.45);
+  --mac-window-bg: rgba(250, 252, 255, 0.94);
+  --mac-window-bg-inactive: rgba(242, 246, 252, 0.89);
+  --mac-window-border: rgba(15, 23, 42, 0.14);
+  --mac-window-border-inactive: rgba(15, 23, 42, 0.09);
+  --mac-titlebar-bg: rgba(15, 23, 42, 0.035);
+  --mac-titlebar-border: rgba(15, 23, 42, 0.08);
+  --mac-card-bg: rgba(255, 255, 255, 0.92);
+  --mac-card-hover-bg: #ffffff;
+  --mac-card-border: rgba(15, 23, 42, 0.11);
+  --mac-surface-subtle: rgba(15, 23, 42, 0.045);
+  --mac-surface-hover: rgba(15, 23, 42, 0.085);
+  --mac-sidebar-bg: rgba(236, 241, 250, 0.88);
+  --mac-input-bg: #ffffff;
+  --mac-input-border: rgba(15, 23, 42, 0.16);
+  --mac-text-primary: #0f172a;
+  --mac-text-secondary: #334155;
+  --mac-text-muted: #64748b;
+  --mac-tooltip-bg: rgba(15, 23, 42, 0.94);
+  --mac-tooltip-text: #f8fafc;
+  --mac-scrollbar: rgba(15, 23, 42, 0.22);
+  --mac-shadow-window: 0 28px 72px rgba(15, 23, 42, 0.2);
+  --mac-shadow-card: 0 6px 20px rgba(15, 23, 42, 0.07);
+
+  --mac-accent-indigo: #4338ca;
+  --mac-accent-indigo-bg: rgba(99, 102, 241, 0.12);
+  --mac-accent-indigo-border: rgba(99, 102, 241, 0.28);
+
+  --mac-accent-violet: #6d28d9;
+  --mac-accent-violet-bg: rgba(139, 92, 246, 0.12);
+  --mac-accent-violet-border: rgba(139, 92, 246, 0.28);
+
+  --mac-accent-sky: #0369a1;
+  --mac-accent-sky-bg: rgba(14, 165, 233, 0.12);
+  --mac-accent-sky-border: rgba(14, 165, 233, 0.28);
+
+  --mac-accent-emerald: #047857;
+  --mac-accent-emerald-bg: rgba(16, 185, 129, 0.12);
+  --mac-accent-emerald-border: rgba(16, 185, 129, 0.28);
+
+  --mac-accent-coral: #be123c;
+  --mac-accent-coral-bg: rgba(244, 63, 94, 0.1);
+  --mac-accent-coral-border: rgba(244, 63, 94, 0.26);
+
+  --mac-selection: rgba(99, 102, 241, 0.24);
 }
 
 * {
@@ -24,19 +129,29 @@ body,
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background-color: #050816;
-  color: #ffffff;
+  background-color: var(--mac-desktop-bg);
+  color: var(--mac-text-primary);
 }
 
 ::selection {
-  background-color: var(--color-selection);
-  color: #ffffff;
+  background-color: var(--mac-selection);
+  color: var(--mac-text-primary);
 }
 
-/* Subtle macOS-style window scrollbar */
+.mac-card-surface {
+  background-color: var(--mac-card-bg);
+  border-color: var(--mac-card-border);
+  box-shadow: var(--mac-shadow-card);
+}
+
+.mac-card-interactive:hover {
+  background-color: var(--mac-card-hover-bg);
+  border-color: var(--mac-accent-indigo-border);
+}
+
 .custom-window-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  scrollbar-color: var(--mac-scrollbar) transparent;
 }
 
 .custom-window-scroll::-webkit-scrollbar {
@@ -48,10 +163,6 @@ body,
 }
 
 .custom-window-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--mac-scrollbar);
   border-radius: 9999px;
-}
-
-.custom-window-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.35);
 }

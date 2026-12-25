@@ -112,21 +112,30 @@ const DesktopWindow = ({
         animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
         exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
         transition={MOTION.window}
-        style={{ zIndex }}
-        className="fixed top-10 bottom-[78px] left-2.5 right-2.5 flex flex-col rounded-2xl overflow-hidden
-          bg-[#0c1123]/94 backdrop-blur-2xl border border-white/15
-          shadow-[0_24px_60px_rgba(2,5,18,0.85)]"
+        style={{
+          zIndex,
+          backgroundColor: "var(--mac-window-bg)",
+          borderColor: "var(--mac-window-border)",
+          boxShadow: "var(--mac-shadow-window)",
+        }}
+        className="fixed top-10 bottom-[78px] left-2.5 right-2.5 flex flex-col rounded-2xl overflow-hidden backdrop-blur-2xl border transition-colors duration-200"
       >
-        <div className="flex items-center justify-between px-4 py-3 bg-white/[0.04] border-b border-white/10 shrink-0">
-          <h2 className="text-sm font-semibold text-white/95 truncate pr-3">
+        <div
+          className="flex items-center justify-between px-4 py-3 border-b shrink-0"
+          style={{
+            backgroundColor: "var(--mac-titlebar-bg)",
+            borderColor: "var(--mac-titlebar-border)",
+          }}
+        >
+          <h2 className="text-sm font-semibold text-[var(--mac-text-primary)] truncate pr-3">
             {title}
           </h2>
           <button
             type="button"
             onClick={() => onClose(id)}
             aria-label={`Close ${title}`}
-            className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/85
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+            className="w-7 h-7 rounded-full bg-[var(--mac-surface-subtle)] hover:bg-[var(--mac-surface-hover)] flex items-center justify-center text-[var(--mac-text-primary)]
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
           >
             <FiX size={15} />
           </button>
@@ -183,13 +192,17 @@ const DesktopWindow = ({
         position: "fixed",
         top: 0,
         left: 0,
+        backgroundColor: isFocused
+          ? "var(--mac-window-bg)"
+          : "var(--mac-window-bg-inactive)",
+        borderColor: isFocused
+          ? "var(--mac-window-border)"
+          : "var(--mac-window-border-inactive)",
+        boxShadow: isFocused
+          ? "var(--mac-shadow-window)"
+          : "0 18px 48px rgba(2,4,16,0.35)",
       }}
-      className={`flex flex-col rounded-2xl overflow-hidden backdrop-blur-2xl transition-shadow duration-200
-        ${
-          isFocused
-            ? "bg-[#0c1123]/92 border border-white/[0.18] shadow-[0_32px_85px_rgba(2,4,16,0.82),0_0_0_1px_rgba(129,140,248,0.08)]"
-            : "bg-[#0a0f1f]/86 border border-white/[0.11] shadow-[0_18px_48px_rgba(2,4,16,0.62)]"
-        }`}
+      className="flex flex-col rounded-2xl overflow-hidden backdrop-blur-2xl border transition-colors duration-200"
     >
       {/* Translucent Title Bar */}
       <div
@@ -198,18 +211,13 @@ const DesktopWindow = ({
           if (e.target.closest("button")) return;
           onToggleMaximize(id);
         }}
-        className={`relative h-11 px-4 flex items-center justify-between shrink-0 select-none
-          bg-white/[0.04] border-b border-white/[0.08]
+        style={{
+          backgroundColor: "var(--mac-titlebar-bg)",
+          borderColor: "var(--mac-titlebar-border)",
+        }}
+        className={`relative h-11 px-4 flex items-center justify-between shrink-0 select-none border-b
           ${!isMaximized && !isTouchDevice ? "cursor-grab active:cursor-grabbing" : "cursor-default"}`}
       >
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-px"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent 5%, rgba(255,255,255,0.28) 50%, transparent 95%)",
-          }}
-        />
-
         {/* macOS Traffic Lights */}
         <div className="group/lights flex items-center gap-2 z-10">
           <button
@@ -219,7 +227,7 @@ const DesktopWindow = ({
             title="Close"
             className="w-3.5 h-3.5 rounded-full bg-[#FF5F57] border border-black/20 flex items-center justify-center
               text-black/75 hover:brightness-110 transition-all cursor-pointer
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
           >
             <FiX
               size={9}
@@ -235,7 +243,7 @@ const DesktopWindow = ({
             title="Minimize"
             className="w-3.5 h-3.5 rounded-full bg-[#FEBC2E] border border-black/20 flex items-center justify-center
               text-black/75 hover:brightness-110 transition-all cursor-pointer
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
           >
             <FiMinus
               size={9}
@@ -251,7 +259,7 @@ const DesktopWindow = ({
             title={isMaximized ? "Restore" : "Maximize"}
             className="w-3.5 h-3.5 rounded-full bg-[#28C840] border border-black/20 flex items-center justify-center
               text-black/75 hover:brightness-110 transition-all cursor-pointer
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
           >
             {isMaximized ? (
               <FiMinimize2
@@ -272,7 +280,7 @@ const DesktopWindow = ({
         {/* Centered Window Title */}
         <h2
           className={`pointer-events-none absolute left-1/2 -translate-x-1/2 text-[13px] font-semibold tracking-tight truncate max-w-[55%]
-            ${isFocused ? "text-white/95" : "text-white/55"}`}
+            ${isFocused ? "text-[var(--mac-text-primary)]" : "text-[var(--mac-text-muted)]"}`}
         >
           {title}
         </h2>

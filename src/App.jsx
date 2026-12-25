@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, MotionConfig, useReducedMotion } from "framer-motion";
-import wallpaperImg from "./assets/macos-wallpaper.jpg";
+import { AnimatePresence, MotionConfig } from "framer-motion";
+import {
+  DEFAULT_WALLPAPER_ID,
+  WALLPAPER_BY_ID,
+} from "./data/wallpapers";
 import MenuBar from "./components/Desktop/MenuBar";
 import Dock from "./components/Desktop/Dock";
 import DesktopWindow from "./components/Desktop/DesktopWindow";
@@ -17,6 +20,64 @@ import Experience from "./components/Experience/Experience";
 import Work from "./components/Work/Work";
 import Education from "./components/Education/Education";
 import Contact from "./components/Contact/Contact";
+import Settings from "./components/Settings/Settings";
+
+const STORAGE_KEYS = {
+  wallpaper: "sp-portfolio-wallpaper",
+  appearance: "sp-portfolio-appearance",
+  magnification: "sp-portfolio-dock-magnification",
+  motion: "sp-portfolio-motion",
+};
+
+const readStoredWallpaper = () => {
+  if (typeof window === "undefined") return DEFAULT_WALLPAPER_ID;
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEYS.wallpaper);
+    const wp = saved ? WALLPAPER_BY_ID[saved] : null;
+    return wp?.available ? wp.id : DEFAULT_WALLPAPER_ID;
+  } catch {
+    return DEFAULT_WALLPAPER_ID;
+  }
+};
+
+const readStoredAppearance = () => {
+  if (typeof window === "undefined") return "dark";
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEYS.appearance);
+    return saved === "light" || saved === "dark" || saved === "system"
+      ? saved
+      : "dark";
+  } catch {
+    return "dark";
+  }
+};
+
+const readStoredMagnification = () => {
+  if (typeof window === "undefined") return true;
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEYS.magnification);
+    return saved === "false" ? false : true;
+  } catch {
+    return true;
+  }
+};
+
+const readInitialMotion = () => {
+  if (typeof window === "undefined") {
+    return { mode: "full", hasExplicit: false };
+  }
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEYS.motion);
+    if (saved === "full" || saved === "reduced") {
+      return { mode: saved, hasExplicit: true };
+    }
+  } catch {
+    // ignore storage access issues
+  }
+  const osReduced =
+    window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches || false;
+  return { mode: osReduced ? "reduced" : "full", hasExplicit: false };
+};
 
 const buildInitialWindows = (initialId, vw, vh) => {
   const state = {};
@@ -35,8 +96,6 @@ const buildInitialWindows = (initialId, vw, vh) => {
 };
 
 const App = () => {
-  const reducedMotion = Boolean(useReducedMotion());
-
   const [viewport, setViewport] = useState(() => ({
     width: typeof window !== "undefined" ? window.innerWidth : 1440,
     height: typeof window !== "undefined" ? window.innerHeight : 900,
@@ -49,6 +108,35 @@ const App = () => {
       "ontouchstart" in window
     );
   });
+
+  // Wallpaper state
+  const [wallpaperId, setWallpaperId] = useState(readStoredWallpaper);
+  const [wallpaperLoading, setWallpaperLoading] = useState(false);
+  const [wallpaperError, setWallpaperError] = useState(null);
+  const wallpaperReqRef = useRef(0);
+
+  // Appearance state (light | dark | system)
+  const [appearanceMode, setAppearanceMode] = useState(readStoredAppearance);
+  const [osDark, setOsDark] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ?? true
+      : true
+  );
+
+  // Dock magnification & Motion preferences
+  const [dockMagnification, setDockMagnification] = useState(
+    readStoredMagnification
+  );
+  const initialMotion = useRef(readInitialMotion());
+  const [motionMode, setMotionMode] = useState(initialMotion.current.mode);
+  const [hasExplicitMotion, setHasExplicitMotion] = useState(
+    initialMotion.current.hasExplicit
+  );
+  const [osPrefersReducedMotion, setOsPrefersReducedMotion] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false
+      : false
+  );
 
   const initialTarget =
     typeof window !== "undefined"
@@ -71,6 +159,40 @@ const App = () => {
   const zCounterRef = useRef(25);
 
   const isMobile = viewport.width < 768;
+  const resolvedAppearance =
+    appearanceMode === "system" ? (osDark ? "dark" : "light") : appearanceMode;
+  const effectiveReducedMotion = motionMode === "reduced";
+
+  // Sync data-appearance attribute and persist theme choice
+  useEffect(() => {
+    document.documentElement.setAttribute("data-appearance", resolvedAppearance);
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.appearance, appearanceMode);
+    } catch {
+      // ignore storage issues
+    }
+  }, [appearanceMode, resolvedAppearance]);
+
+  // Watch OS color scheme & OS reduced-motion preferences
+  useEffect(() => {
+    const darkQuery = window.matchMedia?.("(prefers-color-scheme: dark)");
+    const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+
+    const onDarkChange = (e) => setOsDark(e.matches);
+    const onMotionChange = (e) => {
+      setOsPrefersReducedMotion(e.matches);
+      if (!hasExplicitMotion) {
+        setMotionMode(e.matches ? "reduced" : "full");
+      }
+    };
+
+    darkQuery?.addEventListener?.("change", onDarkChange);
+    motionQuery?.addEventListener?.("change", onMotionChange);
+    return () => {
+      darkQuery?.removeEventListener?.("change", onDarkChange);
+      motionQuery?.removeEventListener?.("change", onMotionChange);
+    };
+  }, [hasExplicitMotion]);
 
   // Keep viewport & pointer capability updated; adapt window layouts across resizes and breakpoints
   useEffect(() => {
@@ -109,6 +231,7 @@ const App = () => {
         return updated;
       });
     };
+
     const coarseQuery = window.matchMedia?.("(pointer: coarse)");
     const onPointerChange = (e) => setIsTouchDevice(e.matches);
 
@@ -118,6 +241,64 @@ const App = () => {
       window.removeEventListener("resize", onResize);
       coarseQuery?.removeEventListener?.("change", onPointerChange);
     };
+  }, []);
+
+  const handleSelectWallpaper = useCallback((nextId) => {
+    const wp = WALLPAPER_BY_ID[nextId];
+    if (!wp || !wp.available || !wp.fullSrc) {
+      setWallpaperLoading(false);
+      setWallpaperError(
+        `${wp?.label || nextId} is unavailable — asset public/wallpapers/${nextId}.webp has not been generated yet (image generation quota exhausted).`
+      );
+      return;
+    }
+
+    const reqId = ++wallpaperReqRef.current;
+    setWallpaperError(null);
+    setWallpaperLoading(true);
+
+    const img = new Image();
+    img.onload = () => {
+      if (wallpaperReqRef.current !== reqId) return;
+      setWallpaperId(nextId);
+      setWallpaperLoading(false);
+      try {
+        window.localStorage.setItem(STORAGE_KEYS.wallpaper, nextId);
+      } catch {
+        // ignore storage errors
+      }
+    };
+    img.onerror = () => {
+      if (wallpaperReqRef.current !== reqId) return;
+      setWallpaperLoading(false);
+      setWallpaperError(
+        `Failed to load ${wp.label} (${wp.fullSrc}). Please try again or restore default.`
+      );
+    };
+    img.src = wp.fullSrc;
+  }, []);
+
+  const handleRestoreDefaultWallpaper = useCallback(() => {
+    handleSelectWallpaper(DEFAULT_WALLPAPER_ID);
+  }, [handleSelectWallpaper]);
+
+  const handleToggleDockMagnification = useCallback((enabled) => {
+    setDockMagnification(enabled);
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.magnification, String(enabled));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const handleChangeMotionMode = useCallback((mode) => {
+    setMotionMode(mode);
+    setHasExplicitMotion(true);
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.motion, mode);
+    } catch {
+      // ignore storage errors
+    }
   }, []);
 
   const pushHash = useCallback((targetHash) => {
@@ -136,7 +317,6 @@ const App = () => {
 
       setWindows((prev) => {
         const next = { ...prev };
-        // On mobile, show one readable full-width panel at a time
         if (window.innerWidth < 768) {
           Object.keys(next).forEach((key) => {
             if (key !== sectionId && next[key].isOpen) {
@@ -303,7 +483,7 @@ const App = () => {
     };
   }, [openOrFocusSection]);
 
-  // Escape closes the currently focused window (after any open sub-modal/detail capture)
+  // Escape closes the currently focused window
   useEffect(() => {
     const onKeyDown = (e) => {
       if (
@@ -318,6 +498,11 @@ const App = () => {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [activeId, windows, closeWindow]);
+
+  const activeWallpaper =
+    WALLPAPER_BY_ID[wallpaperId]?.available
+      ? WALLPAPER_BY_ID[wallpaperId]
+      : WALLPAPER_BY_ID[DEFAULT_WALLPAPER_ID];
 
   const renderSectionContent = (sectionId) => {
     switch (sectionId) {
@@ -340,20 +525,46 @@ const App = () => {
         return <Education />;
       case "contact":
         return <Contact />;
+      case "settings":
+        return (
+          <Settings
+            wallpaperId={wallpaperId}
+            wallpaperLoading={wallpaperLoading}
+            wallpaperError={wallpaperError}
+            onSelectWallpaper={handleSelectWallpaper}
+            onRestoreDefaultWallpaper={handleRestoreDefaultWallpaper}
+            appearanceMode={appearanceMode}
+            resolvedAppearance={resolvedAppearance}
+            onChangeAppearance={setAppearanceMode}
+            dockMagnification={dockMagnification}
+            onToggleDockMagnification={handleToggleDockMagnification}
+            motionMode={motionMode}
+            osPrefersReducedMotion={osPrefersReducedMotion}
+            onChangeMotionMode={handleChangeMotionMode}
+            isTouchDevice={isTouchDevice}
+          />
+        );
       default:
         return null;
     }
   };
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="relative w-screen h-screen overflow-hidden bg-[#050816] text-white select-text">
+    <MotionConfig reducedMotion={effectiveReducedMotion ? "always" : "user"}>
+      <div
+        className="relative w-screen h-screen overflow-hidden select-text transition-colors duration-200"
+        style={{
+          backgroundColor: "var(--mac-desktop-bg)",
+          color: "var(--mac-text-primary)",
+        }}
+      >
         {/* Full-Screen Cover Desktop Wallpaper */}
         <img
-          src={wallpaperImg}
+          src={activeWallpaper.fullSrc}
           alt=""
           aria-hidden="true"
-          className="fixed inset-0 w-full h-full object-cover object-center pointer-events-none select-none z-0"
+          className="fixed inset-0 w-full h-full object-cover pointer-events-none select-none z-0 transition-opacity duration-300"
+          style={{ objectPosition: activeWallpaper.focalPosition }}
         />
 
         {/* Slim macOS-Style Top System Menu Bar */}
@@ -378,7 +589,7 @@ const App = () => {
                   isFocused={activeId === section.id}
                   isMobile={isMobile}
                   isTouchDevice={isTouchDevice}
-                  reducedMotion={reducedMotion}
+                  reducedMotion={effectiveReducedMotion}
                   viewport={viewport}
                   onFocus={focusWindow}
                   onClose={closeWindow}
@@ -399,7 +610,8 @@ const App = () => {
           activeId={activeId}
           isMobile={isMobile}
           isTouchDevice={isTouchDevice}
-          reducedMotion={reducedMotion}
+          reducedMotion={effectiveReducedMotion}
+          dockMagnification={dockMagnification}
           onSelectSection={(id, rect) => openOrFocusSection(id, rect)}
         />
       </div>

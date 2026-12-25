@@ -30,7 +30,7 @@ const Education = () => {
         <div className="space-y-5">
           {education.map((edu, index) => {
             const tone = index === 0 ? "indigo" : "violet";
-            const toneCls = TONE_STYLES[tone];
+            const toneStyle = TONE_STYLES[tone];
 
             return (
               <motion.div
@@ -51,15 +51,18 @@ const Education = () => {
                     }
                     tone={tone}
                     size="md"
-                    className="shadow-[0_0_0_4px_rgba(12,17,36,0.92)]"
+                    className="ring-4 ring-[var(--mac-window-bg)]"
                   />
                 </div>
 
-                <Card className={`p-5 sm:p-6 ${toneCls.accentBorder}`}>
+                <Card
+                  className="p-5 sm:p-6"
+                  style={{ borderColor: toneStyle.borderColor }}
+                >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div className="flex items-start gap-3.5 min-w-0">
                       {edu.img && (
-                        <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-white/20 bg-white/95">
+                        <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-[var(--mac-card-border)] bg-white/95">
                           <img
                             src={edu.img}
                             alt={edu.school}
@@ -69,17 +72,18 @@ const Education = () => {
                       )}
 
                       <div className="min-w-0">
-                        <h3 className="text-base sm:text-lg font-bold leading-snug text-white">
+                        <h3 className="text-base sm:text-lg font-bold leading-snug text-[var(--mac-text-primary)]">
                           {edu.degree}
                         </h3>
-                        <p className="text-sm font-semibold text-[#FF8577] mt-0.5">
+                        <p className="text-sm font-semibold text-[var(--mac-accent-coral)] mt-0.5">
                           {edu.school}
                         </p>
                       </div>
                     </div>
 
                     <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase border w-fit shrink-0 ${toneCls.badge}`}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase border w-fit shrink-0"
+                      style={toneStyle}
                     >
                       <FiCalendar size={11} />
                       <span>{edu.date}</span>

@@ -26,7 +26,7 @@ export default function Example() {
               delay: Math.min(index * 0.04, 0.2),
             }}
           >
-            <Card className="group h-full overflow-hidden flex flex-col hover:border-indigo-400/45 hover:bg-[#151d38]/92">
+            <Card className="group h-full overflow-hidden flex flex-col mac-card-interactive">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0a0f22] shrink-0">
                 <img
                   src={item.image}
@@ -44,17 +44,21 @@ export default function Example() {
                   }}
                 />
                 <span
-                  className={`absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider border backdrop-blur-md ${TONE_STYLES.coral.badge}`}
+                  className="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider border backdrop-blur-md"
+                  style={{
+                    ...TONE_STYLES.coral,
+                    backgroundColor: "var(--mac-card-bg)",
+                  }}
                 >
                   #{String(index + 1).padStart(2, "0")}
                 </span>
               </div>
 
               <div className="p-4 sm:p-5 flex-1 flex flex-col">
-                <h3 className="text-sm sm:text-base font-bold text-white leading-snug mb-1.5">
+                <h3 className="text-sm sm:text-base font-bold text-[var(--mac-text-primary)] leading-snug mb-1.5">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300/85 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[var(--mac-text-secondary)] leading-relaxed">
                   {item.description}
                 </p>
               </div>
