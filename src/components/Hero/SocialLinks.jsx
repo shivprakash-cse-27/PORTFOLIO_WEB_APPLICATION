@@ -7,31 +7,31 @@ const socials = [
     name: "GitHub",
     href: "https://github.com/shivprakash-cse-27",
     icon: FaGithub,
-    size: 24,
+    size: 19,
   },
   {
     name: "LinkedIn",
     href: "https://www.linkedin.com/in/shiv-prakash-984914324",
     icon: FaLinkedinIn,
-    size: 22,
+    size: 18,
   },
   {
     name: "YouTube",
     href: "https://www.youtube.com/@shivprakash-cse",
     icon: FaYoutube,
-    size: 24,
+    size: 19,
   },
   {
     name: "X (Twitter)",
     href: "https://x.com/ShivPrakash_Dev",
     icon: FaTwitter,
-    size: 22,
+    size: 18,
   },
 ];
 
 const SocialLinks = () => {
   return (
-    <div className="flex items-center gap-[25px]">
+    <div className="flex items-center gap-3">
       {socials.map((social) => {
         const Icon = social.icon;
         return (
@@ -43,8 +43,11 @@ const SocialLinks = () => {
             title={social.name}
             aria-label={social.name}
             whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.95 }}
-            className="social-square-btn"
+            whileTap={{ scale: 0.94 }}
+            className="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/15 text-white/85
+              hover:text-[#FF8577] hover:border-[#FF8577]/55 hover:bg-white/[0.11]
+              flex items-center justify-center transition-all duration-200
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8577]"
           >
             <Icon size={social.size} />
           </motion.a>

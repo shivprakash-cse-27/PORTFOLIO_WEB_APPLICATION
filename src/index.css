@@ -1,66 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
-@import "./styles/hero.css";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* =========================================================
-   🎬 CINEMATIC RED DESIGN TOKENS (Sole Active Theme)
-   ========================================================= */
 :root,
 [data-theme="cinematic-red"],
 [data-theme="dark"] {
-  --color-background:       #050505;
-  --color-surface:          rgba(15, 10, 12, 0.75);
-  --color-surface-alt:      rgba(255, 255, 255, 0.04);
-  --color-text-primary:     #ffffff;
-  --color-text-secondary:   #b8b8b8;
-  --color-text-muted:       #8a8a8a;
-  --color-text-inverse:     #050414;
-  --color-primary:          #ff0033;
-  --color-primary-hover:    #ff1028;
-  --color-primary-light:    rgba(255, 0, 51, 0.16);
-  --color-border:           rgba(255, 255, 255, 0.12);
-  --color-border-soft:      rgba(255, 255, 255, 0.06);
-  --color-glass-bg:         rgba(15, 10, 12, 0.85);
-  --gradient-hero-from:     #ff0033;
-  --gradient-hero-to:       #8b0015;
-  --color-selection:        rgba(255, 0, 51, 0.4);
-  --shadow-card:            0 16px 40px rgba(0, 0, 0, 0.75), 0 0 20px rgba(255, 0, 51, 0.15);
-  --shadow-inset:           inset 0 1px 1px rgba(255, 255, 255, 0.08);
-  --shadow-button:          0 0 25px rgba(255, 16, 40, 0.6), 0 4px 15px rgba(0, 0, 0, 0.5);
-  --shadow-button-pressed:  inset 0 2px 6px rgba(0, 0, 0, 0.5);
-  --color-success:          #22c55e;
-  --color-warning:          #f59e0b;
-  --color-error:            #ef4444;
-  --color-info:             #0ea5e9;
-  --color-grid-line:        #5151512d;
-  --color-grid-line-2:      #4f4f4f2e;
+  --color-background: #050816;
+  --color-text-primary: #ffffff;
+  --color-selection: rgba(255, 133, 119, 0.35);
 }
 
-/* =========================================================
-   🌐 Global Resets
-   ========================================================= */
 * {
-  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
-  letter-spacing: -0.012em;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
-  letter-spacing: -0.025em;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: var(--color-background, #050505);
-  color: var(--color-text-primary, #ffffff);
-  min-height: 100vh;
-  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #050816;
+  color: #ffffff;
 }
 
 ::selection {
@@ -68,310 +33,25 @@ body {
   color: #ffffff;
 }
 
-/* =========================================================
-   🃏 Card & Surface Styles (High-Gloss Cinematic Finish)
-   ========================================================= */
-.card-surface {
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  background: linear-gradient(180deg, rgba(28, 16, 22, 0.82) 0%, rgba(12, 8, 12, 0.92) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-top: 1.5px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.25),
-    0 16px 40px rgba(0, 0, 0, 0.8),
-    0 0 20px rgba(255, 0, 51, 0.1);
-  border-radius: 1.5rem;
-  transition: all 0.35s ease;
+/* Subtle macOS-style window scrollbar */
+.custom-window-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
 }
 
-.card-surface:hover {
-  border-color: rgba(255, 0, 51, 0.7) !important;
-  border-top-color: rgba(255, 255, 255, 0.5) !important;
-  box-shadow: 
-    inset 0 1px 2px rgba(255, 255, 255, 0.35),
-    0 20px 50px rgba(0, 0, 0, 0.9), 
-    0 0 35px rgba(255, 0, 51, 0.35) !important;
+.custom-window-scroll::-webkit-scrollbar {
+  width: 6px;
 }
 
-.btn-neumorphic {
-  background: var(--color-surface);
-  border-radius: 12px;
-  box-shadow: var(--shadow-button);
-  transition: all 0.2s ease;
+.custom-window-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-.btn-neumorphic:active {
-  box-shadow: var(--shadow-button-pressed);
-  transform: scale(0.98);
+.custom-window-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
 }
 
-.input-neumorphic {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  box-shadow: var(--shadow-inset);
-  padding: 0.75rem 1rem;
-  outline: none;
-  color: var(--color-text-primary);
-}
-
-/* =========================================================
-   🛠️ Clip-path Utilities
-   ========================================================= */
-@layer utilities {
-  .clip-path-custom {
-    clip-path: polygon(0 0, 100% 0, 100% 98%, 75% 95%, 0 100%);
-  }
-  .clip-path-custom-2 {
-    clip-path: polygon(0 0, 100% 0, 100% 98%, 25% 95%, 0 100%);
-  }
-  .clip-path-custom-3 {
-    clip-path: polygon(0 0, 100% 0, 100% 98%, 75% 96%, 0 100%);
-  }
-}
-
-/* =========================================================
-   ✨ MOTION & ANIMATION UTILITIES
-   ========================================================= */
-
-/* Gradient shimmer text animation */
-@keyframes gradientShift {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.gradient-text-animated {
-  background: linear-gradient(
-    270deg,
-    var(--gradient-hero-from),
-    var(--gradient-hero-to),
-    var(--color-primary),
-    var(--gradient-hero-from)
-  );
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradientShift 5s ease infinite;
-}
-
-/* Floating animation */
-@keyframes floatBob {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-12px); }
-}
-
-.float-animation {
-  animation: floatBob 4s ease-in-out infinite;
-}
-
-/* Pulsing glow ring */
-@keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 0, 51, 0.4); }
-  50%       { box-shadow: 0 0 0 16px rgba(255, 0, 51, 0); }
-}
-
-.glow-pulse {
-  animation: glowPulse 2.5s ease-in-out infinite;
-}
-
-/* Timeline dot pulse */
-@keyframes timelinePing {
-  0%        { transform: scale(1); opacity: 0.8; }
-  70%, 100% { transform: scale(2.2); opacity: 0; }
-}
-
-.timeline-dot-ping::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--color-primary);
-  animation: timelinePing 1.8s ease-out infinite;
-}
-
-/* Skill badge hover */
-.skill-badge {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-.skill-badge::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(255,255,255,0) 0%,
-    rgba(255,255,255,0.08) 50%,
-    rgba(255,255,255,0) 100%
-  );
-  transform: translateX(-100%);
-  transition: transform 0.5s ease;
-}
-.skill-badge:hover::after {
-  transform: translateX(100%);
-}
-.skill-badge:hover {
-  transform: translateY(-2px) scale(1.04);
-  border-color: #FF0033 !important;
-  box-shadow: 0 4px 20px rgba(255, 0, 51, 0.25);
-}
-
-/* Card hover glow */
-.card-hover-glow {
-  transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.3s ease;
-}
-.card-hover-glow:hover {
-  box-shadow: 0 8px 40px rgba(255, 0, 51, 0.2), var(--shadow-card);
-  border-color: #FF0033 !important;
-  transform: translateY(-4px);
-}
-
-/* =========================================================
-   🔴 Cinematic Red Custom Neon Elements & Keyframes
-   ========================================================= */
-@keyframes redOrbitPulse {
-  0%, 100% {
-    transform: rotate(-18deg) scale(1);
-    filter: drop-shadow(0 0 16px rgba(255, 30, 66, 0.8)) drop-shadow(0 0 35px rgba(255, 30, 66, 0.4));
-  }
-  50% {
-    transform: rotate(-15deg) scale(1.02);
-    filter: drop-shadow(0 0 24px rgba(255, 30, 66, 0.95)) drop-shadow(0 0 50px rgba(255, 30, 66, 0.6));
-  }
-}
-
-.cinematic-orbit-ring {
-  animation: redOrbitPulse 4s ease-in-out infinite;
-}
-
-@keyframes planetGlowPulse {
-  0%, 100% {
-    opacity: 0.9;
-    filter: drop-shadow(0 -10px 40px rgba(255, 30, 66, 0.5));
-  }
-  50% {
-    opacity: 1;
-    filter: drop-shadow(0 -15px 60px rgba(255, 30, 66, 0.75));
-  }
-}
-
-.planet-arc-glow {
-  animation: planetGlowPulse 5s ease-in-out infinite;
-}
-
-/* Red matrix grid dots */
-.red-matrix-dots {
-  background-image: radial-gradient(rgba(255, 30, 66, 0.45) 1.2px, transparent 1.2px);
-  background-size: 14px 14px;
-}
-
-/* Red brush underline */
-.red-brush-underline {
-  position: relative;
-  display: inline-block;
-}
-.red-brush-underline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  width: 100%;
-  height: 7px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2,7 C45,2 110,10 198,4 C160,11 60,10 2,7 Z' fill='%23ff0033'/%3E%3C/svg%3E") no-repeat center bottom;
-  background-size: 100% 100%;
-  filter: drop-shadow(0 0 8px #ff0033);
-}
-
-/* Glassmorphism Navigation Bar Pill (Reflective High-Gloss Liquid Finish) */
-.nav-glass-pill {
-  background: linear-gradient(180deg, rgba(34, 18, 24, 0.88) 0%, rgba(14, 8, 12, 0.94) 100%);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-top: 1.5px solid rgba(255, 255, 255, 0.4);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 
-    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -1px 2px 0 rgba(0, 0, 0, 0.5),
-    0 20px 50px rgba(0, 0, 0, 0.9),
-    0 0 35px rgba(255, 0, 51, 0.25);
-}
-
-/* High-Gloss Crimson Active Pill */
-.glossy-red-active {
-  background: linear-gradient(180deg, #FF2E4F 0%, #D80020 48%, #9E0016 100%);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-top: 1.5px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 
-    inset 0 1px 2px rgba(255, 255, 255, 0.7),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.45),
-    0 0 25px rgba(255, 0, 51, 0.85),
-    0 4px 15px rgba(0, 0, 0, 0.5);
-}
-
-/* High-Gloss Crimson Outlined Button (Let's Talk) */
-.glossy-red-outline {
-  background: linear-gradient(180deg, rgba(255, 0, 51, 0.18) 0%, rgba(139, 0, 21, 0.38) 100%);
-  border: 1.5px solid rgba(255, 0, 51, 0.8);
-  border-top: 1.5px solid rgba(255, 255, 255, 0.5);
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.35),
-    0 0 20px rgba(255, 0, 51, 0.45),
-    0 4px 12px rgba(0, 0, 0, 0.5);
-  transition: all 0.3s ease;
-}
-.glossy-red-outline:hover {
-  background: linear-gradient(180deg, #FF2E4F 0%, #D80020 100%);
-  border-color: #FF0033;
-  box-shadow: 
-    inset 0 1px 2px rgba(255, 255, 255, 0.7),
-    0 0 30px rgba(255, 0, 51, 0.9),
-    0 4px 15px rgba(0, 0, 0, 0.6);
-}
-
-/* High-Gloss Crimson Solid Button */
-.glossy-red-btn {
-  background: linear-gradient(180deg, #FF2E4F 0%, #C8001C 50%, #9E0016 100%);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-top: 1.5px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 
-    inset 0 1px 2px rgba(255, 255, 255, 0.7),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.45),
-    0 0 28px rgba(255, 0, 51, 0.75),
-    0 4px 18px rgba(0, 0, 0, 0.5);
-}
-
-/* High-Gloss Dark Glass Button / Surface */
-.glossy-dark-btn {
-  background: linear-gradient(180deg, rgba(34, 20, 26, 0.85) 0%, rgba(14, 8, 12, 0.92) 100%);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-top: 1.5px solid rgba(255, 255, 255, 0.38);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 
-    inset 0 1px 1px rgba(255, 255, 255, 0.3),
-    0 8px 24px rgba(0, 0, 0, 0.7),
-    0 0 20px rgba(255, 0, 51, 0.12);
-}
-
-/* Diagonal Red Laser Rays */
-.diagonal-laser-ray {
-  position: absolute;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 0, 51, 0.55) 50%, transparent 100%);
-  filter: blur(1.5px) drop-shadow(0 0 10px #ff0033);
-  transform: rotate(-35deg);
-}
-
-.diagonal-laser-ray-thin {
-  position: absolute;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 0, 51, 0.8) 50%, transparent 100%);
-  filter: drop-shadow(0 0 6px #ff1028);
-  transform: rotate(-35deg);
+.custom-window-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.35);
 }
