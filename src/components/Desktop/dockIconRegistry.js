@@ -4,55 +4,55 @@ export const DOCK_ICON_META = {
     label: "Welcome",
     ariaLabel: "Open Welcome",
     silhouette:
-      "Obsidian glass squircle with chromatic liquid-ribbon corners and frosted silver 3D house motif",
+      "Clear liquid-glass squircle with chromatic ribbon corners and frosted pastel 3D house motif",
   },
   about: {
     id: "about",
     label: "About Me",
     ariaLabel: "Open About Me",
     silhouette:
-      "Obsidian glass squircle with chromatic liquid-ribbon corners and frosted silver ringed profile motif",
+      "Clear liquid-glass squircle with chromatic ribbon corners and frosted pastel ringed profile motif",
   },
   skills: {
     id: "skills",
     label: "Skills",
     ariaLabel: "Open Skills",
     silhouette:
-      "Obsidian glass squircle with chromatic liquid-ribbon corners and frosted silver lightbulb motif",
+      "Clear liquid-glass squircle with chromatic ribbon corners and frosted pastel lightbulb motif",
   },
   work: {
     id: "work",
     label: "Projects",
     ariaLabel: "Open Projects",
     silhouette:
-      "Obsidian glass squircle with chromatic liquid-ribbon corners and frosted folder with </> emblem",
+      "Clear liquid-glass squircle with chromatic ribbon corners and frosted pastel </> folder motif",
   },
   experience: {
     id: "experience",
     label: "Experience",
     ariaLabel: "Open Experience",
     silhouette:
-      "Obsidian glass squircle with chromatic liquid-ribbon corners and frosted silver briefcase motif",
+      "Clear liquid-glass squircle with chromatic ribbon corners and frosted pastel briefcase motif",
   },
   education: {
     id: "education",
     label: "Education",
     ariaLabel: "Open Education",
     silhouette:
-      "Obsidian glass squircle with chromatic liquid-ribbon corners and frosted silver graduation cap motif",
+      "Clear liquid-glass squircle with chromatic ribbon corners and frosted pastel graduation cap motif",
   },
   contact: {
     id: "contact",
     label: "Contact",
     ariaLabel: "Open Contact",
     silhouette:
-      "Obsidian glass squircle with chromatic liquid-ribbon corners and frosted silver open envelope motif",
+      "Clear liquid-glass squircle with chromatic ribbon corners and frosted pastel envelope motif",
   },
   settings: {
     id: "settings",
     label: "Settings",
     ariaLabel: "Open Settings",
     silhouette:
-      "Obsidian glass squircle with chromatic liquid-ribbon corners and frosted silver dual-gear motif",
+      "Clear liquid-glass squircle with chromatic ribbon corners and frosted iridescent dual-gear motif",
   },
 };
