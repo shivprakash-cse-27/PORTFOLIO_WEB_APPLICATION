@@ -11,12 +11,13 @@ import {
   SETTINGS_SECTION,
   DESKTOP_SECTIONS,
 } from "./desktopConfig";
+import { DOCK_ICON_META } from "./dockIconRegistry";
 import { DockAppIcon } from "./DockIcons";
 import Tooltip from "../ui/Tooltip";
 
-const BASE_SIZE = 46;
-const MAX_SIZE = 66;
-const DISTANCE_LIMIT = 140;
+const BASE_SIZE = 48;
+const MAX_SIZE = 68;
+const DISTANCE_LIMIT = 136;
 
 const DockItem = ({
   section,
@@ -34,6 +35,7 @@ const DockItem = ({
   const ref = useRef(null);
   const [hovered, setHovered] = useState(false);
   const bounceControls = useAnimationControls();
+  const meta = DOCK_ICON_META[section.id] || { label: section.label };
 
   const distance = useTransform(mouseX, (val) => {
     if (!enableMagnification || val === Infinity) return DISTANCE_LIMIT + 1;
@@ -44,8 +46,8 @@ const DockItem = ({
 
   const widthSync = useTransform(
     distance,
-    [-DISTANCE_LIMIT, -72, 0, 72, DISTANCE_LIMIT],
-    [BASE_SIZE, 54, MAX_SIZE, 54, BASE_SIZE]
+    [-DISTANCE_LIMIT, -68, 0, 68, DISTANCE_LIMIT],
+    [BASE_SIZE, 56, MAX_SIZE, 56, BASE_SIZE]
   );
 
   const animatedSize = useSpring(widthSync, {
@@ -72,7 +74,7 @@ const DockItem = ({
 
   return (
     <div className="relative flex flex-col items-center justify-end">
-      <Tooltip show={hovered && !isMobile} label={section.label} />
+      <Tooltip show={hovered && !isMobile} label={meta.label} />
 
       <motion.button
         ref={setRefs}
@@ -83,7 +85,7 @@ const DockItem = ({
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
         onKeyDown={(e) => onKeyNavigate(e, itemIndex)}
-        aria-label={section.label}
+        aria-label={meta.label}
         aria-current={isActive ? "page" : undefined}
         style={
           enableMagnification
@@ -95,36 +97,32 @@ const DockItem = ({
             : { transformOrigin: "bottom center" }
         }
         whileTap={reducedMotion ? undefined : { scale: 0.93 }}
-        className={`relative flex items-center justify-center rounded-[23%] cursor-pointer
+        className={`relative flex items-center justify-center rounded-xl cursor-pointer
           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--mac-desktop-bg)]
           ${
             enableMagnification
               ? "will-change-[width,height]"
               : isMobile
               ? "w-9 h-9"
-              : "w-[46px] h-[46px] transition-transform duration-200 hover:-translate-y-0.5"
+              : "w-12 h-12 transition-transform duration-200 hover:-translate-y-0.5"
           }`}
       >
-        <motion.div
-          animate={bounceControls}
-          className="w-full h-full"
-        >
+        <motion.div animate={bounceControls} className="w-full h-full">
           <DockAppIcon id={section.id} />
         </motion.div>
       </motion.button>
 
-      {/* Active / Open Section Indicator Dot */}
+      {/* Restrained Active / Open Section Indicator Dot */}
       <div className="mt-1 h-1.5 flex items-center justify-center">
         <span
           className="rounded-full transition-all duration-200"
           style={{
-            width: isActive ? "6px" : "4px",
-            height: isActive ? "6px" : "4px",
+            width: isActive ? "5px" : "4px",
+            height: isActive ? "5px" : "4px",
             opacity: isActive || isOpen ? 1 : 0,
             backgroundColor: isActive
               ? "var(--mac-dock-dot)"
               : "var(--mac-dock-dot-muted)",
-            boxShadow: isActive ? "0 1px 2px rgba(0, 0, 0, 0.35)" : "none",
           }}
         />
       </div>
@@ -189,11 +187,11 @@ const Dock = ({
           borderColor: "var(--mac-dock-border)",
           boxShadow: "var(--mac-shadow-dock)",
         }}
-        className={`flex items-end justify-center mac-glass-chrome border transition-colors duration-200
+        className={`flex items-end justify-center mac-glass-chrome border overflow-visible transition-colors duration-200
           ${
             isMobile
-              ? "gap-1.5 px-2 pt-2 pb-1.5 rounded-2xl"
-              : "gap-2.5 px-3.5 pt-2.5 pb-1.5 rounded-[22px] h-[68px]"
+              ? "gap-1.5 px-2.5 pt-2 pb-1.5 rounded-2xl"
+              : "gap-2.5 px-3.5 pt-2.5 pb-1.5 rounded-[22px] h-[72px]"
           }`}
       >
         {PORTFOLIO_SECTIONS.map((section, idx) => {
