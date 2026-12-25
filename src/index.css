@@ -241,3 +241,23 @@ body,
   background-color: var(--mac-scrollbar);
   border-radius: 9999px;
 }
+
+@keyframes macSpinnerFade {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.22;
+  }
+}
+
+.mac-spinner-blade {
+  animation: macSpinnerFade 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mac-spinner-blade {
+    animation: none !important;
+  }
+}

@@ -7,12 +7,16 @@ import {
 import MenuBar from "./components/Desktop/MenuBar";
 import Dock from "./components/Desktop/Dock";
 import DesktopWindow from "./components/Desktop/DesktopWindow";
+import StartupLoader from "./components/Desktop/StartupLoader";
+import { DOCK_ICON_URLS } from "./components/Desktop/dockIconRegistry";
 import {
   DESKTOP_SECTIONS,
   SECTION_BY_ID,
   getInitialWindowLayout,
   resolveHashTarget,
 } from "./components/Desktop/desktopConfig";
+import { preloadStartupAssets } from "./utils/startupPreloader";
+import shivPortrait from "./assets/shiv-portrait.png";
 import Hero from "./components/Hero/Hero";
 import About from "./components/About/About";
 import Skills from "./components/Skills/Skills";
@@ -156,12 +160,89 @@ const App = () => {
   const [selectedProjectSlug, setSelectedProjectSlug] = useState(
     initialTarget.sectionId === "work" ? initialTarget.projectQuery : null
   );
+  const [startupPhase, setStartupPhase] = useState("loading");
+  const [startupWallpaperFallback, setStartupWallpaperFallback] = useState(false);
+  const desktopShellRef = useRef(null);
   const zCounterRef = useRef(25);
+  const initialWallpaperSrcRef = useRef(
+    (WALLPAPER_BY_ID[wallpaperId]?.available
+      ? WALLPAPER_BY_ID[wallpaperId]
+      : WALLPAPER_BY_ID[DEFAULT_WALLPAPER_ID]
+    ).fullSrc
+  );
 
   const isMobile = viewport.width < 768;
+  const isLoaderVisible = startupPhase !== "done";
   const resolvedAppearance =
     appearanceMode === "system" ? (osDark ? "dark" : "light") : appearanceMode;
   const effectiveReducedMotion = motionMode === "reduced";
+
+  // Initial-mount startup asset preloader (wallpaper, portrait, Dock icons, fonts & mount frame)
+  useEffect(() => {
+    let cancelled = false;
+    const defaultSrc = WALLPAPER_BY_ID[DEFAULT_WALLPAPER_ID].fullSrc;
+    const primarySrc = initialWallpaperSrcRef.current;
+
+    preloadStartupAssets({
+      wallpaperSrc: primarySrc,
+      fallbackWallpaperSrc: defaultSrc,
+      portraitSrc: shivPortrait,
+      dockIconUrls: DOCK_ICON_URLS,
+    }).then((result) => {
+      if (cancelled) return;
+      if (result.wallpaperFailed) {
+        setStartupWallpaperFallback(true);
+      } else if (
+        result.resolvedWallpaperSrc &&
+        result.resolvedWallpaperSrc === defaultSrc &&
+        primarySrc !== defaultSrc
+      ) {
+        setWallpaperId(DEFAULT_WALLPAPER_ID);
+        try {
+          window.localStorage.setItem(STORAGE_KEYS.wallpaper, DEFAULT_WALLPAPER_ID);
+        } catch {
+          // ignore storage errors
+        }
+      }
+      setStartupPhase((prev) => (prev === "loading" ? "revealing" : prev));
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Guarantee desktop becomes interactive cleanly even if exit animation callback is skipped
+  useEffect(() => {
+    if (startupPhase !== "revealing") return;
+    const timer = window.setTimeout(() => {
+      setStartupPhase("done");
+    }, effectiveReducedMotion ? 120 : 420);
+    return () => window.clearTimeout(timer);
+  }, [startupPhase, effectiveReducedMotion]);
+
+  // Prevent pointer and keyboard focus interaction with desktop while startup loader is active
+  const syncDesktopInert = useCallback((node, inert) => {
+    if (!node) return;
+    node.inert = inert;
+    if (inert) {
+      node.setAttribute("inert", "");
+    } else {
+      node.removeAttribute("inert");
+    }
+  }, []);
+
+  const setDesktopShellNode = useCallback(
+    (node) => {
+      desktopShellRef.current = node;
+      syncDesktopInert(node, isLoaderVisible);
+    },
+    [isLoaderVisible, syncDesktopInert]
+  );
+
+  useEffect(() => {
+    syncDesktopInert(desktopShellRef.current, isLoaderVisible);
+  }, [isLoaderVisible, syncDesktopInert]);
 
   // Sync data-appearance attribute and persist theme choice
   useEffect(() => {
@@ -260,6 +341,7 @@ const App = () => {
     const img = new Image();
     img.onload = () => {
       if (wallpaperReqRef.current !== reqId) return;
+      setStartupWallpaperFallback(false);
       setWallpaperId(nextId);
       setWallpaperLoading(false);
       try {
@@ -483,9 +565,10 @@ const App = () => {
     };
   }, [openOrFocusSection]);
 
-  // Escape closes the currently focused window
+  // Escape closes the currently focused window (disabled while startup loader covers screen)
   useEffect(() => {
     const onKeyDown = (e) => {
+      if (isLoaderVisible) return;
       if (
         e.key === "Escape" &&
         activeId &&
@@ -497,7 +580,7 @@ const App = () => {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeId, windows, closeWindow]);
+  }, [isLoaderVisible, activeId, windows, closeWindow]);
 
   const activeWallpaper =
     WALLPAPER_BY_ID[wallpaperId]?.available
@@ -558,62 +641,82 @@ const App = () => {
           color: "var(--mac-text-primary)",
         }}
       >
-        {/* Full-Screen Cover Desktop Wallpaper */}
-        <img
-          src={activeWallpaper.fullSrc}
-          alt=""
-          aria-hidden="true"
-          className="fixed inset-0 w-full h-full object-cover pointer-events-none select-none z-0 transition-opacity duration-300"
-          style={{ objectPosition: activeWallpaper.focalPosition }}
-        />
-
-        {/* Slim macOS-Style Top System Menu Bar */}
-        <MenuBar onMonogramClick={() => openOrFocusSection("home")} />
-
-        {/* Desktop Workspace / Open Windows */}
-        <main
-          className="relative w-full h-full z-10"
-          aria-label="Portfolio desktop workspace"
+        {/* Mounted Desktop Shell (inert & hidden from AT while startup overlay is visible) */}
+        <div
+          ref={setDesktopShellNode}
+          aria-hidden={isLoaderVisible}
+          className="relative w-full h-full"
         >
-          <AnimatePresence>
-            {DESKTOP_SECTIONS.map((section) => {
-              const win = windows[section.id];
-              if (!win?.isOpen || win?.isMinimized) return null;
+          {/* Full-Screen Cover Desktop Wallpaper */}
+          {!startupWallpaperFallback && (
+            <img
+              src={activeWallpaper.fullSrc}
+              alt=""
+              aria-hidden="true"
+              onError={() => setStartupWallpaperFallback(true)}
+              className="fixed inset-0 w-full h-full object-cover pointer-events-none select-none z-0 transition-opacity duration-300"
+              style={{ objectPosition: activeWallpaper.focalPosition }}
+            />
+          )}
 
-              return (
-                <DesktopWindow
-                  key={section.id}
-                  id={section.id}
-                  title={section.windowTitle}
-                  windowState={win}
-                  isFocused={activeId === section.id}
-                  isMobile={isMobile}
-                  isTouchDevice={isTouchDevice}
-                  reducedMotion={effectiveReducedMotion}
-                  viewport={viewport}
-                  onFocus={focusWindow}
-                  onClose={closeWindow}
-                  onMinimize={minimizeWindow}
-                  onToggleMaximize={toggleMaximizeWindow}
-                  onMove={moveWindow}
-                >
-                  {renderSectionContent(section.id)}
-                </DesktopWindow>
-              );
-            })}
-          </AnimatePresence>
-        </main>
+          {/* Slim macOS-Style Top System Menu Bar */}
+          <MenuBar onMonogramClick={() => openOrFocusSection("home")} />
 
-        {/* Floating Bottom macOS Dock */}
-        <Dock
-          windows={windows}
-          activeId={activeId}
-          isMobile={isMobile}
-          isTouchDevice={isTouchDevice}
-          reducedMotion={effectiveReducedMotion}
-          dockMagnification={dockMagnification}
-          onSelectSection={(id, rect) => openOrFocusSection(id, rect)}
-        />
+          {/* Desktop Workspace / Open Windows */}
+          <main
+            className="relative w-full h-full z-10"
+            aria-label="Portfolio desktop workspace"
+          >
+            <AnimatePresence>
+              {DESKTOP_SECTIONS.map((section) => {
+                const win = windows[section.id];
+                if (!win?.isOpen || win?.isMinimized) return null;
+
+                return (
+                  <DesktopWindow
+                    key={section.id}
+                    id={section.id}
+                    title={section.windowTitle}
+                    windowState={win}
+                    isFocused={activeId === section.id}
+                    isMobile={isMobile}
+                    isTouchDevice={isTouchDevice}
+                    reducedMotion={effectiveReducedMotion}
+                    viewport={viewport}
+                    onFocus={focusWindow}
+                    onClose={closeWindow}
+                    onMinimize={minimizeWindow}
+                    onToggleMaximize={toggleMaximizeWindow}
+                    onMove={moveWindow}
+                  >
+                    {renderSectionContent(section.id)}
+                  </DesktopWindow>
+                );
+              })}
+            </AnimatePresence>
+          </main>
+
+          {/* Floating Bottom macOS Dock */}
+          <Dock
+            windows={windows}
+            activeId={activeId}
+            isMobile={isMobile}
+            isTouchDevice={isTouchDevice}
+            reducedMotion={effectiveReducedMotion}
+            dockMagnification={dockMagnification}
+            onSelectSection={(id, rect) => openOrFocusSection(id, rect)}
+          />
+        </div>
+
+        {/* macOS-Inspired Startup Loader Overlay */}
+        <AnimatePresence onExitComplete={() => setStartupPhase("done")}>
+          {startupPhase === "loading" && (
+            <StartupLoader
+              key="mac-startup-loader"
+              reducedMotion={effectiveReducedMotion}
+            />
+          )}
+        </AnimatePresence>
       </div>
     </MotionConfig>
   );

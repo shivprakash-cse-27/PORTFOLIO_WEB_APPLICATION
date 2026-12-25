@@ -1,3 +1,25 @@
+import homeIconPng from "../../assets/dock-icons/home.png";
+import aboutIconPng from "../../assets/dock-icons/about.png";
+import skillsIconPng from "../../assets/dock-icons/skills.png";
+import workIconPng from "../../assets/dock-icons/work.png";
+import experienceIconPng from "../../assets/dock-icons/experience.png";
+import educationIconPng from "../../assets/dock-icons/education.png";
+import contactIconPng from "../../assets/dock-icons/contact.png";
+import settingsIconPng from "../../assets/dock-icons/settings.png";
+
+export const DOCK_ICON_ASSETS = {
+  home: homeIconPng,
+  about: aboutIconPng,
+  skills: skillsIconPng,
+  work: workIconPng,
+  experience: experienceIconPng,
+  education: educationIconPng,
+  contact: contactIconPng,
+  settings: settingsIconPng,
+};
+
+export const DOCK_ICON_URLS = Object.values(DOCK_ICON_ASSETS);
+
 export const DOCK_ICON_META = {
   home: {
     id: "home",
