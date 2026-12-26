@@ -9,14 +9,18 @@ import {
 } from "./soundRegistry.js";
 
 const MAX_CONCURRENT_VOICES = 4;
+const STALE_TRIGGER_MS = 240;
 
 class SoundManager {
   constructor() {
     this.prefs = loadSoundPrefs();
     this.ctx = null;
     this.masterGain = null;
+    this.resumePromise = null;
     this.unlocked = false;
     this.preloadedStarted = false;
+    this.rawBytes = new Map();
+    this.rawInFlight = new Map();
     this.buffers = new Map();
     this.inFlight = new Map();
     this.failedUrls = new Set();
@@ -90,7 +94,9 @@ class SoundManager {
     if (!ctx) return false;
 
     if (ctx.state === "suspended") {
-      ctx.resume().catch(() => {});
+      this.resumePromise = ctx.resume().catch(() => {});
+    } else if (!this.resumePromise) {
+      this.resumePromise = Promise.resolve();
     }
 
     this.unlocked = true;
@@ -111,24 +117,51 @@ class SoundManager {
     });
   }
 
+  async _fetchRawBytes(src) {
+    if (!src || this.failedUrls.has(src)) return null;
+    if (this.rawBytes.has(src)) return this.rawBytes.get(src);
+    if (this.rawInFlight.has(src)) return this.rawInFlight.get(src);
+    if (typeof fetch !== "function") return null;
+
+    const req = fetch(src)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.arrayBuffer();
+      })
+      .then((bytes) => {
+        this.rawBytes.set(src, bytes);
+        this.rawInFlight.delete(src);
+        return bytes;
+      })
+      .catch(() => {
+        this.failedUrls.add(src);
+        this.rawInFlight.delete(src);
+        return null;
+      });
+
+    this.rawInFlight.set(src, req);
+    return req;
+  }
+
   async _loadBuffer(src) {
     if (!src || this.failedUrls.has(src)) return null;
     if (this.buffers.has(src)) return this.buffers.get(src);
     if (this.inFlight.has(src)) return this.inFlight.get(src);
 
     const ctx = this._ensureContext();
-    if (!ctx || typeof fetch !== "function") return null;
+    if (!ctx) return null;
 
-    const task = fetch(src)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.arrayBuffer();
+    const task = this._fetchRawBytes(src)
+      .then((bytes) => {
+        if (!bytes) return null;
+        return ctx.decodeAudioData(bytes.slice(0));
       })
-      .then((arrayBuffer) => ctx.decodeAudioData(arrayBuffer))
       .then((audioBuffer) => {
-        this.buffers.set(src, audioBuffer);
+        if (audioBuffer) {
+          this.buffers.set(src, audioBuffer);
+        }
         this.inFlight.delete(src);
-        return audioBuffer;
+        return audioBuffer || null;
       })
       .catch(() => {
         this.failedUrls.add(src);
@@ -269,9 +302,7 @@ class SoundManager {
 
   _playBuffer(entry, buffer) {
     if (!this.ctx || !this.masterGain || !this.canPlay(entry.id)) return false;
-    if (this.ctx.state === "suspended") {
-      this.ctx.resume().catch(() => {});
-    }
+    if (this.ctx.state === "closed") return false;
 
     try {
       this._stopGroupVoices(entry.exclusiveGroup);
@@ -326,7 +357,7 @@ class SoundManager {
 
       env.gain.setValueAtTime(0.0001, now);
       env.gain.exponentialRampToValueAtTime(
-        Math.max(0.02, entry.gain * 0.25),
+        Math.max(0.15, entry.gain * 0.45),
         now + 0.006
       );
       env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
@@ -378,23 +409,32 @@ class SoundManager {
     this.lastPlayedAt.set(eventId, nowMs);
 
     const cachedBuffer = this.buffers.get(entry.src);
-    if (cachedBuffer) {
+    if (cachedBuffer && this.ctx?.state === "running") {
       return this._playBuffer(entry, cachedBuffer);
     }
 
-    // Play ultra-clean WebAudio fallback immediately on first cold trigger while caching WAV buffer
-    const fallbackPlayed = this._playSynthFallback(entry);
-    this._loadBuffer(entry.src)
-      .then((buf) => {
-        if (!buf || fallbackPlayed) return;
-        // Re-check mute/category so delayed load NEVER plays after mute
+    // Ensure hardware resume + WAV buffer decode settle cleanly before playback
+    const resumeTask =
+      this.ctx?.state === "suspended"
+        ? this.ctx.resume().catch(() => {})
+        : this.resumePromise || Promise.resolve();
+    const bufferTask = cachedBuffer
+      ? Promise.resolve(cachedBuffer)
+      : this._loadBuffer(entry.src);
+
+    Promise.all([resumeTask, bufferTask])
+      .then(([, buf]) => {
         if (!this.canPlay(eventId)) return;
         const elapsed =
           (typeof performance !== "undefined"
             ? performance.now()
             : Date.now()) - nowMs;
-        if (elapsed <= 140) {
+        if (elapsed > STALE_TRIGGER_MS) return;
+
+        if (buf) {
           this._playBuffer(entry, buf);
+        } else {
+          this._playSynthFallback(entry);
         }
       })
       .catch(() => {});
