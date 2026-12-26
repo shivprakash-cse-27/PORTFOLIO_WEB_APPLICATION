@@ -682,7 +682,7 @@ const Settings = ({
                             Dock Hover Sound
                           </p>
                           <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[var(--mac-surface-subtle)] text-[var(--mac-text-muted)] border border-[var(--mac-card-border)]">
-                            Off by default
+                            On by default
                           </span>
                         </div>
                         <p className="text-xs text-[var(--mac-text-muted)] mt-0.5">

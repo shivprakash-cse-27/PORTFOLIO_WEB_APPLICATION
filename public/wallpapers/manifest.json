@@ -1,29 +1,16 @@
 {
   "version": 1,
-  "defaultWallpaperId": "aurora-glass",
-  "generatedAt": "2026-12-26T12:56:16.104Z",
+  "defaultWallpaperId": "blue-1-glass-waves",
+  "generatedAt": "2026-12-26T13:36:12.854Z",
   "wallpapers": [
-    {
-      "id": "aurora-glass",
-      "name": "Aurora Glass",
-      "tag": "Default",
-      "description": "Sculptural navy & electric blue glass ribbons",
-      "isDefault": true,
-      "focalPosition": "right center",
-      "fullSrc": "/wallpapers/default/aurora-glass.webp",
-      "thumbSrc": "/wallpapers/default/aurora-glass-thumb.webp",
-      "originalSrc": "/wallpapers/aurora-glass.webp",
-      "fileSize": 46918,
-      "thumbSize": 7808
-    },
     {
       "id": "blue-1-glass-waves",
       "name": "Cobalt Glass Waves",
       "tag": "Blue",
       "description": "Sculpted cobalt liquid glass ribbons",
-      "isDefault": false,
+      "isDefault": true,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/blue-1-glass-waves.webp",
+      "fullSrc": "/wallpapers/original/blue_1_glass_waves.jpg",
       "thumbSrc": "/wallpapers/thumbnails/blue-1-glass-waves.webp",
       "originalSrc": "/wallpapers/original/blue_1_glass_waves.jpg",
       "width": 7680,
@@ -32,7 +19,21 @@
       "optimizedHeight": 1440,
       "fileSize": 3041473,
       "optimizedSize": 76178,
-      "thumbSize": 7888
+      "thumbSize": 7888,
+      "optimizedSrc": "/wallpapers/optimized/blue-1-glass-waves.webp"
+    },
+    {
+      "id": "aurora-glass",
+      "name": "Aurora Glass",
+      "tag": "Studio",
+      "description": "Sculptural navy & electric blue glass ribbons",
+      "isDefault": false,
+      "focalPosition": "right center",
+      "fullSrc": "/wallpapers/default/aurora-glass.webp",
+      "thumbSrc": "/wallpapers/default/aurora-glass-thumb.webp",
+      "originalSrc": "/wallpapers/aurora-glass.webp",
+      "fileSize": 46918,
+      "thumbSize": 7808
     },
     {
       "id": "blue-2-oil-liquid",
@@ -41,7 +42,7 @@
       "description": "Deep sapphire iridescent fluid swirls",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/blue-2-oil-liquid.webp",
+      "fullSrc": "/wallpapers/original/blue_2_oil_liquid.jpg",
       "thumbSrc": "/wallpapers/thumbnails/blue-2-oil-liquid.webp",
       "originalSrc": "/wallpapers/original/blue_2_oil_liquid.jpg",
       "width": 7680,
@@ -50,7 +51,8 @@
       "optimizedHeight": 1440,
       "fileSize": 3213136,
       "optimizedSize": 86204,
-      "thumbSize": 8854
+      "thumbSize": 8854,
+      "optimizedSrc": "/wallpapers/optimized/blue-2-oil-liquid.webp"
     },
     {
       "id": "blue-3-water-drops",
@@ -59,7 +61,7 @@
       "description": "Crystal blue droplets on dark frosted glass",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/blue-3-water-drops.webp",
+      "fullSrc": "/wallpapers/original/blue_3_water_drops.jpg",
       "thumbSrc": "/wallpapers/thumbnails/blue-3-water-drops.webp",
       "originalSrc": "/wallpapers/original/blue_3_water_drops.jpg",
       "width": 7680,
@@ -68,7 +70,8 @@
       "optimizedHeight": 1440,
       "fileSize": 3734932,
       "optimizedSize": 136436,
-      "thumbSize": 14488
+      "thumbSize": 14488,
+      "optimizedSrc": "/wallpapers/optimized/blue-3-water-drops.webp"
     },
     {
       "id": "blue-4-glass-bubbles",
@@ -77,7 +80,7 @@
       "description": "Luminous blue refractive glass spheres",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/blue-4-glass-bubbles.webp",
+      "fullSrc": "/wallpapers/original/blue_4_glass_bubbles.jpg",
       "thumbSrc": "/wallpapers/thumbnails/blue-4-glass-bubbles.webp",
       "originalSrc": "/wallpapers/original/blue_4_glass_bubbles.jpg",
       "width": 7680,
@@ -86,7 +89,8 @@
       "optimizedHeight": 1440,
       "fileSize": 3176610,
       "optimizedSize": 86188,
-      "thumbSize": 9048
+      "thumbSize": 9048,
+      "optimizedSrc": "/wallpapers/optimized/blue-4-glass-bubbles.webp"
     },
     {
       "id": "classic-1-glass-waves",
@@ -95,7 +99,7 @@
       "description": "Prismatic studio glass wave flow",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/classic-1-glass-waves.webp",
+      "fullSrc": "/wallpapers/original/classic_1_glass_waves.jpg",
       "thumbSrc": "/wallpapers/thumbnails/classic-1-glass-waves.webp",
       "originalSrc": "/wallpapers/original/classic_1_glass_waves.jpg",
       "width": 7680,
@@ -104,7 +108,8 @@
       "optimizedHeight": 1440,
       "fileSize": 2850274,
       "optimizedSize": 64050,
-      "thumbSize": 6788
+      "thumbSize": 6788,
+      "optimizedSrc": "/wallpapers/optimized/classic-1-glass-waves.webp"
     },
     {
       "id": "classic-2-oil-liquid",
@@ -113,7 +118,7 @@
       "description": "Metallic iridescent fluid ribbons",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/classic-2-oil-liquid.webp",
+      "fullSrc": "/wallpapers/original/classic_2_oil_liquid.jpg",
       "thumbSrc": "/wallpapers/thumbnails/classic-2-oil-liquid.webp",
       "originalSrc": "/wallpapers/original/classic_2_oil_liquid.jpg",
       "width": 7680,
@@ -122,7 +127,8 @@
       "optimizedHeight": 1440,
       "fileSize": 2833044,
       "optimizedSize": 53828,
-      "thumbSize": 5428
+      "thumbSize": 5428,
+      "optimizedSrc": "/wallpapers/optimized/classic-2-oil-liquid.webp"
     },
     {
       "id": "classic-3-water-drops",
@@ -131,7 +137,7 @@
       "description": "Micro water droplets with studio highlights",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/classic-3-water-drops.webp",
+      "fullSrc": "/wallpapers/original/classic_3_water_drops.jpg",
       "thumbSrc": "/wallpapers/thumbnails/classic-3-water-drops.webp",
       "originalSrc": "/wallpapers/original/classic_3_water_drops.jpg",
       "width": 7680,
@@ -140,7 +146,8 @@
       "optimizedHeight": 1440,
       "fileSize": 3423817,
       "optimizedSize": 113978,
-      "thumbSize": 12408
+      "thumbSize": 12408,
+      "optimizedSrc": "/wallpapers/optimized/classic-3-water-drops.webp"
     },
     {
       "id": "classic-4-glass-bubbles",
@@ -149,7 +156,7 @@
       "description": "Refractive pearlescent glass orbs",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/classic-4-glass-bubbles.webp",
+      "fullSrc": "/wallpapers/original/classic_4_glass_bubbles.jpg",
       "thumbSrc": "/wallpapers/thumbnails/classic-4-glass-bubbles.webp",
       "originalSrc": "/wallpapers/original/classic_4_glass_bubbles.jpg",
       "width": 7680,
@@ -158,7 +165,8 @@
       "optimizedHeight": 1440,
       "fileSize": 2916968,
       "optimizedSize": 72972,
-      "thumbSize": 7626
+      "thumbSize": 7626,
+      "optimizedSrc": "/wallpapers/optimized/classic-4-glass-bubbles.webp"
     },
     {
       "id": "green-1-glass-waves",
@@ -167,7 +175,7 @@
       "description": "Translucent emerald & jade flowing curves",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/green-1-glass-waves.webp",
+      "fullSrc": "/wallpapers/original/green_1_glass_waves.jpg",
       "thumbSrc": "/wallpapers/thumbnails/green-1-glass-waves.webp",
       "originalSrc": "/wallpapers/original/green_1_glass_waves.jpg",
       "width": 7680,
@@ -176,7 +184,8 @@
       "optimizedHeight": 1440,
       "fileSize": 3155828,
       "optimizedSize": 95232,
-      "thumbSize": 9968
+      "thumbSize": 9968,
+      "optimizedSrc": "/wallpapers/optimized/green-1-glass-waves.webp"
     },
     {
       "id": "green-2-oil-liquid",
@@ -185,7 +194,7 @@
       "description": "Rich forest-teal marbled liquid texture",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/green-2-oil-liquid.webp",
+      "fullSrc": "/wallpapers/original/green_2_oil_liquid.jpg",
       "thumbSrc": "/wallpapers/thumbnails/green-2-oil-liquid.webp",
       "originalSrc": "/wallpapers/original/green_2_oil_liquid.jpg",
       "width": 7680,
@@ -194,7 +203,8 @@
       "optimizedHeight": 1440,
       "fileSize": 2873193,
       "optimizedSize": 61236,
-      "thumbSize": 5776
+      "thumbSize": 5776,
+      "optimizedSrc": "/wallpapers/optimized/green-2-oil-liquid.webp"
     },
     {
       "id": "green-3-water-drops",
@@ -203,7 +213,7 @@
       "description": "Crisp botanical droplets in emerald light",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/green-3-water-drops.webp",
+      "fullSrc": "/wallpapers/original/green_3_water_drops.jpg",
       "thumbSrc": "/wallpapers/thumbnails/green-3-water-drops.webp",
       "originalSrc": "/wallpapers/original/green_3_water_drops.jpg",
       "width": 7680,
@@ -212,7 +222,8 @@
       "optimizedHeight": 1440,
       "fileSize": 3740950,
       "optimizedSize": 138552,
-      "thumbSize": 14406
+      "thumbSize": 14406,
+      "optimizedSrc": "/wallpapers/optimized/green-3-water-drops.webp"
     },
     {
       "id": "green-4-glass-bubbles",
@@ -221,7 +232,7 @@
       "description": "Floating green optical glass spheres",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/green-4-glass-bubbles.webp",
+      "fullSrc": "/wallpapers/original/green_4_glass_bubbles.jpg",
       "thumbSrc": "/wallpapers/thumbnails/green-4-glass-bubbles.webp",
       "originalSrc": "/wallpapers/original/green_4_glass_bubbles.jpg",
       "width": 7680,
@@ -230,7 +241,8 @@
       "optimizedHeight": 1440,
       "fileSize": 3097995,
       "optimizedSize": 82302,
-      "thumbSize": 8764
+      "thumbSize": 8764,
+      "optimizedSrc": "/wallpapers/optimized/green-4-glass-bubbles.webp"
     },
     {
       "id": "violet-1-glass-waves",
@@ -239,7 +251,7 @@
       "description": "Sculpted ultraviolet glass ribbons",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/violet-1-glass-waves.webp",
+      "fullSrc": "/wallpapers/original/violet_1_glass_waves.jpg",
       "thumbSrc": "/wallpapers/thumbnails/violet-1-glass-waves.webp",
       "originalSrc": "/wallpapers/original/violet_1_glass_waves.jpg",
       "width": 7680,
@@ -248,7 +260,8 @@
       "optimizedHeight": 1440,
       "fileSize": 3043414,
       "optimizedSize": 80338,
-      "thumbSize": 8420
+      "thumbSize": 8420,
+      "optimizedSrc": "/wallpapers/optimized/violet-1-glass-waves.webp"
     },
     {
       "id": "violet-2-oil-liquid",
@@ -257,7 +270,7 @@
       "description": "Swirling plum and magenta liquid art",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/violet-2-oil-liquid.webp",
+      "fullSrc": "/wallpapers/original/violet_2_oil_liquid.jpg",
       "thumbSrc": "/wallpapers/thumbnails/violet-2-oil-liquid.webp",
       "originalSrc": "/wallpapers/original/violet_2_oil_liquid.jpg",
       "width": 7680,
@@ -266,7 +279,8 @@
       "optimizedHeight": 1440,
       "fileSize": 2986081,
       "optimizedSize": 69734,
-      "thumbSize": 7398
+      "thumbSize": 7398,
+      "optimizedSrc": "/wallpapers/optimized/violet-2-oil-liquid.webp"
     },
     {
       "id": "violet-3-water-drops",
@@ -275,7 +289,7 @@
       "description": "Neon-lit droplets over midnight violet",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/violet-3-water-drops.webp",
+      "fullSrc": "/wallpapers/original/violet_3_water_drops.jpg",
       "thumbSrc": "/wallpapers/thumbnails/violet-3-water-drops.webp",
       "originalSrc": "/wallpapers/original/violet_3_water_drops.jpg",
       "width": 7680,
@@ -284,7 +298,8 @@
       "optimizedHeight": 1440,
       "fileSize": 3796750,
       "optimizedSize": 139538,
-      "thumbSize": 14988
+      "thumbSize": 14988,
+      "optimizedSrc": "/wallpapers/optimized/violet-3-water-drops.webp"
     },
     {
       "id": "violet-4-glass-bubbles",
@@ -293,7 +308,7 @@
       "description": "Soft refractive amethyst glass bubbles",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/violet-4-glass-bubbles.webp",
+      "fullSrc": "/wallpapers/original/violet_4_glass_bubbles.jpg",
       "thumbSrc": "/wallpapers/thumbnails/violet-4-glass-bubbles.webp",
       "originalSrc": "/wallpapers/original/violet_4_glass_bubbles.jpg",
       "width": 7680,
@@ -302,7 +317,8 @@
       "optimizedHeight": 1440,
       "fileSize": 3087306,
       "optimizedSize": 83804,
-      "thumbSize": 8642
+      "thumbSize": 8642,
+      "optimizedSrc": "/wallpapers/optimized/violet-4-glass-bubbles.webp"
     },
     {
       "id": "warm-1-glass-waves",
@@ -311,7 +327,7 @@
       "description": "Warm coral & amber translucent waves",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/warm-1-glass-waves.webp",
+      "fullSrc": "/wallpapers/original/warm_1_glass_waves.jpg",
       "thumbSrc": "/wallpapers/thumbnails/warm-1-glass-waves.webp",
       "originalSrc": "/wallpapers/original/warm_1_glass_waves.jpg",
       "width": 7680,
@@ -320,7 +336,8 @@
       "optimizedHeight": 1440,
       "fileSize": 3084458,
       "optimizedSize": 80430,
-      "thumbSize": 8118
+      "thumbSize": 8118,
+      "optimizedSrc": "/wallpapers/optimized/warm-1-glass-waves.webp"
     },
     {
       "id": "warm-2-oil-liquid",
@@ -329,7 +346,7 @@
       "description": "Burnished copper and rose fluid folds",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/warm-2-oil-liquid.webp",
+      "fullSrc": "/wallpapers/original/warm_2_oil_liquid.jpg",
       "thumbSrc": "/wallpapers/thumbnails/warm-2-oil-liquid.webp",
       "originalSrc": "/wallpapers/original/warm_2_oil_liquid.jpg",
       "width": 7680,
@@ -338,7 +355,8 @@
       "optimizedHeight": 1440,
       "fileSize": 3007682,
       "optimizedSize": 65140,
-      "thumbSize": 6368
+      "thumbSize": 6368,
+      "optimizedSrc": "/wallpapers/optimized/warm-2-oil-liquid.webp"
     },
     {
       "id": "warm-3-water-drops",
@@ -347,7 +365,7 @@
       "description": "Sunset-tinted droplets on obsidian glass",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/warm-3-water-drops.webp",
+      "fullSrc": "/wallpapers/original/warm_3_water_drops.jpg",
       "thumbSrc": "/wallpapers/thumbnails/warm-3-water-drops.webp",
       "originalSrc": "/wallpapers/original/warm_3_water_drops.jpg",
       "width": 7680,
@@ -356,7 +374,8 @@
       "optimizedHeight": 1440,
       "fileSize": 3798056,
       "optimizedSize": 140996,
-      "thumbSize": 14990
+      "thumbSize": 14990,
+      "optimizedSrc": "/wallpapers/optimized/warm-3-water-drops.webp"
     },
     {
       "id": "warm-4-glass-bubbles",
@@ -365,7 +384,7 @@
       "description": "Warm golden & coral refractive spheres",
       "isDefault": false,
       "focalPosition": "center center",
-      "fullSrc": "/wallpapers/optimized/warm-4-glass-bubbles.webp",
+      "fullSrc": "/wallpapers/original/warm_4_glass_bubbles.jpg",
       "thumbSrc": "/wallpapers/thumbnails/warm-4-glass-bubbles.webp",
       "originalSrc": "/wallpapers/original/warm_4_glass_bubbles.jpg",
       "width": 7680,
@@ -374,7 +393,8 @@
       "optimizedHeight": 1440,
       "fileSize": 3142353,
       "optimizedSize": 82424,
-      "thumbSize": 8748
+      "thumbSize": 8748,
+      "optimizedSrc": "/wallpapers/optimized/warm-4-glass-bubbles.webp"
     }
   ]
 }

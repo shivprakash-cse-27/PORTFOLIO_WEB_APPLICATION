@@ -1,4 +1,4 @@
-export const DEFAULT_WALLPAPER_ID = "aurora-glass";
+export const DEFAULT_WALLPAPER_ID = "blue-1-glass-waves";
 export const WALLPAPER_STORAGE_KEY = "sp-dynamic-wallpaper-state";
 export const LEGACY_WALLPAPER_STORAGE_KEY = "sp-portfolio-wallpaper";
 export const DEFAULT_ROTATION_INTERVAL_ID = "12h";
@@ -26,9 +26,9 @@ const RAW_MANIFEST_WALLPAPERS = [
   {
     id: "aurora-glass",
     name: "Aurora Glass",
-    tag: "Default",
+    tag: "Studio",
     description: "Sculptural navy & electric blue glass ribbons",
-    isDefault: true,
+    isDefault: false,
     focalPosition: "right center",
     fullSrc: "/wallpapers/default/aurora-glass.webp",
     thumbSrc: "/wallpapers/default/aurora-glass-thumb.webp",
@@ -46,7 +46,7 @@ const RAW_MANIFEST_WALLPAPERS = [
     name: "Cobalt Glass Waves",
     tag: "Blue",
     description: "Sculpted cobalt liquid glass ribbons",
-    isDefault: false,
+    isDefault: true,
     focalPosition: "center center",
     fullSrc: "/wallpapers/optimized/blue-1-glass-waves.webp",
     thumbSrc: "/wallpapers/thumbnails/blue-1-glass-waves.webp",
@@ -405,11 +405,13 @@ const RAW_MANIFEST_WALLPAPERS = [
 
 export const WALLPAPERS = RAW_MANIFEST_WALLPAPERS.map((wp) => ({
   ...wp,
+  optimizedSrc: wp.isCustom ? wp.fullSrc : wp.fullSrc,
+  fullSrc: wp.id === "aurora-glass" ? wp.fullSrc : wp.originalSrc,
   label: wp.name,
   available: true,
   isCustom: false,
-  source: wp.isDefault ? "default" : "imported",
-}));
+  source: wp.isDefault ? "default" : wp.id === "aurora-glass" ? "studio" : "imported",
+})).sort((a, b) => (a.isDefault === b.isDefault ? 0 : a.isDefault ? -1 : 1));
 
 export const IMPORTED_WALLPAPERS = WALLPAPERS.filter((wp) => !wp.isDefault);
 

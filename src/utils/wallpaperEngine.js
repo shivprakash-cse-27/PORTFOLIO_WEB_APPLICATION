@@ -62,6 +62,8 @@ export const computeNextRotationAt = (now, autoRotationEnabled, intervalId) => {
   return now + ms;
 };
 
+const WALLPAPER_ENGINE_VERSION = 2;
+
 export const createDefaultEngineState = (
   bundledWallpapers = [],
   now = Date.now(),
@@ -75,6 +77,7 @@ export const createDefaultEngineState = (
   const shuffleQueue = createShuffledCycle(pool, DEFAULT_WALLPAPER_ID, rng);
 
   return {
+    stateVersion: WALLPAPER_ENGINE_VERSION,
     selectedWallpaperId: DEFAULT_WALLPAPER_ID,
     autoRotationEnabled: true,
     intervalId: DEFAULT_ROTATION_INTERVAL_ID,
@@ -128,7 +131,12 @@ export const loadWallpaperEngineState = ({
       typeof parsed.includeDefaultInShuffle === "boolean"
         ? parsed.includeDefaultInShuffle
         : false;
-    const selectedWallpaperId = validIds.has(parsed.selectedWallpaperId)
+    const needsDefaultMigration =
+      (parsed.stateVersion || 1) < WALLPAPER_ENGINE_VERSION &&
+      parsed.selectedWallpaperId === "aurora-glass";
+    const selectedWallpaperId = needsDefaultMigration
+      ? DEFAULT_WALLPAPER_ID
+      : validIds.has(parsed.selectedWallpaperId)
       ? parsed.selectedWallpaperId
       : DEFAULT_WALLPAPER_ID;
 
@@ -156,6 +164,7 @@ export const loadWallpaperEngineState = ({
     }
 
     return {
+      stateVersion: WALLPAPER_ENGINE_VERSION,
       selectedWallpaperId,
       autoRotationEnabled,
       intervalId,

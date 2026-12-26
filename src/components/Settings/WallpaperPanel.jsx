@@ -156,10 +156,20 @@ const WallpaperPanel = ({
   const filterTabs = useMemo(() => {
     const counts = { All: allWallpapers.length };
     allWallpapers.forEach((wp) => {
-      const t = wp.tag || "Imported";
+      const t = wp.isDefault ? "Default" : wp.tag || "Imported";
       counts[t] = (counts[t] || 0) + 1;
     });
-    const order = ["All", "Default", "Blue", "Classic", "Green", "Violet", "Warm", "Custom"];
+    const order = [
+      "All",
+      "Default",
+      "Blue",
+      "Classic",
+      "Green",
+      "Violet",
+      "Warm",
+      "Studio",
+      "Custom",
+    ];
     return order
       .filter((tag) => tag === "All" || (counts[tag] && counts[tag] > 0))
       .map((tag) => ({ tag, count: counts[tag] || 0 }));
@@ -169,7 +179,8 @@ const WallpaperPanel = ({
 
   const filteredWallpapers = useMemo(() => {
     if (effectiveTag === "All") return allWallpapers;
-    return allWallpapers.filter((wp) => wp.tag === effectiveTag);
+    if (effectiveTag === "Default") return allWallpapers.filter((wp) => wp.isDefault);
+    return allWallpapers.filter((wp) => !wp.isDefault && wp.tag === effectiveTag);
   }, [allWallpapers, effectiveTag]);
 
   const handleFilePick = async (e) => {
@@ -313,10 +324,10 @@ const WallpaperPanel = ({
                 <span>Source: {currentResLabel}</span>
                 <span>·</span>
                 <span>
-                  {activeWallpaper.optimizedSize
-                    ? `${formatBytes(activeWallpaper.optimizedSize)} WebP (${formatBytes(
-                        activeWallpaper.fileSize
-                      )} orig)`
+                  {activeWallpaper.fullSrc === activeWallpaper.originalSrc &&
+                  !activeWallpaper.isCustom &&
+                  activeWallpaper.id !== "aurora-glass"
+                    ? `${formatBytes(activeWallpaper.fileSize)} Original`
                     : formatBytes(activeWallpaper.fileSize)}
                 </span>
               </div>
@@ -434,7 +445,7 @@ const WallpaperPanel = ({
               Include Default Wallpaper in Shuffle
             </p>
             <p className="text-xs text-[var(--mac-text-muted)] mt-0.5">
-              When enabled, Aurora Glass also enters the automatic shuffle rotation pool.
+              When enabled, Cobalt Glass Waves also enters the automatic shuffle rotation pool.
             </p>
           </div>
           <SwitchControl

@@ -172,7 +172,7 @@ export const DEFAULT_SOUND_PREFS = {
   volume: 0.55,
   uiEnabled: true,
   dockEnabled: true,
-  dockHoverEnabled: false,
+  dockHoverEnabled: true,
   windowEnabled: true,
   notificationEnabled: true,
 };

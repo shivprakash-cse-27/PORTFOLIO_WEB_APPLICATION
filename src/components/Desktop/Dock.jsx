@@ -162,7 +162,7 @@ const Dock = ({
     if (isMobile || isTouchDevice || reducedMotion) return;
     if (lastHoveredIdRef.current === sectionId) return;
     lastHoveredIdRef.current = sectionId;
-    soundManager.play(SOUND_EVENTS.DOCK_HOVER);
+    soundManager.play(SOUND_EVENTS.DOCK_HOVER, { fromGesture: false });
   };
 
   const handleDockMouseLeave = () => {

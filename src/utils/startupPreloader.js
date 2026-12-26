@@ -101,8 +101,8 @@ export const preloadStartupAssets = async ({
   fallbackWallpaperSrc,
   portraitSrc,
   dockIconUrls = [],
-  assetTimeoutMs = 4500,
-  maxWaitMs = 6000,
+  assetTimeoutMs = 8000,
+  maxWaitMs = 9500,
 }) => {
   const loadWallpaperWithFallback = async () => {
     const primary = await preloadImageAsset(wallpaperSrc, {
