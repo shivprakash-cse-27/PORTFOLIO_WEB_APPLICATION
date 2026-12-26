@@ -25,6 +25,7 @@ import Work from "./components/Work/Work";
 import Education from "./components/Education/Education";
 import Contact from "./components/Contact/Contact";
 import Settings from "./components/Settings/Settings";
+import soundManager, { SOUND_EVENTS } from "./audio/SoundManager";
 
 const STORAGE_KEYS = {
   wallpaper: "sp-portfolio-wallpaper",
@@ -176,6 +177,43 @@ const App = () => {
   const resolvedAppearance =
     appearanceMode === "system" ? (osDark ? "dark" : "light") : appearanceMode;
   const effectiveReducedMotion = motionMode === "reduced";
+
+  // Keep refs synced with committed state so sound & transition checks stay side-effect-safe
+  const windowsRef = useRef(windows);
+  const activeIdRef = useRef(activeId);
+  const isLoaderVisibleRef = useRef(isLoaderVisible);
+  const wallpaperIdRef = useRef(wallpaperId);
+  const startupWallpaperFallbackRef = useRef(startupWallpaperFallback);
+  const dockMagnificationRef = useRef(dockMagnification);
+  const motionModeRef = useRef(motionMode);
+
+  useEffect(() => {
+    windowsRef.current = windows;
+  }, [windows]);
+
+  useEffect(() => {
+    activeIdRef.current = activeId;
+  }, [activeId]);
+
+  useEffect(() => {
+    isLoaderVisibleRef.current = isLoaderVisible;
+  }, [isLoaderVisible]);
+
+  useEffect(() => {
+    wallpaperIdRef.current = wallpaperId;
+  }, [wallpaperId]);
+
+  useEffect(() => {
+    startupWallpaperFallbackRef.current = startupWallpaperFallback;
+  }, [startupWallpaperFallback]);
+
+  useEffect(() => {
+    dockMagnificationRef.current = dockMagnification;
+  }, [dockMagnification]);
+
+  useEffect(() => {
+    motionModeRef.current = motionMode;
+  }, [motionMode]);
 
   // Initial-mount startup asset preloader (wallpaper, portrait, Dock icons, fonts & mount frame)
   useEffect(() => {
@@ -331,19 +369,30 @@ const App = () => {
       setWallpaperError(
         `${wp?.label || nextId} is unavailable — asset public/wallpapers/${nextId}.webp has not been generated yet (image generation quota exhausted).`
       );
+      if (!isLoaderVisibleRef.current) {
+        soundManager.play(SOUND_EVENTS.ERROR);
+      }
       return;
     }
 
     const reqId = ++wallpaperReqRef.current;
+    const prevWallpaperId = wallpaperIdRef.current;
     setWallpaperError(null);
     setWallpaperLoading(true);
 
     const img = new Image();
     img.onload = () => {
       if (wallpaperReqRef.current !== reqId) return;
+      const actuallyChanged =
+        prevWallpaperId !== nextId || startupWallpaperFallbackRef.current;
       setStartupWallpaperFallback(false);
+      startupWallpaperFallbackRef.current = false;
       setWallpaperId(nextId);
+      wallpaperIdRef.current = nextId;
       setWallpaperLoading(false);
+      if (actuallyChanged && !isLoaderVisibleRef.current) {
+        soundManager.play(SOUND_EVENTS.WALLPAPER_CHANGE);
+      }
       try {
         window.localStorage.setItem(STORAGE_KEYS.wallpaper, nextId);
       } catch {
@@ -356,6 +405,9 @@ const App = () => {
       setWallpaperError(
         `Failed to load ${wp.label} (${wp.fullSrc}). Please try again or restore default.`
       );
+      if (!isLoaderVisibleRef.current) {
+        soundManager.play(SOUND_EVENTS.ERROR);
+      }
     };
     img.src = wp.fullSrc;
   }, []);
@@ -365,6 +417,13 @@ const App = () => {
   }, [handleSelectWallpaper]);
 
   const handleToggleDockMagnification = useCallback((enabled) => {
+    if (
+      dockMagnificationRef.current !== enabled &&
+      !isLoaderVisibleRef.current
+    ) {
+      soundManager.play(SOUND_EVENTS.SETTINGS_TOGGLE);
+    }
+    dockMagnificationRef.current = enabled;
     setDockMagnification(enabled);
     try {
       window.localStorage.setItem(STORAGE_KEYS.magnification, String(enabled));
@@ -374,6 +433,10 @@ const App = () => {
   }, []);
 
   const handleChangeMotionMode = useCallback((mode) => {
+    if (motionModeRef.current !== mode && !isLoaderVisibleRef.current) {
+      soundManager.play(SOUND_EVENTS.SETTINGS_TOGGLE);
+    }
+    motionModeRef.current = mode;
     setMotionMode(mode);
     setHasExplicitMotion(true);
     try {
@@ -391,8 +454,31 @@ const App = () => {
 
   const openOrFocusSection = useCallback(
     (sectionId, originRect = null, options = {}) => {
-      const { skipHistory = false, projectSlug = undefined } = options;
+      const { skipHistory = false, projectSlug = undefined, source } = options;
       if (!SECTION_BY_ID[sectionId]) return;
+
+      const curWin = windowsRef.current?.[sectionId];
+      const wasClosed = !curWin?.isOpen;
+      const wasMinimized = Boolean(curWin?.isOpen && curWin?.isMinimized);
+      const wasFocused = Boolean(
+        curWin?.isOpen &&
+          !curWin?.isMinimized &&
+          activeIdRef.current === sectionId
+      );
+
+      if (!skipHistory && !isLoaderVisibleRef.current) {
+        if (wasClosed) {
+          soundManager.play(
+            source === "dock"
+              ? SOUND_EVENTS.APP_LAUNCH
+              : SOUND_EVENTS.WINDOW_OPEN
+          );
+        } else if (wasMinimized) {
+          soundManager.play(SOUND_EVENTS.WINDOW_OPEN);
+        } else if (!wasFocused) {
+          soundManager.play(SOUND_EVENTS.TAB_SWITCH);
+        }
+      }
 
       zCounterRef.current += 1;
       const nextZ = zCounterRef.current;
@@ -428,6 +514,7 @@ const App = () => {
         return next;
       });
 
+      activeIdRef.current = sectionId;
       setActiveId(sectionId);
 
       const resolvedProjectSlug =
@@ -454,8 +541,17 @@ const App = () => {
 
   const focusWindow = useCallback(
     (sectionId) => {
+      const curWin = windowsRef.current?.[sectionId];
+      if (!curWin || !curWin.isOpen || curWin.isMinimized) return;
+      if (activeIdRef.current === sectionId) return;
+
+      if (!isLoaderVisibleRef.current) {
+        soundManager.play(SOUND_EVENTS.TAB_SWITCH);
+      }
+
       zCounterRef.current += 1;
       const nextZ = zCounterRef.current;
+      activeIdRef.current = sectionId;
       setWindows((prev) => {
         const cur = prev[sectionId];
         if (!cur || !cur.isOpen) return prev;
@@ -476,8 +572,23 @@ const App = () => {
   );
 
   const closeWindow = useCallback((sectionId) => {
+    const curWin = windowsRef.current?.[sectionId];
+    if (!curWin?.isOpen) return;
+
+    if (!isLoaderVisibleRef.current) {
+      soundManager.play(SOUND_EVENTS.WINDOW_CLOSE);
+    }
+
+    const visible = Object.entries(windowsRef.current)
+      .filter(([id, w]) => id !== sectionId && w.isOpen && !w.isMinimized)
+      .sort((a, b) => b[1].zIndex - a[1].zIndex);
+    const nextActiveId = visible[0]?.[0] || null;
+    activeIdRef.current = nextActiveId;
+    setActiveId(nextActiveId);
+
     setWindows((prev) => {
-      const next = {
+      if (!prev[sectionId]?.isOpen) return prev;
+      return {
         ...prev,
         [sectionId]: {
           ...prev[sectionId],
@@ -486,42 +597,58 @@ const App = () => {
           isMaximized: false,
         },
       };
-      const visible = Object.entries(next)
-        .filter(([, w]) => w.isOpen && !w.isMinimized)
-        .sort((a, b) => b[1].zIndex - a[1].zIndex);
-      setActiveId(visible[0]?.[0] || null);
-      return next;
     });
   }, []);
 
   const minimizeWindow = useCallback((sectionId) => {
+    const curWin = windowsRef.current?.[sectionId];
+    if (!curWin?.isOpen || curWin.isMinimized) return;
+
+    if (!isLoaderVisibleRef.current) {
+      soundManager.play(SOUND_EVENTS.WINDOW_MINIMIZE);
+    }
+
+    const visible = Object.entries(windowsRef.current)
+      .filter(([id, w]) => id !== sectionId && w.isOpen && !w.isMinimized)
+      .sort((a, b) => b[1].zIndex - a[1].zIndex);
+    const nextActiveId = visible[0]?.[0] || null;
+    activeIdRef.current = nextActiveId;
+    setActiveId(nextActiveId);
+
     setWindows((prev) => {
-      const next = {
+      if (!prev[sectionId]?.isOpen || prev[sectionId]?.isMinimized) return prev;
+      return {
         ...prev,
         [sectionId]: {
           ...prev[sectionId],
           isMinimized: true,
         },
       };
-      const visible = Object.entries(next)
-        .filter(([, w]) => w.isOpen && !w.isMinimized)
-        .sort((a, b) => b[1].zIndex - a[1].zIndex);
-      setActiveId(visible[0]?.[0] || null);
-      return next;
     });
   }, []);
 
   const toggleMaximizeWindow = useCallback((sectionId) => {
+    const curWin = windowsRef.current?.[sectionId];
+    if (!curWin?.isOpen) return;
+
+    if (!isLoaderVisibleRef.current) {
+      soundManager.play(SOUND_EVENTS.WINDOW_MAXIMIZE);
+    }
+
     zCounterRef.current += 1;
     const nextZ = zCounterRef.current;
-    setWindows((prev) => ({
-      ...prev,
-      [sectionId]: {
-        ...prev[sectionId],
-        isMaximized: !prev[sectionId].isMaximized,
-        zIndex: nextZ,
-      },
-    }));
+    activeIdRef.current = sectionId;
+    setWindows((prev) => {
+      if (!prev[sectionId]) return prev;
+      return {
+        ...prev,
+        [sectionId]: {
+          ...prev[sectionId],
+          isMaximized: !prev[sectionId].isMaximized,
+          zIndex: nextZ,
+        },
+      };
+    });
     setActiveId(sectionId);
   }, []);
 
@@ -660,7 +787,11 @@ const App = () => {
           )}
 
           {/* Slim macOS-Style Top System Menu Bar */}
-          <MenuBar onMonogramClick={() => openOrFocusSection("home")} />
+          <MenuBar
+            onMonogramClick={(options) =>
+              openOrFocusSection("home", null, options)
+            }
+          />
 
           {/* Desktop Workspace / Open Windows */}
           <main
@@ -704,7 +835,7 @@ const App = () => {
             isTouchDevice={isTouchDevice}
             reducedMotion={effectiveReducedMotion}
             dockMagnification={dockMagnification}
-            onSelectSection={(id, rect) => openOrFocusSection(id, rect)}
+            onSelectSection={openOrFocusSection}
           />
         </div>
 

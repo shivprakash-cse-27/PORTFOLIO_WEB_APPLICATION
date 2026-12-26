@@ -14,6 +14,7 @@ import {
 import { DOCK_ICON_META } from "./dockIconRegistry";
 import { DockAppIcon } from "./DockIcons";
 import Tooltip from "../ui/Tooltip";
+import soundManager, { SOUND_EVENTS } from "../../audio/SoundManager";
 
 const BASE_SIZE = 48;
 const MAX_SIZE = 68;
@@ -28,6 +29,7 @@ const DockItem = ({
   isActive,
   isOpen,
   onSelect,
+  onHoverIcon,
   onKeyNavigate,
   itemIndex,
   buttonRefCallback,
@@ -64,7 +66,12 @@ const DockItem = ({
         transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] },
       });
     }
-    onSelect(section.id, rect);
+    onSelect(section.id, rect, { source: "dock" });
+  };
+
+  const handleMouseEnter = () => {
+    setHovered(true);
+    onHoverIcon?.(section.id);
   };
 
   const setRefs = (el) => {
@@ -80,7 +87,7 @@ const DockItem = ({
         ref={setRefs}
         type="button"
         onClick={handleActivate}
-        onMouseEnter={() => setHovered(true)}
+        onMouseEnter={handleMouseEnter}
         onMouseLeave={() => setHovered(false)}
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
@@ -96,15 +103,20 @@ const DockItem = ({
               }
             : { transformOrigin: "bottom center" }
         }
-        whileTap={reducedMotion ? undefined : { scale: 0.93 }}
+        whileTap={
+          reducedMotion
+            ? undefined
+            : { scale: 0.94, transition: { duration: 0.15 } }
+        }
         className={`relative flex items-center justify-center rounded-xl cursor-pointer
+          transition-[filter] duration-150 hover:brightness-110
           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--mac-desktop-bg)]
           ${
             enableMagnification
               ? "will-change-[width,height]"
               : isMobile
               ? "w-9 h-9"
-              : "w-12 h-12 transition-transform duration-200 hover:-translate-y-0.5"
+              : "w-12 h-12 hover:-translate-y-0.5"
           }`}
       >
         <motion.div animate={bounceControls} className="w-full h-full">
@@ -141,9 +153,24 @@ const Dock = ({
 }) => {
   const mouseX = useMotionValue(Infinity);
   const buttonRefs = useRef([]);
+  const lastHoveredIdRef = useRef(null);
 
   const enableMagnification =
     dockMagnification && !isMobile && !isTouchDevice && !reducedMotion;
+
+  const handleHoverIcon = (sectionId) => {
+    if (isMobile || isTouchDevice || reducedMotion) return;
+    if (lastHoveredIdRef.current === sectionId) return;
+    lastHoveredIdRef.current = sectionId;
+    soundManager.play(SOUND_EVENTS.DOCK_HOVER);
+  };
+
+  const handleDockMouseLeave = () => {
+    lastHoveredIdRef.current = null;
+    if (enableMagnification) {
+      mouseX.set(Infinity);
+    }
+  };
 
   const handleKeyNavigate = (e, index) => {
     if (e.key === "ArrowRight") {
@@ -179,9 +206,7 @@ const Dock = ({
         onMouseMove={
           enableMagnification ? (e) => mouseX.set(e.clientX) : undefined
         }
-        onMouseLeave={
-          enableMagnification ? () => mouseX.set(Infinity) : undefined
-        }
+        onMouseLeave={handleDockMouseLeave}
         style={{
           backgroundColor: "var(--mac-dock-bg)",
           borderColor: "var(--mac-dock-border)",
@@ -211,6 +236,7 @@ const Dock = ({
               isActive={isActive}
               isOpen={isOpen}
               onSelect={onSelectSection}
+              onHoverIcon={handleHoverIcon}
               onKeyNavigate={handleKeyNavigate}
               itemIndex={idx}
               buttonRefCallback={(i, el) => {
@@ -238,6 +264,7 @@ const Dock = ({
           isActive={settingsActive}
           isOpen={settingsOpen}
           onSelect={onSelectSection}
+          onHoverIcon={handleHoverIcon}
           onKeyNavigate={handleKeyNavigate}
           itemIndex={PORTFOLIO_SECTIONS.length}
           buttonRefCallback={(i, el) => {

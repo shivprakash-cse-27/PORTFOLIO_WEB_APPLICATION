@@ -135,7 +135,7 @@ const DesktopWindow = ({
             type="button"
             onClick={() => onClose(id)}
             aria-label={`Close ${title}`}
-            className="w-7 h-7 rounded-full bg-[var(--mac-surface-subtle)] hover:bg-[var(--mac-surface-hover)] flex items-center justify-center text-[var(--mac-text-primary)]
+            className="w-7 h-7 rounded-full bg-[var(--mac-surface-subtle)] hover:bg-[var(--mac-surface-hover)] hover:brightness-110 hover:scale-105 active:scale-90 transition-all duration-150 flex items-center justify-center text-[var(--mac-text-primary)] cursor-pointer
               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
           >
             <FiX size={15} />
@@ -220,20 +220,23 @@ const DesktopWindow = ({
           ${!isMaximized && !isTouchDevice ? "cursor-grab active:cursor-grabbing" : "cursor-default"}`}
       >
         {/* macOS Traffic Lights */}
-        <div className="group/lights flex items-center gap-2 z-10">
+        <div
+          className="group/lights flex items-center gap-2 z-10"
+          onPointerDown={(e) => e.stopPropagation()}
+        >
           <button
             type="button"
             onClick={() => onClose(id)}
             aria-label={`Close ${title}`}
             title="Close"
             className="w-3.5 h-3.5 rounded-full bg-[#FF5F57] border border-black/20 flex items-center justify-center
-              text-black/75 hover:brightness-110 transition-all cursor-pointer
+              text-black/75 hover:brightness-110 hover:scale-110 active:scale-90 transition-all duration-150 cursor-pointer
               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
           >
             <FiX
               size={9}
               strokeWidth={3}
-              className="opacity-0 group-hover/lights:opacity-100 group-focus-within/lights:opacity-100 transition-opacity"
+              className="opacity-0 group-hover/lights:opacity-100 group-focus-within/lights:opacity-100 transition-opacity duration-150"
             />
           </button>
 
@@ -243,13 +246,13 @@ const DesktopWindow = ({
             aria-label={`Minimize ${title}`}
             title="Minimize"
             className="w-3.5 h-3.5 rounded-full bg-[#FEBC2E] border border-black/20 flex items-center justify-center
-              text-black/75 hover:brightness-110 transition-all cursor-pointer
+              text-black/75 hover:brightness-110 hover:scale-110 active:scale-90 transition-all duration-150 cursor-pointer
               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
           >
             <FiMinus
               size={9}
               strokeWidth={3}
-              className="opacity-0 group-hover/lights:opacity-100 group-focus-within/lights:opacity-100 transition-opacity"
+              className="opacity-0 group-hover/lights:opacity-100 group-focus-within/lights:opacity-100 transition-opacity duration-150"
             />
           </button>
 
@@ -259,20 +262,20 @@ const DesktopWindow = ({
             aria-label={isMaximized ? `Restore ${title}` : `Maximize ${title}`}
             title={isMaximized ? "Restore" : "Maximize"}
             className="w-3.5 h-3.5 rounded-full bg-[#28C840] border border-black/20 flex items-center justify-center
-              text-black/75 hover:brightness-110 transition-all cursor-pointer
+              text-black/75 hover:brightness-110 hover:scale-110 active:scale-90 transition-all duration-150 cursor-pointer
               focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
           >
             {isMaximized ? (
               <FiMinimize2
                 size={8}
                 strokeWidth={3}
-                className="opacity-0 group-hover/lights:opacity-100 group-focus-within/lights:opacity-100 transition-opacity"
+                className="opacity-0 group-hover/lights:opacity-100 group-focus-within/lights:opacity-100 transition-opacity duration-150"
               />
             ) : (
               <FiMaximize2
                 size={8}
                 strokeWidth={3}
-                className="opacity-0 group-hover/lights:opacity-100 group-focus-within/lights:opacity-100 transition-opacity"
+                className="opacity-0 group-hover/lights:opacity-100 group-focus-within/lights:opacity-100 transition-opacity duration-150"
               />
             )}
           </button>
@@ -280,7 +283,7 @@ const DesktopWindow = ({
 
         {/* Centered Window Title */}
         <h2
-          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 text-[13px] font-semibold tracking-tight truncate max-w-[55%]
+          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 text-[13px] font-semibold tracking-tight truncate max-w-[55%] transition-colors duration-200
             ${isFocused ? "text-[var(--mac-text-primary)]" : "text-[var(--mac-text-muted)]"}`}
         >
           {title}

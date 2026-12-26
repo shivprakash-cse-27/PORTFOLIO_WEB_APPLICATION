@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -6,6 +7,8 @@ import {
   FiMoon,
   FiMonitor,
   FiSliders,
+  FiVolume2,
+  FiVolumeX,
   FiCheck,
   FiRotateCcw,
   FiAlertCircle,
@@ -13,6 +16,8 @@ import {
   FiClock,
 } from "react-icons/fi";
 import { DEFAULT_WALLPAPER_ID, WALLPAPERS } from "../../data/wallpapers";
+import soundManager, { SOUND_EVENTS } from "../../audio/SoundManager";
+import { useSoundPrefs } from "../../audio/useSoundPrefs";
 import Button from "../ui/Button";
 import Card from "../ui/Card";
 import IconTile from "../ui/IconTile";
@@ -22,8 +27,41 @@ const NAV_TABS = [
   { id: "wallpaper", label: "Wallpaper", icon: FiImage, tone: "indigo" },
   { id: "appearance", label: "Appearance", icon: FiSun, tone: "violet" },
   { id: "dock-motion", label: "Dock & Motion", icon: FiSliders, tone: "sky" },
+  { id: "sound", label: "Sound", icon: FiVolume2, tone: "emerald" },
   { id: "coming-soon", label: "Coming Soon", icon: FiClock, tone: "coral" },
 ];
+
+const SettingsSwitch = ({ checked, onToggle, label, disabled = false }) => (
+  <div className="flex items-center gap-2.5 shrink-0">
+    <span
+      className={`text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+        checked && !disabled
+          ? "text-emerald-400 bg-emerald-500/15 border-emerald-400/30"
+          : "text-[var(--mac-text-muted)] bg-[var(--mac-surface-subtle)] border-[var(--mac-card-border)]"
+      }`}
+    >
+      {checked ? "ON" : "OFF"}
+    </span>
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      disabled={disabled}
+      onClick={onToggle}
+      className={`relative w-12 h-7 rounded-full transition-all duration-150 shrink-0 active:scale-[0.97]
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--mac-window-bg)]
+        ${disabled ? "opacity-45 cursor-not-allowed" : "cursor-pointer"}
+        ${checked ? "bg-indigo-600" : "bg-slate-500/40"}`}
+    >
+      <span
+        className={`block w-5 h-5 rounded-full bg-white shadow-sm transition-transform duration-150 ${
+          checked ? "translate-x-6" : "translate-x-1"
+        }`}
+      />
+    </button>
+  </div>
+);
 
 const COMING_SOON_ITEMS = [
   {
@@ -78,9 +116,34 @@ const Settings = ({
 }) => {
   const [activeTab, setActiveTab] = useState("wallpaper");
   const [thumbErrors, setThumbErrors] = useState({});
+  const { prefs, updateSoundPrefs, resetSoundPrefs } = useSoundPrefs();
+
+  const volumePercent = Math.round(prefs.volume * 100);
+  const isSoundActive =
+    prefs.masterEnabled && prefs.effectsEnabled && prefs.volume > 0;
+  const isNotificationMuted = !isSoundActive || !prefs.notificationEnabled;
 
   const activeWallpaper =
     WALLPAPERS.find((w) => w.id === wallpaperId) || WALLPAPERS[0];
+
+  const handleTogglePrefWithSound = (key) => {
+    const next = !prefs[key];
+    updateSoundPrefs({ [key]: next });
+    if (next) {
+      soundManager.play(SOUND_EVENTS.SETTINGS_TOGGLE);
+    }
+  };
+
+  const handleVolumeChange = (e) => {
+    const nextPercent = Number(e.target.value);
+    updateSoundPrefs({ volume: nextPercent / 100 });
+  };
+
+  const handleVolumeCommitSound = () => {
+    if (soundManager.getPrefs().volume > 0) {
+      soundManager.play(SOUND_EVENTS.BUTTON_CLICK);
+    }
+  };
 
   return (
     <section
@@ -115,15 +178,21 @@ const Settings = ({
           className="flex md:flex-col gap-1.5 overflow-x-auto md:overflow-visible pb-1 md:pb-0"
         >
           {NAV_TABS.map((tab) => {
-            const Icon = tab.icon;
+            const Icon =
+              tab.id === "sound" && !isSoundActive ? FiVolumeX : tab.icon;
             const active = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => {
+                  if (tab.id !== activeTab) {
+                    soundManager.play(SOUND_EVENTS.TAB_SWITCH);
+                    setActiveTab(tab.id);
+                  }
+                }}
                 aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-all duration-150 active:scale-[0.985] cursor-pointer
                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400
                   ${
                     active
@@ -222,7 +291,7 @@ const Settings = ({
                       onClick={() => onSelectWallpaper(wp.id)}
                       aria-pressed={isSelected}
                       aria-label={`Select ${wp.label} wallpaper`}
-                      className={`group text-left rounded-2xl overflow-hidden border transition-all duration-200 cursor-pointer mac-card-surface
+                      className={`group text-left rounded-2xl overflow-hidden border transition-all duration-150 active:scale-[0.985] cursor-pointer mac-card-surface
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400
                         ${
                           isSelected
@@ -343,9 +412,12 @@ const Settings = ({
                     <button
                       key={opt.id}
                       type="button"
-                      onClick={() => onChangeAppearance(opt.id)}
+                      onClick={() => {
+                        soundManager.play(SOUND_EVENTS.BUTTON_CLICK);
+                        onChangeAppearance(opt.id);
+                      }}
                       aria-pressed={active}
-                      className={`text-left rounded-2xl p-3.5 border transition-all duration-200 cursor-pointer mac-card-surface
+                      className={`text-left rounded-2xl p-3.5 border transition-all duration-150 active:scale-[0.985] cursor-pointer mac-card-surface
                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400
                         ${
                           active
@@ -493,6 +565,294 @@ const Settings = ({
                       </button>
                     );
                   })}
+                </div>
+              </Card>
+            </motion.div>
+          )}
+
+          {activeTab === "sound" && (
+            <motion.div
+              key="panel-sound"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={MOTION.reveal}
+              className="space-y-5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[var(--mac-text-primary)] tracking-tight">
+                    Sound
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[var(--mac-text-muted)] mt-0.5">
+                    Fine-tune macOS-inspired desktop feedback, volume, and interaction sound categories.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    disableSound
+                    onClick={() => soundManager.preview(SOUND_EVENTS.NOTIFICATION)}
+                  >
+                    {isNotificationMuted ? (
+                      <FiVolumeX size={13} />
+                    ) : (
+                      <FiVolume2 size={13} />
+                    )}
+                    <span>Preview Sound</span>
+                  </Button>
+
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disableSound
+                    onClick={() => {
+                      resetSoundPrefs();
+                      soundManager.play(SOUND_EVENTS.SETTINGS_TOGGLE);
+                    }}
+                  >
+                    <FiRotateCcw size={13} />
+                    <span>Reset Sound Defaults</span>
+                  </Button>
+                </div>
+              </div>
+
+              {isNotificationMuted && (
+                <div
+                  role="status"
+                  className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-xs font-medium"
+                  style={TONE_STYLES.emerald}
+                >
+                  <FiVolumeX size={14} className="shrink-0" />
+                  <span>
+                    {!isSoundActive
+                      ? "Sound is muted — turn on Master Sound and Sound Effects with volume above 0% to hear previews."
+                      : "Notification sounds are off — enable Notification Sounds below to hear the preview chime."}
+                  </span>
+                </div>
+              )}
+
+              {/* Master & Volume Controls */}
+              <Card className="p-5 space-y-4">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <h4 className="text-sm sm:text-base font-bold text-[var(--mac-text-primary)]">
+                      Master Sound
+                    </h4>
+                    <p className="text-xs text-[var(--mac-text-muted)] mt-0.5">
+                      Global mute switch across every window, Dock icon, and UI control.
+                    </p>
+                  </div>
+                  <SettingsSwitch
+                    checked={prefs.masterEnabled}
+                    label="Toggle Master Sound"
+                    onToggle={() => handleTogglePrefWithSound("masterEnabled")}
+                  />
+                </div>
+
+                <div className="h-px bg-[var(--mac-card-border)]" />
+
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <h4 className="text-sm sm:text-base font-bold text-[var(--mac-text-primary)]">
+                      Sound Effects
+                    </h4>
+                    <p className="text-xs text-[var(--mac-text-muted)] mt-0.5">
+                      Play synthesized macOS chimes and subtle tactile interface cues.
+                    </p>
+                  </div>
+                  <SettingsSwitch
+                    checked={prefs.effectsEnabled}
+                    label="Toggle Sound Effects"
+                    onToggle={() => handleTogglePrefWithSound("effectsEnabled")}
+                  />
+                </div>
+
+                <div className="h-px bg-[var(--mac-card-border)]" />
+
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <label
+                        htmlFor="settings-master-volume"
+                        className="text-sm sm:text-base font-bold text-[var(--mac-text-primary)]"
+                      >
+                        Master Volume
+                      </label>
+                      <p className="text-xs text-[var(--mac-text-muted)] mt-0.5">
+                        Output level for all active sound categories.
+                      </p>
+                    </div>
+                    <span
+                      className="px-2.5 py-0.5 rounded-full text-xs font-bold tabular-nums border"
+                      style={TONE_STYLES.emerald}
+                    >
+                      {volumePercent}%
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-3 pt-1">
+                    <FiVolumeX
+                      size={15}
+                      className="text-[var(--mac-text-muted)] shrink-0"
+                      aria-hidden="true"
+                    />
+                    <input
+                      id="settings-master-volume"
+                      type="range"
+                      min={0}
+                      max={100}
+                      step={1}
+                      value={volumePercent}
+                      aria-label="Master Volume"
+                      aria-valuetext={`${volumePercent}%`}
+                      onChange={handleVolumeChange}
+                      onPointerUp={handleVolumeCommitSound}
+                      onKeyUp={(e) => {
+                        if (
+                          [
+                            "ArrowLeft",
+                            "ArrowRight",
+                            "ArrowUp",
+                            "ArrowDown",
+                            "Home",
+                            "End",
+                            "PageUp",
+                            "PageDown",
+                          ].includes(e.key)
+                        ) {
+                          handleVolumeCommitSound();
+                        }
+                      }}
+                      className="w-full h-2 rounded-full appearance-none cursor-pointer bg-[var(--mac-surface-subtle)] accent-indigo-500
+                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                    />
+                    <FiVolume2
+                      size={15}
+                      className="text-[var(--mac-text-muted)] shrink-0"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
+              </Card>
+
+              {/* Category Sound Toggles */}
+              <Card className="p-5 space-y-4">
+                <div>
+                  <h4 className="text-sm sm:text-base font-bold text-[var(--mac-text-primary)]">
+                    Sound Categories
+                  </h4>
+                  <p className="text-xs text-[var(--mac-text-muted)] mt-0.5">
+                    Choose which desktop interactions emit audio feedback.
+                  </p>
+                </div>
+
+                <div className="space-y-3.5">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-semibold text-[var(--mac-text-primary)]">
+                        UI Interaction Sounds
+                      </p>
+                      <p className="text-xs text-[var(--mac-text-muted)] mt-0.5">
+                        Buttons, segmented tabs, filter chips, and preference switches.
+                      </p>
+                    </div>
+                    <SettingsSwitch
+                      checked={prefs.uiEnabled}
+                      label="Toggle UI Interaction Sounds"
+                      onToggle={() => handleTogglePrefWithSound("uiEnabled")}
+                    />
+                  </div>
+
+                  <div className="h-px bg-[var(--mac-card-border)]" />
+
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-4">
+                      <div>
+                        <p className="text-sm font-semibold text-[var(--mac-text-primary)]">
+                          Dock Sounds
+                        </p>
+                        <p className="text-xs text-[var(--mac-text-muted)] mt-0.5">
+                          App launch chimes when opening items from the Dock.
+                        </p>
+                      </div>
+                      <SettingsSwitch
+                        checked={prefs.dockEnabled}
+                        label="Toggle Dock Sounds"
+                        onToggle={() => handleTogglePrefWithSound("dockEnabled")}
+                      />
+                    </div>
+
+                    <div
+                      className={`ml-4 sm:ml-6 pl-3.5 border-l-2 border-[var(--mac-card-border)] flex items-center justify-between gap-4 transition-opacity duration-150 ${
+                        prefs.dockEnabled ? "opacity-100" : "opacity-55"
+                      }`}
+                    >
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="text-xs sm:text-sm font-semibold text-[var(--mac-text-primary)]">
+                            Dock Hover Sound
+                          </p>
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[var(--mac-surface-subtle)] text-[var(--mac-text-muted)] border border-[var(--mac-card-border)]">
+                            Off by default
+                          </span>
+                        </div>
+                        <p className="text-xs text-[var(--mac-text-muted)] mt-0.5">
+                          {prefs.dockEnabled
+                            ? "Soft tick when gliding across Dock application icons."
+                            : "Enable Dock Sounds above to customize Dock hover ticks."}
+                        </p>
+                      </div>
+                      <SettingsSwitch
+                        checked={prefs.dockHoverEnabled}
+                        disabled={!prefs.dockEnabled}
+                        label="Toggle Dock Hover Sound"
+                        onToggle={() =>
+                          handleTogglePrefWithSound("dockHoverEnabled")
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <div className="h-px bg-[var(--mac-card-border)]" />
+
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-semibold text-[var(--mac-text-primary)]">
+                        Window Sounds
+                      </p>
+                      <p className="text-xs text-[var(--mac-text-muted)] mt-0.5">
+                        Window open, close, minimize, maximize, and wallpaper transitions.
+                      </p>
+                    </div>
+                    <SettingsSwitch
+                      checked={prefs.windowEnabled}
+                      label="Toggle Window Sounds"
+                      onToggle={() => handleTogglePrefWithSound("windowEnabled")}
+                    />
+                  </div>
+
+                  <div className="h-px bg-[var(--mac-card-border)]" />
+
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-semibold text-[var(--mac-text-primary)]">
+                        Notification Sounds
+                      </p>
+                      <p className="text-xs text-[var(--mac-text-muted)] mt-0.5">
+                        Contact form delivery chimes, validation alerts, and previews.
+                      </p>
+                    </div>
+                    <SettingsSwitch
+                      checked={prefs.notificationEnabled}
+                      label="Toggle Notification Sounds"
+                      onToggle={() =>
+                        handleTogglePrefWithSound("notificationEnabled")
+                      }
+                    />
+                  </div>
                 </div>
               </Card>
             </motion.div>

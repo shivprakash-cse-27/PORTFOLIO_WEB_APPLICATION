@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import soundManager, { SOUND_EVENTS } from "../../audio/SoundManager";
 import { SkillsInfo, projects } from "../../constants";
 import { getProjectSlug } from "../Desktop/desktopConfig";
 import Card from "../ui/Card";
@@ -205,6 +206,9 @@ const Skills = () => {
   }, [selected]);
 
   const handleSelectCategory = (title) => {
+    if (title !== activeCategory) {
+      soundManager.play(SOUND_EVENTS.TAB_SWITCH);
+    }
     setActiveCategory(title);
     if (
       title !== "all" &&
@@ -216,6 +220,7 @@ const Skills = () => {
   };
 
   const handleSelectSkill = (skill, categoryTitle) => {
+    soundManager.play(SOUND_EVENTS.BUTTON_CLICK);
     setSelected((prev) =>
       prev?.skill.name === skill.name && prev?.categoryTitle === categoryTitle
         ? null
@@ -252,7 +257,7 @@ const Skills = () => {
               type="button"
               onClick={() => handleSelectCategory("all")}
               aria-pressed={activeCategory === "all"}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
+              className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
                 activeCategory === "all"
                   ? "bg-indigo-600 border-indigo-500 text-white shadow-sm"
                   : "bg-[var(--mac-surface-subtle)] border-[var(--mac-card-border)] text-[var(--mac-text-secondary)] hover:bg-[var(--mac-surface-hover)] hover:text-[var(--mac-text-primary)]"
@@ -276,7 +281,7 @@ const Skills = () => {
                   type="button"
                   onClick={() => handleSelectCategory(category.title)}
                   aria-pressed={isActive}
-                  className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
+                  className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
                     isActive
                       ? "bg-indigo-600 border-indigo-500 text-white shadow-sm"
                       : "bg-[var(--mac-surface-subtle)] border-[var(--mac-card-border)] text-[var(--mac-text-secondary)] hover:bg-[var(--mac-surface-hover)] hover:text-[var(--mac-text-primary)]"
@@ -309,7 +314,7 @@ const Skills = () => {
               type="button"
               onClick={() => handleSelectCategory("all")}
               aria-pressed={activeCategory === "all"}
-              className={`w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl text-left border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
+              className={`w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl text-left border transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
                 activeCategory === "all"
                   ? "bg-[var(--mac-accent-indigo-bg)] border-[var(--mac-accent-indigo-border)] text-[var(--mac-text-primary)] shadow-sm"
                   : "border-transparent text-[var(--mac-text-secondary)] hover:bg-[var(--mac-surface-hover)] hover:text-[var(--mac-text-primary)]"
@@ -347,7 +352,7 @@ const Skills = () => {
                     type="button"
                     onClick={() => handleSelectCategory(category.title)}
                     aria-pressed={isActive}
-                    className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
+                    className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left border transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
                       isActive
                         ? "bg-[var(--mac-accent-indigo-bg)] border-[var(--mac-accent-indigo-border)] text-[var(--mac-text-primary)] shadow-sm"
                         : "border-transparent text-[var(--mac-text-secondary)] hover:bg-[var(--mac-surface-hover)] hover:text-[var(--mac-text-primary)]"
@@ -422,13 +427,14 @@ const Skills = () => {
                             ...MOTION.reveal,
                             delay,
                           }}
-                          className={`group relative flex items-center gap-2.5 p-2.5 rounded-xl text-left border transition-all duration-200
-                            hover:-translate-y-0.5 focus-visible:-translate-y-0.5
+                          className={`group relative flex items-center gap-2.5 p-2.5 rounded-xl text-left border transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]
+                            hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.965] active:translate-y-0 focus-visible:-translate-y-0.5
+                            motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100
                             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400
                             ${
                               isSelected
                                 ? "bg-[var(--mac-accent-indigo-bg)] border-[var(--mac-accent-indigo-border)] ring-1 ring-indigo-400/30 shadow-[var(--mac-shadow-card)]"
-                                : "bg-[var(--mac-surface-subtle)] border-[var(--mac-card-border)] hover:bg-[var(--mac-surface-hover)] hover:border-[var(--mac-accent-indigo-border)] focus-visible:border-[var(--mac-accent-indigo-border)]"
+                                : "bg-[var(--mac-surface-subtle)] border-[var(--mac-card-border)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] hover:bg-[var(--mac-surface-hover)] hover:border-[var(--mac-accent-indigo-border)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.24)] focus-visible:border-[var(--mac-accent-indigo-border)]"
                             }`}
                         >
                           {renderSkillGraphic(skill, meta.tone)}
@@ -491,9 +497,12 @@ const Skills = () => {
 
                     <button
                       type="button"
-                      onClick={() => setSelected(null)}
+                      onClick={() => {
+                        soundManager.play(SOUND_EVENTS.BUTTON_CLICK);
+                        setSelected(null);
+                      }}
                       aria-label="Close skill details"
-                      className="p-1.5 rounded-lg text-[var(--mac-text-muted)] hover:text-[var(--mac-text-primary)] hover:bg-[var(--mac-surface-hover)] border border-transparent hover:border-[var(--mac-card-border)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                      className="p-1.5 rounded-lg text-[var(--mac-text-muted)] hover:text-[var(--mac-text-primary)] hover:bg-[var(--mac-surface-hover)] hover:brightness-110 hover:-translate-y-[1px] active:scale-[0.95] active:translate-y-0 border border-transparent hover:border-[var(--mac-card-border)] transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                     >
                       <FiX size={15} aria-hidden="true" />
                     </button>
@@ -506,7 +515,10 @@ const Skills = () => {
                           <a
                             key={project.id}
                             href={`#work/${getProjectSlug(project)}`}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--mac-surface-subtle)] border border-[var(--mac-card-border)] text-[var(--mac-text-primary)] hover:border-[var(--mac-accent-indigo-border)] hover:bg-[var(--mac-accent-indigo-bg)] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                            onClick={() =>
+                              soundManager.play(SOUND_EVENTS.BUTTON_CLICK)
+                            }
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--mac-surface-subtle)] border border-[var(--mac-card-border)] text-[var(--mac-text-primary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] hover:border-[var(--mac-accent-indigo-border)] hover:bg-[var(--mac-accent-indigo-bg)] hover:brightness-110 hover:-translate-y-[1px] hover:shadow-[0_4px_12px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.28)] active:scale-[0.965] active:translate-y-0 transition-all duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                           >
                             <span>{project.title}</span>
                             <FiArrowUpRight

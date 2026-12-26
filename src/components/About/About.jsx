@@ -9,6 +9,7 @@ import {
   FiSend,
 } from "react-icons/fi";
 import download from "../../assets/Shiv_Prakash_Resume.pdf";
+import soundManager, { SOUND_EVENTS } from "../../audio/SoundManager";
 import { SkillsInfo, education, experiences, projects } from "../../constants";
 import Button from "../ui/Button";
 import Card from "../ui/Card";
@@ -131,6 +132,7 @@ const About = ({ onOpenSection }) => {
                   </p>
                   <a
                     href="mailto:shivprakash.dev@gmail.com"
+                    onClick={() => soundManager.play(SOUND_EVENTS.BUTTON_CLICK)}
                     className="text-xs font-medium text-[var(--mac-text-secondary)] hover:text-[var(--mac-accent-indigo)] transition-colors break-all rounded
                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                   >
@@ -157,6 +159,7 @@ const About = ({ onOpenSection }) => {
                   <Button
                     variant="secondary"
                     size="sm"
+                    disableSound
                     onClick={() => onOpenSection("experience")}
                   >
                     <FiBriefcase size={13} aria-hidden="true" />
@@ -165,6 +168,7 @@ const About = ({ onOpenSection }) => {
                   <Button
                     variant="secondary"
                     size="sm"
+                    disableSound
                     onClick={() => onOpenSection("contact")}
                   >
                     <FiSend size={13} aria-hidden="true" />

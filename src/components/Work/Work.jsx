@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -11,6 +12,7 @@ import {
   FiX,
 } from "react-icons/fi";
 import { creations, projects } from "../../constants";
+import soundManager, { SOUND_EVENTS } from "../../audio/SoundManager";
 import { getProjectSlug } from "../Desktop/desktopConfig";
 import Button from "../ui/Button";
 import SectionHeader from "../ui/SectionHeader";
@@ -76,14 +78,28 @@ const ProjectCard = ({ project, index, onOpen }) => {
         ...MOTION.reveal,
         delay: Math.min(index * 0.035, 0.2),
       }}
-      whileHover={{ y: -3, transition: MOTION.control }}
-      onClick={() => onOpen(project)}
+      whileHover={{
+        y: -3,
+        transition: { duration: 0.15, ease: MOTION.ease },
+      }}
+      whileTap={{
+        scale: 0.985,
+        transition: { duration: 0.15, ease: MOTION.ease },
+      }}
+      onClick={() => {
+        soundManager.play(SOUND_EVENTS.BUTTON_CLICK);
+        onOpen(project);
+      }}
       aria-label={`View details for ${project.title}`}
       className="group relative text-left rounded-2xl overflow-hidden cursor-pointer flex flex-col h-full
         mac-card-surface mac-card-interactive border
-        transition-colors duration-200
+        transition-all duration-150 hover:brightness-105 hover:border-indigo-400/45
         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:-translate-y-0.5"
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-150"
+      />
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/25 shrink-0">
         <img
           src={project.image}
@@ -342,6 +358,9 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
   };
 
   const handleSwitchTab = (tab) => {
+    if (tab !== activeTab || selectedProject) {
+      soundManager.play(SOUND_EVENTS.TAB_SWITCH);
+    }
     setActiveTab(tab);
     if (selectedProject) {
       handleSelectSlug(null);
@@ -368,7 +387,7 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
               role="tab"
               aria-selected={activeTab === "projects" && !selectedProject}
               onClick={() => handleSwitchTab("projects")}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 active:scale-[0.985] cursor-pointer
                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400
                 ${
                   activeTab === "projects" || selectedProject
@@ -385,7 +404,7 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
               role="tab"
               aria-selected={activeTab === "journey" && !selectedProject}
               onClick={() => handleSwitchTab("journey")}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 active:scale-[0.985] cursor-pointer
                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400
                 ${
                   activeTab === "journey" && !selectedProject
@@ -418,9 +437,12 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
               {searchQuery && (
                 <button
                   type="button"
-                  onClick={() => setSearchQuery("")}
+                  onClick={() => {
+                    soundManager.play(SOUND_EVENTS.BUTTON_CLICK);
+                    setSearchQuery("");
+                  }}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-[var(--mac-text-muted)] hover:text-[var(--mac-text-primary)] cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-[var(--mac-text-muted)] hover:text-[var(--mac-text-primary)] transition-all duration-150 active:scale-95 cursor-pointer"
                 >
                   <FiX size={13} />
                 </button>
@@ -440,9 +462,12 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => setActiveCategory(cat.id)}
+                  onClick={() => {
+                    soundManager.play(SOUND_EVENTS.BUTTON_CLICK);
+                    setActiveCategory(cat.id);
+                  }}
                   aria-pressed={isActive}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition-all duration-150 active:scale-[0.985] cursor-pointer
                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400
                     ${
                       isActive
@@ -467,9 +492,12 @@ const Work = ({ selectedProjectSlug, onSelectProjectSlug }) => {
             {hasActiveFilters && (
               <button
                 type="button"
-                onClick={resetFilters}
+                onClick={() => {
+                  soundManager.play(SOUND_EVENTS.BUTTON_CLICK);
+                  resetFilters();
+                }}
                 style={TONE_STYLES.coral}
-                className="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border hover:opacity-85 transition-opacity cursor-pointer"
+                className="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border hover:opacity-85 transition-all duration-150 active:scale-[0.985] cursor-pointer"
               >
                 <FiX size={12} />
                 <span>Reset</span>

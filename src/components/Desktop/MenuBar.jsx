@@ -40,9 +40,9 @@ const MenuBar = ({ onMonogramClick }) => {
     >
       <button
         type="button"
-        onClick={onMonogramClick}
+        onClick={() => onMonogramClick?.({ source: "menubar" })}
         className="flex items-center gap-2 px-2 py-0.5 rounded-md text-xs font-semibold tracking-tight
-          hover:bg-[var(--mac-surface-subtle)] transition-colors duration-200 cursor-pointer
+          hover:bg-[var(--mac-surface-subtle)] active:scale-95 transition-all duration-150 cursor-pointer
           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
         title="Open Welcome — Shiv Prakash"
         aria-label="Shiv Prakash portfolio monogram, open Welcome window"

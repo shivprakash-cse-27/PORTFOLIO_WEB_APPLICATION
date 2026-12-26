@@ -1,8 +1,15 @@
+const MAC_EASE = [0.22, 1, 0.36, 1];
+
 export const MOTION = {
-  ease: [0.22, 1, 0.36, 1],
-  control: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
-  reveal: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
-  window: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
+  ease: MAC_EASE,
+  press: { duration: 0.15, ease: MAC_EASE },
+  control: { duration: 0.2, ease: MAC_EASE },
+  reveal: { duration: 0.24, ease: MAC_EASE },
+  window: { duration: 0.28, ease: MAC_EASE },
+  glassHighlight: {
+    topSheen: "inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+    subtleSheen: "inset 0 1px 0 rgba(255, 255, 255, 0.18)",
+  },
 };
 
 export const TONE_STYLES = {

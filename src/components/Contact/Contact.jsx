@@ -10,6 +10,7 @@ import {
   FiSend,
 } from "react-icons/fi";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import soundManager, { SOUND_EVENTS } from "../../audio/SoundManager";
 import { MOTION, TONE_STYLES } from "../ui/tokens";
 import SectionHeader from "../ui/SectionHeader";
 import Card from "../ui/Card";
@@ -77,8 +78,9 @@ const ContactInfoItem = ({ icon, tone, label, value, href }) => {
       href={href}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
+      onClick={() => soundManager.play(SOUND_EVENTS.BUTTON_CLICK)}
       className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--mac-surface-subtle)] border border-[var(--mac-card-border)]
-        hover:border-[var(--mac-accent-indigo-border)] hover:bg-[var(--mac-surface-hover)] transition-all duration-200
+        hover:border-[var(--mac-accent-indigo-border)] hover:bg-[var(--mac-surface-hover)] transition-all duration-150 active:scale-[0.985]
         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--mac-window-bg)]"
     >
       <div className="flex items-center gap-3 min-w-0">
@@ -210,6 +212,7 @@ const Contact = () => {
     }
 
     if (Object.keys(nextErrors).length > 0) {
+      soundManager.play(SOUND_EVENTS.ERROR);
       setFieldErrors(nextErrors);
       setStatus("error");
       setErrorMessage("Please complete all required fields accurately before sending.");
@@ -231,6 +234,7 @@ const Contact = () => {
       });
       const data = await res.json();
       if (data.success) {
+        soundManager.play(SOUND_EVENTS.SUCCESS);
         setStatus("success");
         formEl.reset();
         setCharCount(0);
@@ -238,6 +242,7 @@ const Contact = () => {
         throw new Error(data.message || "Submission failed");
       }
     } catch {
+      soundManager.play(SOUND_EVENTS.ERROR);
       setStatus("error");
       setErrorMessage(
         "Unable to send right now. Please try again or email shivprakash.dev@gmail.com directly."

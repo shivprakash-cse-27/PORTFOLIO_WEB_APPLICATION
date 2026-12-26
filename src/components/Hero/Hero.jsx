@@ -59,6 +59,7 @@ const Hero = ({ onOpenSection }) => {
           >
             <Button
               variant="primary"
+              disableSound
               onClick={() => onOpenSection?.("work")}
             >
               <FiFolder size={15} aria-hidden="true" />
@@ -67,6 +68,7 @@ const Hero = ({ onOpenSection }) => {
 
             <Button
               variant="secondary"
+              disableSound
               onClick={() => onOpenSection?.("contact")}
             >
               <FiSend size={14} aria-hidden="true" />
@@ -75,6 +77,7 @@ const Hero = ({ onOpenSection }) => {
 
             <Button
               variant="ghost"
+              disableSound
               onClick={() => onOpenSection?.("about")}
             >
               <FiUser size={15} aria-hidden="true" />
