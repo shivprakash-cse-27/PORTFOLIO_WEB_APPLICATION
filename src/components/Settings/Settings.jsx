@@ -11,17 +11,15 @@ import {
   FiVolumeX,
   FiCheck,
   FiRotateCcw,
-  FiAlertCircle,
-  FiLoader,
   FiClock,
 } from "react-icons/fi";
-import { DEFAULT_WALLPAPER_ID, WALLPAPERS } from "../../data/wallpapers";
 import soundManager, { SOUND_EVENTS } from "../../audio/SoundManager";
 import { useSoundPrefs } from "../../audio/useSoundPrefs";
 import Button from "../ui/Button";
 import Card from "../ui/Card";
 import IconTile from "../ui/IconTile";
 import { MOTION, TONE_STYLES } from "../ui/tokens";
+import WallpaperPanel from "./WallpaperPanel";
 
 const NAV_TABS = [
   { id: "wallpaper", label: "Wallpaper", icon: FiImage, tone: "indigo" },
@@ -73,10 +71,6 @@ const COMING_SOON_ITEMS = [
     description: "Subtle hardware-accelerated live shaders and ambient motion backdrops.",
   },
   {
-    title: "Upload your own wallpaper",
-    description: "Import a local image directly from your device as your desktop backdrop.",
-  },
-  {
     title: "Custom Dock arrangement",
     description: "Reorder, pin, or hide Dock applications to match your workflow.",
   },
@@ -99,11 +93,22 @@ const COMING_SOON_ITEMS = [
 ];
 
 const Settings = ({
-  wallpaperId,
+  allWallpapers,
+  customWallpapers,
+  wallpaperState,
+  activeWallpaper,
   wallpaperLoading,
   wallpaperError,
   onSelectWallpaper,
   onRestoreDefaultWallpaper,
+  onPrevWallpaper,
+  onNextWallpaper,
+  onShuffleNow,
+  onUpdateRotationPrefs,
+  onPrepareCustomFile,
+  onSaveCustomWallpaper,
+  onToggleCustomInRotation,
+  onDeleteCustomWallpaper,
   appearanceMode,
   resolvedAppearance,
   onChangeAppearance,
@@ -115,16 +120,12 @@ const Settings = ({
   isTouchDevice,
 }) => {
   const [activeTab, setActiveTab] = useState("wallpaper");
-  const [thumbErrors, setThumbErrors] = useState({});
   const { prefs, updateSoundPrefs, resetSoundPrefs } = useSoundPrefs();
 
   const volumePercent = Math.round(prefs.volume * 100);
   const isSoundActive =
     prefs.masterEnabled && prefs.effectsEnabled && prefs.volume > 0;
   const isNotificationMuted = !isSoundActive || !prefs.notificationEnabled;
-
-  const activeWallpaper =
-    WALLPAPERS.find((w) => w.id === wallpaperId) || WALLPAPERS[0];
 
   const handleTogglePrefWithSound = (key) => {
     const next = !prefs[key];
@@ -223,140 +224,25 @@ const Settings = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={MOTION.reveal}
-              className="space-y-5"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-[var(--mac-text-primary)] tracking-tight">
-                    Wallpaper
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[var(--mac-text-muted)] mt-0.5">
-                    Current: <span className="font-semibold text-[var(--mac-text-primary)]">{activeWallpaper.label}</span> · Saved automatically across visits
-                  </p>
-                </div>
-
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={onRestoreDefaultWallpaper}
-                  disabled={wallpaperId === DEFAULT_WALLPAPER_ID && !wallpaperError}
-                >
-                  <FiRotateCcw size={13} />
-                  <span>Restore Default</span>
-                </Button>
-              </div>
-
-              {/* Loading / Error Banner */}
-              {wallpaperLoading && (
-                <div
-                  role="status"
-                  className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-xs font-medium"
-                  style={TONE_STYLES.indigo}
-                >
-                  <FiLoader size={14} className="animate-spin" />
-                  <span>Applying high-resolution wallpaper…</span>
-                </div>
-              )}
-
-              {wallpaperError && (
-                <div
-                  role="alert"
-                  className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl border text-xs font-medium"
-                  style={TONE_STYLES.coral}
-                >
-                  <div className="flex items-center gap-2">
-                    <FiAlertCircle size={15} />
-                    <span>{wallpaperError}</span>
-                  </div>
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => onSelectWallpaper(wallpaperId)}
-                  >
-                    Retry
-                  </Button>
-                </div>
-              )}
-
-              {/* 6 Wallpaper Thumbnail Previews Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {WALLPAPERS.map((wp) => {
-                  const isSelected = wp.id === wallpaperId;
-                  const hasThumbError = Boolean(thumbErrors[wp.id]);
-
-                  return (
-                    <button
-                      key={wp.id}
-                      type="button"
-                      onClick={() => onSelectWallpaper(wp.id)}
-                      aria-pressed={isSelected}
-                      aria-label={`Select ${wp.label} wallpaper`}
-                      className={`group text-left rounded-2xl overflow-hidden border transition-all duration-150 active:scale-[0.985] cursor-pointer mac-card-surface
-                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400
-                        ${
-                          isSelected
-                            ? "ring-2 ring-indigo-500 border-indigo-400 shadow-[0_10px_28px_rgba(99,102,241,0.22)]"
-                            : "hover:border-indigo-400/50 hover:-translate-y-0.5"
-                        }`}
-                    >
-                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--mac-surface-subtle)]">
-                        {wp.available && wp.thumbSrc && !hasThumbError ? (
-                          <img
-                            src={wp.thumbSrc}
-                            alt={wp.label}
-                            loading="lazy"
-                            onError={() =>
-                              setThumbErrors((prev) => ({
-                                ...prev,
-                                [wp.id]: true,
-                              }))
-                            }
-                            className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.04]"
-                            style={{ objectPosition: wp.focalPosition }}
-                          />
-                        ) : (
-                          <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-[var(--mac-text-muted)] text-[11px] p-3 text-center">
-                            <FiAlertCircle size={18} />
-                            <span className="font-semibold">
-                              {wp.available ? "Preview unavailable" : "Asset not generated"}
-                            </span>
-                          </div>
-                        )}
-
-                        {isSelected && (
-                          <span
-                            className="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-indigo-600 text-white
-                              flex items-center justify-center shadow-md border border-white/30"
-                            aria-hidden="true"
-                          >
-                            <FiCheck size={13} strokeWidth={3} />
-                          </span>
-                        )}
-
-                        <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-black/55 text-white mac-glass-chrome border border-white/15">
-                          {wp.tag}
-                        </span>
-                      </div>
-
-                      <div className="p-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="text-sm font-bold text-[var(--mac-text-primary)] truncate">
-                            {wp.label}
-                          </p>
-                          {isSelected && (
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400">
-                              Active
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs text-[var(--mac-text-muted)] mt-0.5 line-clamp-1">
-                          {wp.description}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+              <WallpaperPanel
+                allWallpapers={allWallpapers}
+                customWallpapers={customWallpapers}
+                wallpaperState={wallpaperState}
+                activeWallpaper={activeWallpaper}
+                wallpaperLoading={wallpaperLoading}
+                wallpaperError={wallpaperError}
+                onSelectWallpaper={onSelectWallpaper}
+                onRestoreDefaultWallpaper={onRestoreDefaultWallpaper}
+                onPrevWallpaper={onPrevWallpaper}
+                onNextWallpaper={onNextWallpaper}
+                onShuffleNow={onShuffleNow}
+                onUpdateRotationPrefs={onUpdateRotationPrefs}
+                onPrepareCustomFile={onPrepareCustomFile}
+                onSaveCustomWallpaper={onSaveCustomWallpaper}
+                onToggleCustomInRotation={onToggleCustomInRotation}
+                onDeleteCustomWallpaper={onDeleteCustomWallpaper}
+              />
             </motion.div>
           )}
 

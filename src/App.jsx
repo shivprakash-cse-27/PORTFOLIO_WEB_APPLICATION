@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig } from "framer-motion";
 import {
   DEFAULT_WALLPAPER_ID,
+  WALLPAPERS,
   WALLPAPER_BY_ID,
 } from "./data/wallpapers";
+import DynamicWallpaperBackdrop from "./components/Desktop/DynamicWallpaperBackdrop";
 import MenuBar from "./components/Desktop/MenuBar";
 import Dock from "./components/Desktop/Dock";
 import DesktopWindow from "./components/Desktop/DesktopWindow";
@@ -16,6 +18,22 @@ import {
   resolveHashTarget,
 } from "./components/Desktop/desktopConfig";
 import { preloadStartupAssets } from "./utils/startupPreloader";
+import {
+  deleteCustomWallpaperRecord,
+  listCustomWallpapers,
+  prepareCustomWallpaperUpload,
+  saveCustomWallpaperRecord,
+  updateCustomWallpaperRecord,
+} from "./utils/customWallpaperStore";
+import {
+  isRotationOverdue,
+  loadWallpaperEngineState,
+  pickNextShuffledState,
+  saveWallpaperEngineState,
+  selectWallpaperState,
+  stepOrderedWallpaperState,
+  updateRotationPrefsState,
+} from "./utils/wallpaperEngine";
 import shivPortrait from "./assets/shiv-portrait.png";
 import Hero from "./components/Hero/Hero";
 import About from "./components/About/About";
@@ -28,21 +46,9 @@ import Settings from "./components/Settings/Settings";
 import soundManager, { SOUND_EVENTS } from "./audio/SoundManager";
 
 const STORAGE_KEYS = {
-  wallpaper: "sp-portfolio-wallpaper",
   appearance: "sp-portfolio-appearance",
   magnification: "sp-portfolio-dock-magnification",
   motion: "sp-portfolio-motion",
-};
-
-const readStoredWallpaper = () => {
-  if (typeof window === "undefined") return DEFAULT_WALLPAPER_ID;
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEYS.wallpaper);
-    const wp = saved ? WALLPAPER_BY_ID[saved] : null;
-    return wp?.available ? wp.id : DEFAULT_WALLPAPER_ID;
-  } catch {
-    return DEFAULT_WALLPAPER_ID;
-  }
 };
 
 const readStoredAppearance = () => {
@@ -114,11 +120,29 @@ const App = () => {
     );
   });
 
-  // Wallpaper state
-  const [wallpaperId, setWallpaperId] = useState(readStoredWallpaper);
+  // Dynamic Wallpaper Engine state & IndexedDB custom wallpapers
+  const [customWallpapers, setCustomWallpapers] = useState([]);
+  const [wallpaperState, setWallpaperState] = useState(() =>
+    loadWallpaperEngineState({
+      bundledWallpapers: WALLPAPERS,
+      customWallpapers: [],
+    })
+  );
   const [wallpaperLoading, setWallpaperLoading] = useState(false);
   const [wallpaperError, setWallpaperError] = useState(null);
   const wallpaperReqRef = useRef(0);
+  const rotationTimerRef = useRef(null);
+  const rotationLockRef = useRef(false);
+
+  const wallpaperId = wallpaperState.selectedWallpaperId;
+  const allWallpapers = useMemo(
+    () => [...WALLPAPERS, ...customWallpapers],
+    [customWallpapers]
+  );
+  const allWallpapersById = useMemo(
+    () => Object.fromEntries(allWallpapers.map((w) => [w.id, w])),
+    [allWallpapers]
+  );
 
   // Appearance state (light | dark | system)
   const [appearanceMode, setAppearanceMode] = useState(readStoredAppearance);
@@ -183,6 +207,10 @@ const App = () => {
   const activeIdRef = useRef(activeId);
   const isLoaderVisibleRef = useRef(isLoaderVisible);
   const wallpaperIdRef = useRef(wallpaperId);
+  const wallpaperStateRef = useRef(wallpaperState);
+  const customWallpapersRef = useRef(customWallpapers);
+  const allWallpapersRef = useRef(allWallpapers);
+  const allWallpapersByIdRef = useRef(allWallpapersById);
   const startupWallpaperFallbackRef = useRef(startupWallpaperFallback);
   const dockMagnificationRef = useRef(dockMagnification);
   const motionModeRef = useRef(motionMode);
@@ -204,16 +232,20 @@ const App = () => {
   }, [wallpaperId]);
 
   useEffect(() => {
-    startupWallpaperFallbackRef.current = startupWallpaperFallback;
-  }, [startupWallpaperFallback]);
+    wallpaperStateRef.current = wallpaperState;
+  }, [wallpaperState]);
 
   useEffect(() => {
-    dockMagnificationRef.current = dockMagnification;
-  }, [dockMagnification]);
+    customWallpapersRef.current = customWallpapers;
+  }, [customWallpapers]);
 
   useEffect(() => {
-    motionModeRef.current = motionMode;
-  }, [motionMode]);
+    allWallpapersRef.current = allWallpapers;
+  }, [allWallpapers]);
+
+  useEffect(() => {
+    allWallpapersByIdRef.current = allWallpapersById;
+  }, [allWallpapersById]);
 
   // Initial-mount startup asset preloader (wallpaper, portrait, Dock icons, fonts & mount frame)
   useEffect(() => {
@@ -235,14 +267,29 @@ const App = () => {
         result.resolvedWallpaperSrc === defaultSrc &&
         primarySrc !== defaultSrc
       ) {
-        setWallpaperId(DEFAULT_WALLPAPER_ID);
-        try {
-          window.localStorage.setItem(STORAGE_KEYS.wallpaper, DEFAULT_WALLPAPER_ID);
-        } catch {
-          // ignore storage errors
-        }
+        setWallpaperState((prev) => {
+          const fallbackState = selectWallpaperState({
+            state: prev,
+            wallpaperId: DEFAULT_WALLPAPER_ID,
+            bundledWallpapers: WALLPAPERS,
+            customWallpapers: customWallpapersRef.current,
+          });
+          saveWallpaperEngineState(fallbackState);
+          return fallbackState;
+        });
       }
       setStartupPhase((prev) => (prev === "loading" ? "revealing" : prev));
+    });
+
+    listCustomWallpapers().then((loadedCustom) => {
+      if (cancelled || loadedCustom.length === 0) return;
+      setCustomWallpapers(loadedCustom);
+      const hydrated = loadWallpaperEngineState({
+        bundledWallpapers: WALLPAPERS,
+        customWallpapers: loadedCustom,
+      });
+      setWallpaperState(hydrated);
+      saveWallpaperEngineState(hydrated);
     });
 
     return () => {
@@ -362,59 +409,317 @@ const App = () => {
     };
   }, []);
 
-  const handleSelectWallpaper = useCallback((nextId) => {
-    const wp = WALLPAPER_BY_ID[nextId];
-    if (!wp || !wp.available || !wp.fullSrc) {
-      setWallpaperLoading(false);
-      setWallpaperError(
-        `${wp?.label || nextId} is unavailable — asset public/wallpapers/${nextId}.webp has not been generated yet (image generation quota exhausted).`
-      );
-      if (!isLoaderVisibleRef.current) {
-        soundManager.play(SOUND_EVENTS.ERROR);
-      }
-      return;
-    }
+  const commitWallpaperTransition = useCallback(
+    (nextState, { isUserAction = true, customLookup = null } = {}) => {
+      const lookup = customLookup || allWallpapersByIdRef.current;
+      const targetWp = lookup[nextState.selectedWallpaperId];
 
-    const reqId = ++wallpaperReqRef.current;
-    const prevWallpaperId = wallpaperIdRef.current;
-    setWallpaperError(null);
-    setWallpaperLoading(true);
+      if (!targetWp || !targetWp.available || !targetWp.fullSrc) {
+        setWallpaperLoading(false);
+        setWallpaperError(
+          `${targetWp?.name || nextState.selectedWallpaperId} is unavailable.`
+        );
+        if (isUserAction && !isLoaderVisibleRef.current) {
+          soundManager.play(SOUND_EVENTS.ERROR);
+        }
+        return false;
+      }
 
-    const img = new Image();
-    img.onload = () => {
-      if (wallpaperReqRef.current !== reqId) return;
-      const actuallyChanged =
-        prevWallpaperId !== nextId || startupWallpaperFallbackRef.current;
-      setStartupWallpaperFallback(false);
-      startupWallpaperFallbackRef.current = false;
-      setWallpaperId(nextId);
-      wallpaperIdRef.current = nextId;
-      setWallpaperLoading(false);
-      if (actuallyChanged && !isLoaderVisibleRef.current) {
-        soundManager.play(SOUND_EVENTS.WALLPAPER_CHANGE);
-      }
-      try {
-        window.localStorage.setItem(STORAGE_KEYS.wallpaper, nextId);
-      } catch {
-        // ignore storage errors
-      }
-    };
-    img.onerror = () => {
-      if (wallpaperReqRef.current !== reqId) return;
-      setWallpaperLoading(false);
-      setWallpaperError(
-        `Failed to load ${wp.label} (${wp.fullSrc}). Please try again or restore default.`
-      );
-      if (!isLoaderVisibleRef.current) {
-        soundManager.play(SOUND_EVENTS.ERROR);
-      }
-    };
-    img.src = wp.fullSrc;
-  }, []);
+      const reqId = ++wallpaperReqRef.current;
+      const prevId = wallpaperIdRef.current;
+      setWallpaperError(null);
+      setWallpaperLoading(true);
+
+      const img = new Image();
+      const finalize = () => {
+        if (wallpaperReqRef.current !== reqId) return;
+        const actuallyChanged =
+          prevId !== nextState.selectedWallpaperId ||
+          startupWallpaperFallbackRef.current;
+
+        setStartupWallpaperFallback(false);
+        startupWallpaperFallbackRef.current = false;
+        wallpaperIdRef.current = nextState.selectedWallpaperId;
+        wallpaperStateRef.current = nextState;
+        setWallpaperState(nextState);
+        saveWallpaperEngineState(nextState);
+        setWallpaperLoading(false);
+
+        if (
+          actuallyChanged &&
+          !isLoaderVisibleRef.current &&
+          (isUserAction || soundManager.unlocked)
+        ) {
+          soundManager.play(SOUND_EVENTS.WALLPAPER_CHANGE, {
+            fromGesture: isUserAction,
+          });
+        }
+      };
+
+      img.onload = () => {
+        if (typeof img.decode === "function") {
+          img.decode().catch(() => {}).finally(finalize);
+        } else {
+          finalize();
+        }
+      };
+
+      img.onerror = () => {
+        if (wallpaperReqRef.current !== reqId) return;
+        setWallpaperLoading(false);
+        setWallpaperError(
+          `Failed to load ${targetWp.name || targetWp.label}. Please try again or restore default.`
+        );
+        if (isUserAction && !isLoaderVisibleRef.current) {
+          soundManager.play(SOUND_EVENTS.ERROR);
+        }
+      };
+
+      img.src = targetWp.fullSrc;
+      return true;
+    },
+    []
+  );
+
+  const handleSelectWallpaper = useCallback(
+    (nextId) => {
+      const nextState = selectWallpaperState({
+        state: wallpaperStateRef.current,
+        wallpaperId: nextId,
+        bundledWallpapers: WALLPAPERS,
+        customWallpapers: customWallpapersRef.current,
+        now: Date.now(),
+      });
+      commitWallpaperTransition(nextState, { isUserAction: true });
+    },
+    [commitWallpaperTransition]
+  );
 
   const handleRestoreDefaultWallpaper = useCallback(() => {
     handleSelectWallpaper(DEFAULT_WALLPAPER_ID);
   }, [handleSelectWallpaper]);
+
+  const handleStepWallpaper = useCallback(
+    (direction) => {
+      const nextState = stepOrderedWallpaperState({
+        state: wallpaperStateRef.current,
+        allWallpapers: allWallpapersRef.current,
+        bundledWallpapers: WALLPAPERS,
+        customWallpapers: customWallpapersRef.current,
+        direction,
+        now: Date.now(),
+      });
+      commitWallpaperTransition(nextState, { isUserAction: true });
+    },
+    [commitWallpaperTransition]
+  );
+
+  const handleShuffleNow = useCallback(() => {
+    const nextState = pickNextShuffledState({
+      state: wallpaperStateRef.current,
+      bundledWallpapers: WALLPAPERS,
+      customWallpapers: customWallpapersRef.current,
+      now: Date.now(),
+    });
+    commitWallpaperTransition(nextState, { isUserAction: true });
+  }, [commitWallpaperTransition]);
+
+  const handleUpdateRotationPrefs = useCallback((partial) => {
+    const nextState = updateRotationPrefsState({
+      state: wallpaperStateRef.current,
+      partial,
+      bundledWallpapers: WALLPAPERS,
+      customWallpapers: customWallpapersRef.current,
+      now: Date.now(),
+    });
+    wallpaperStateRef.current = nextState;
+    setWallpaperState(nextState);
+    saveWallpaperEngineState(nextState);
+  }, []);
+
+  const handlePrepareCustomFile = useCallback((file) => {
+    return prepareCustomWallpaperUpload(file, customWallpapersRef.current);
+  }, []);
+
+  const handleSaveCustomWallpaper = useCallback(
+    async (record, applyNow) => {
+      await saveCustomWallpaperRecord(record);
+      const nextCustom = [record, ...customWallpapersRef.current];
+      customWallpapersRef.current = nextCustom;
+      setCustomWallpapers(nextCustom);
+
+      const nextAll = [...WALLPAPERS, ...nextCustom];
+      allWallpapersRef.current = nextAll;
+      const nextLookup = Object.fromEntries(nextAll.map((w) => [w.id, w]));
+      allWallpapersByIdRef.current = nextLookup;
+
+      if (applyNow) {
+        const nextState = selectWallpaperState({
+          state: wallpaperStateRef.current,
+          wallpaperId: record.id,
+          bundledWallpapers: WALLPAPERS,
+          customWallpapers: nextCustom,
+          now: Date.now(),
+        });
+        commitWallpaperTransition(nextState, {
+          isUserAction: true,
+          customLookup: nextLookup,
+        });
+      } else {
+        const syncedState = updateRotationPrefsState({
+          state: wallpaperStateRef.current,
+          partial: {},
+          bundledWallpapers: WALLPAPERS,
+          customWallpapers: nextCustom,
+          now: Date.now(),
+        });
+        wallpaperStateRef.current = syncedState;
+        setWallpaperState(syncedState);
+        saveWallpaperEngineState(syncedState);
+      }
+    },
+    [commitWallpaperTransition]
+  );
+
+  const handleToggleCustomInRotation = useCallback(async (id, includeInRotation) => {
+    const updated = await updateCustomWallpaperRecord(id, { includeInRotation });
+    const nextCustom = customWallpapersRef.current.map((item) =>
+      item.id === id ? updated || { ...item, includeInRotation } : item
+    );
+    customWallpapersRef.current = nextCustom;
+    setCustomWallpapers(nextCustom);
+
+    const syncedState = updateRotationPrefsState({
+      state: wallpaperStateRef.current,
+      partial: {},
+      bundledWallpapers: WALLPAPERS,
+      customWallpapers: nextCustom,
+      now: Date.now(),
+    });
+    wallpaperStateRef.current = syncedState;
+    setWallpaperState(syncedState);
+    saveWallpaperEngineState(syncedState);
+  }, []);
+
+  const handleDeleteCustomWallpaper = useCallback(
+    async (id) => {
+      await deleteCustomWallpaperRecord(id);
+      const nextCustom = customWallpapersRef.current.filter((item) => item.id !== id);
+      customWallpapersRef.current = nextCustom;
+      setCustomWallpapers(nextCustom);
+
+      const nextAll = [...WALLPAPERS, ...nextCustom];
+      allWallpapersRef.current = nextAll;
+      const nextLookup = Object.fromEntries(nextAll.map((w) => [w.id, w]));
+      allWallpapersByIdRef.current = nextLookup;
+
+      if (wallpaperStateRef.current.selectedWallpaperId === id) {
+        const fallbackState = selectWallpaperState({
+          state: wallpaperStateRef.current,
+          wallpaperId: DEFAULT_WALLPAPER_ID,
+          bundledWallpapers: WALLPAPERS,
+          customWallpapers: nextCustom,
+          now: Date.now(),
+        });
+        commitWallpaperTransition(fallbackState, {
+          isUserAction: true,
+          customLookup: nextLookup,
+        });
+      } else {
+        const syncedState = updateRotationPrefsState({
+          state: wallpaperStateRef.current,
+          partial: {},
+          bundledWallpapers: WALLPAPERS,
+          customWallpapers: nextCustom,
+          now: Date.now(),
+        });
+        wallpaperStateRef.current = syncedState;
+        setWallpaperState(syncedState);
+        saveWallpaperEngineState(syncedState);
+      }
+    },
+    [commitWallpaperTransition]
+  );
+
+  // Automatic 12-hour rotation scheduler & overdue check (single active timer, zero duplicates)
+  const runScheduledRotation = useCallback(() => {
+    if (rotationLockRef.current || isLoaderVisibleRef.current) return;
+    if (!isRotationOverdue(wallpaperStateRef.current, Date.now())) return;
+
+    rotationLockRef.current = true;
+    try {
+      const nextState = pickNextShuffledState({
+        state: wallpaperStateRef.current,
+        bundledWallpapers: WALLPAPERS,
+        customWallpapers: customWallpapersRef.current,
+        now: Date.now(),
+      });
+      commitWallpaperTransition(nextState, { isUserAction: false });
+    } finally {
+      window.setTimeout(() => {
+        rotationLockRef.current = false;
+      }, 300);
+    }
+  }, [commitWallpaperTransition]);
+
+  useEffect(() => {
+    if (rotationTimerRef.current) {
+      window.clearTimeout(rotationTimerRef.current);
+      rotationTimerRef.current = null;
+    }
+
+    if (
+      isLoaderVisible ||
+      !wallpaperState.autoRotationEnabled ||
+      wallpaperState.intervalId === "manual" ||
+      !wallpaperState.nextRotationAt
+    ) {
+      return undefined;
+    }
+
+    const delayMs = wallpaperState.nextRotationAt - Date.now();
+    if (delayMs <= 0) {
+      runScheduledRotation();
+      return undefined;
+    }
+
+    const MAX_TIMEOUT_MS = 2_147_483_647;
+    const boundedDelay = Math.min(delayMs, MAX_TIMEOUT_MS);
+    rotationTimerRef.current = window.setTimeout(() => {
+      rotationTimerRef.current = null;
+      if (isRotationOverdue(wallpaperStateRef.current, Date.now())) {
+        runScheduledRotation();
+      }
+    }, boundedDelay);
+
+    return () => {
+      if (rotationTimerRef.current) {
+        window.clearTimeout(rotationTimerRef.current);
+        rotationTimerRef.current = null;
+      }
+    };
+  }, [
+    isLoaderVisible,
+    wallpaperState.autoRotationEnabled,
+    wallpaperState.intervalId,
+    wallpaperState.nextRotationAt,
+    runScheduledRotation,
+  ]);
+
+  useEffect(() => {
+    const checkOverdue = () => {
+      if (document.visibilityState === "hidden") return;
+      if (isRotationOverdue(wallpaperStateRef.current, Date.now())) {
+        runScheduledRotation();
+      }
+    };
+    window.addEventListener("visibilitychange", checkOverdue);
+    window.addEventListener("focus", checkOverdue);
+    return () => {
+      window.removeEventListener("visibilitychange", checkOverdue);
+      window.removeEventListener("focus", checkOverdue);
+    };
+  }, [runScheduledRotation]);
 
   const handleToggleDockMagnification = useCallback((enabled) => {
     if (
@@ -710,9 +1015,7 @@ const App = () => {
   }, [isLoaderVisible, activeId, windows, closeWindow]);
 
   const activeWallpaper =
-    WALLPAPER_BY_ID[wallpaperId]?.available
-      ? WALLPAPER_BY_ID[wallpaperId]
-      : WALLPAPER_BY_ID[DEFAULT_WALLPAPER_ID];
+    allWallpapersById[wallpaperId] || WALLPAPER_BY_ID[DEFAULT_WALLPAPER_ID];
 
   const renderSectionContent = (sectionId) => {
     switch (sectionId) {
@@ -738,11 +1041,22 @@ const App = () => {
       case "settings":
         return (
           <Settings
-            wallpaperId={wallpaperId}
+            allWallpapers={allWallpapers}
+            customWallpapers={customWallpapers}
+            wallpaperState={wallpaperState}
+            activeWallpaper={activeWallpaper}
             wallpaperLoading={wallpaperLoading}
             wallpaperError={wallpaperError}
             onSelectWallpaper={handleSelectWallpaper}
             onRestoreDefaultWallpaper={handleRestoreDefaultWallpaper}
+            onPrevWallpaper={() => handleStepWallpaper(-1)}
+            onNextWallpaper={() => handleStepWallpaper(1)}
+            onShuffleNow={handleShuffleNow}
+            onUpdateRotationPrefs={handleUpdateRotationPrefs}
+            onPrepareCustomFile={handlePrepareCustomFile}
+            onSaveCustomWallpaper={handleSaveCustomWallpaper}
+            onToggleCustomInRotation={handleToggleCustomInRotation}
+            onDeleteCustomWallpaper={handleDeleteCustomWallpaper}
             appearanceMode={appearanceMode}
             resolvedAppearance={resolvedAppearance}
             onChangeAppearance={setAppearanceMode}
@@ -774,17 +1088,14 @@ const App = () => {
           aria-hidden={isLoaderVisible}
           className="relative w-full h-full"
         >
-          {/* Full-Screen Cover Desktop Wallpaper */}
-          {!startupWallpaperFallback && (
-            <img
-              src={activeWallpaper.fullSrc}
-              alt=""
-              aria-hidden="true"
-              onError={() => setStartupWallpaperFallback(true)}
-              className="fixed inset-0 w-full h-full object-cover pointer-events-none select-none z-0 transition-opacity duration-300"
-              style={{ objectPosition: activeWallpaper.focalPosition }}
-            />
-          )}
+          {/* Full-Screen Dual-Layer Crossfade Desktop Wallpaper */}
+          <DynamicWallpaperBackdrop
+            src={activeWallpaper.fullSrc}
+            focalPosition={activeWallpaper.focalPosition}
+            reducedMotion={effectiveReducedMotion}
+            hidden={startupWallpaperFallback}
+            onFatalError={() => setStartupWallpaperFallback(true)}
+          />
 
           {/* Slim macOS-Style Top System Menu Bar */}
           <MenuBar
